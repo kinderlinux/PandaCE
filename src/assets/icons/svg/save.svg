@@ -1,3 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" stroke="white" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
-<rect x="90" y="80" width="332" height="352" rx="24"/><rect x="160" y="80" width="180" height="120"/><rect x="280" y="100" width="40" height="80" fill="white" stroke="none"/><rect x="150" y="260" width="212" height="172" rx="10" stroke-width="18"/>
+<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-save"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+  <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+  <path d="M7 3v4a1 1 0 0 0 1 1h7" />
 </svg>

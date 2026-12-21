@@ -1,3 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" stroke="white" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
-<line x1="130" y1="130" x2="382" y2="382" stroke-width="36"/><line x1="382" y1="130" x2="130" y2="382" stroke-width="36"/>
+<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
 </svg>

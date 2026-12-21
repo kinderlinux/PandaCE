@@ -19,7 +19,7 @@ cargo tauri build
 ## Shortcuts
 
 - `Ctrl+N`: New file
-- `Ctrl+Shift+N`: New from template
+- `Ctrl+Shift+N`: Focus templates section in sidebar
 - `Ctrl+O`: Open file
 - `Ctrl+S`: Save
 - `Ctrl+Shift+S`: Save As

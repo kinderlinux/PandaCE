@@ -6,6 +6,19 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-21
+
+### Added
+- Sidebar Templates section (20 formats) with starter snippets containing "Star PandaCE on GitHub".
+
+### Changed
+- Fixed UI icons with theme-independent mask-image rendering.
+- Moved template picker from modal to sidebar section.
+- Bumped app version to 1.2.0.
+
+### Removed
+- Bottom status bar.
+
 ## [1.1.0] - 2026-12-21
 
 ### Added

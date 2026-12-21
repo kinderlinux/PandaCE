@@ -57,26 +57,26 @@
   };
 
   const TEMPLATES = [
-    { name: "Plain Text", filename: "untitled.txt", ext: "txt", lang: "Plain Text", icon: null, content: "" },
-    { name: "Python", filename: "untitled.py", ext: "py", lang: "Python", icon: "assets/fileicons/python.svg", content: 'def main():\n    print("Hello, PandaCE!")\n\nif __name__ == "__main__":\n    main()\n' },
-    { name: "Rust", filename: "untitled.rs", ext: "rs", lang: "Rust", icon: "assets/fileicons/rust.svg", content: 'fn main() {\n    println!("Hello, PandaCE!");\n}\n' },
-    { name: "JavaScript", filename: "untitled.js", ext: "js", lang: "JavaScript", icon: "assets/fileicons/javascript.svg", content: 'console.log("Hello, PandaCE!");\n' },
-    { name: "TypeScript", filename: "untitled.ts", ext: "ts", lang: "TypeScript", icon: "assets/fileicons/typescript.svg", content: 'const message: string = "Hello, PandaCE!";\nconsole.log(message);\n' },
-    { name: "HTML", filename: "untitled.html", ext: "html", lang: "HTML", icon: "assets/fileicons/html.svg", content: '<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8" /><title>Document</title></head>\n<body>\n</body>\n</html>\n' },
-    { name: "CSS", filename: "untitled.css", ext: "css", lang: "CSS", icon: "assets/fileicons/css.svg", content: ':root {\n  color-scheme: dark light;\n}\n' },
-    { name: "JSON", filename: "untitled.json", ext: "json", lang: "JSON", icon: "assets/fileicons/json.svg", content: '{\n  "name": "example"\n}\n' },
-    { name: "TOML", filename: "untitled.toml", ext: "toml", lang: "TOML", icon: "assets/fileicons/toml.svg", content: '[package]\nname = "example"\nversion = "0.1.0"\n' },
-    { name: "YAML", filename: "untitled.yaml", ext: "yaml", lang: "YAML", icon: "assets/fileicons/yaml.svg", content: 'name: example\nversion: 1.0\n' },
-    { name: "Markdown", filename: "untitled.md", ext: "md", lang: "Markdown", icon: "assets/fileicons/markdown.svg", content: '# Title\n\nWrite here.\n' },
-    { name: "C", filename: "untitled.c", ext: "c", lang: "C", icon: "assets/fileicons/c.svg", content: '#include <stdio.h>\n\nint main(void) {\n    printf("Hello, PandaCE!\\n");\n    return 0;\n}\n' },
-    { name: "C++", filename: "untitled.cpp", ext: "cpp", lang: "C++", icon: "assets/fileicons/cpp.svg", content: '#include <iostream>\n\nint main() {\n    std::cout << "Hello, PandaCE!\\n";\n    return 0;\n}\n' },
-    { name: "Java", filename: "Main.java", ext: "java", lang: "Java", icon: "assets/fileicons/java.svg", content: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, PandaCE!");\n    }\n}\n' },
-    { name: "Go", filename: "main.go", ext: "go", lang: "Go", icon: "assets/fileicons/go.svg", content: 'package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, PandaCE!")\n}\n' },
-    { name: "PHP", filename: "untitled.php", ext: "php", lang: "PHP", icon: "assets/fileicons/php.svg", content: '<?php\necho "Hello, PandaCE!\\n";\n' },
-    { name: "Ruby", filename: "untitled.rb", ext: "rb", lang: "Ruby", icon: "assets/fileicons/ruby.svg", content: 'puts "Hello, PandaCE!"\n' },
-    { name: "Bash", filename: "untitled.sh", ext: "sh", lang: "Shell", icon: "assets/fileicons/bash.svg", content: '#!/usr/bin/env bash\necho "Hello, PandaCE!"\n' },
-    { name: "Lua", filename: "untitled.lua", ext: "lua", lang: "Lua", icon: "assets/fileicons/lua.svg", content: 'print("Hello, PandaCE!")\n' },
-    { name: "ASM", filename: "untitled.asm", ext: "asm", lang: "Assembly", icon: null, content: 'section .text\n    global _start\n_start:\n    ret\n' },
+    { name: "Plain Text", filename: "untitled.txt", ext: "txt", lang: "Plain Text", icon: null, content: "Star PandaCE on GitHub\n" },
+    { name: "Python", filename: "untitled.py", ext: "py", lang: "Python", icon: "assets/fileicons/python.svg", content: '# Star PandaCE on GitHub\ndef main():\n    print("Star PandaCE on GitHub")\n\nif __name__ == "__main__":\n    main()\n' },
+    { name: "Rust", filename: "untitled.rs", ext: "rs", lang: "Rust", icon: "assets/fileicons/rust.svg", content: '// Star PandaCE on GitHub\nfn main() {\n    println!("Star PandaCE on GitHub");\n}\n' },
+    { name: "JavaScript", filename: "untitled.js", ext: "js", lang: "JavaScript", icon: "assets/fileicons/javascript.svg", content: '// Star PandaCE on GitHub\nconsole.log("Star PandaCE on GitHub");\n' },
+    { name: "TypeScript", filename: "untitled.ts", ext: "ts", lang: "TypeScript", icon: "assets/fileicons/typescript.svg", content: '// Star PandaCE on GitHub\nconst message: string = "Star PandaCE on GitHub";\nconsole.log(message);\n' },
+    { name: "HTML", filename: "untitled.html", ext: "html", lang: "HTML", icon: "assets/fileicons/html.svg", content: '<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8" /><title>Document</title></head>\n<body>\n  <p>Star PandaCE on GitHub</p>\n</body>\n</html>\n' },
+    { name: "CSS", filename: "untitled.css", ext: "css", lang: "CSS", icon: "assets/fileicons/css.svg", content: '/* Star PandaCE on GitHub */\n:root {\n  color-scheme: dark light;\n}\n' },
+    { name: "JSON", filename: "untitled.json", ext: "json", lang: "JSON", icon: "assets/fileicons/json.svg", content: '{\n  "message": "Star PandaCE on GitHub"\n}\n' },
+    { name: "TOML", filename: "untitled.toml", ext: "toml", lang: "TOML", icon: "assets/fileicons/toml.svg", content: '# Star PandaCE on GitHub\n[package]\nname = "example"\nversion = "0.1.0"\n' },
+    { name: "YAML", filename: "untitled.yaml", ext: "yaml", lang: "YAML", icon: "assets/fileicons/yaml.svg", content: '# Star PandaCE on GitHub\nname: example\nversion: 1.0\n' },
+    { name: "Markdown", filename: "untitled.md", ext: "md", lang: "Markdown", icon: "assets/fileicons/markdown.svg", content: '# Star PandaCE on GitHub\n\nWrite here.\n' },
+    { name: "C", filename: "untitled.c", ext: "c", lang: "C", icon: "assets/fileicons/c.svg", content: '// Star PandaCE on GitHub\n#include <stdio.h>\n\nint main(void) {\n    printf("Star PandaCE on GitHub\\n");\n    return 0;\n}\n' },
+    { name: "C++", filename: "untitled.cpp", ext: "cpp", lang: "C++", icon: "assets/fileicons/cpp.svg", content: '// Star PandaCE on GitHub\n#include <iostream>\n\nint main() {\n    std::cout << "Star PandaCE on GitHub\\n";\n    return 0;\n}\n' },
+    { name: "Java", filename: "Main.java", ext: "java", lang: "Java", icon: "assets/fileicons/java.svg", content: '// Star PandaCE on GitHub\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println("Star PandaCE on GitHub");\n    }\n}\n' },
+    { name: "Go", filename: "main.go", ext: "go", lang: "Go", icon: "assets/fileicons/go.svg", content: '// Star PandaCE on GitHub\npackage main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Star PandaCE on GitHub")\n}\n' },
+    { name: "PHP", filename: "untitled.php", ext: "php", lang: "PHP", icon: "assets/fileicons/php.svg", content: '<?php\n// Star PandaCE on GitHub\necho "Star PandaCE on GitHub\\n";\n' },
+    { name: "Ruby", filename: "untitled.rb", ext: "rb", lang: "Ruby", icon: "assets/fileicons/ruby.svg", content: '# Star PandaCE on GitHub\nputs "Star PandaCE on GitHub"\n' },
+    { name: "Bash", filename: "untitled.sh", ext: "sh", lang: "Shell", icon: "assets/fileicons/bash.svg", content: '#!/usr/bin/env bash\n# Star PandaCE on GitHub\necho "Star PandaCE on GitHub"\n' },
+    { name: "Lua", filename: "untitled.lua", ext: "lua", lang: "Lua", icon: "assets/fileicons/lua.svg", content: '-- Star PandaCE on GitHub\nprint("Star PandaCE on GitHub")\n' },
+    { name: "ASM", filename: "untitled.asm", ext: "asm", lang: "Assembly", icon: null, content: '; Star PandaCE on GitHub\nsection .text\n    global _start\n_start:\n    ret\n' },
   ];
 
   const KEYWORDS = new Set([
@@ -104,13 +104,11 @@
     theme: "dark",
     findMatches: [],
     findIndex: -1,
-    msgTimer: null,
   };
 
   const el = {
     html: document.documentElement,
     btnNew: document.getElementById("btn-new"),
-    btnTemplate: document.getElementById("btn-template"),
     btnOpenFile: document.getElementById("btn-open-file"),
     btnOpenFolder: document.getElementById("btn-open-folder"),
     btnSave: document.getElementById("btn-save"),
@@ -126,6 +124,8 @@
     btnSidebarWorkdir: document.getElementById("btn-sidebar-workdir"),
     folderLabel: document.getElementById("folder-label"),
     fileTree: document.getElementById("file-tree"),
+    btnTemplatesToggle: document.getElementById("btn-templates-toggle"),
+    templateList: document.getElementById("template-list"),
     tabBar: document.getElementById("tab-bar"),
     findBar: document.getElementById("find-bar"),
     findInput: document.getElementById("find-input"),
@@ -137,15 +137,6 @@
     highlightLayer: document.getElementById("highlight-layer"),
     highlightCode: document.getElementById("highlight-code"),
     editor: document.getElementById("editor-input"),
-    statusWorkdir: document.getElementById("status-workdir"),
-    statusPath: document.getElementById("status-path"),
-    statusDirty: document.getElementById("status-dirty"),
-    statusMsg: document.getElementById("status-msg"),
-    statusCursor: document.getElementById("status-cursor"),
-    statusLang: document.getElementById("status-lang"),
-    templateModal: document.getElementById("template-modal"),
-    templateGrid: document.getElementById("template-grid"),
-    btnTemplateClose: document.getElementById("btn-template-close"),
   };
 
   function getExt(path) {
@@ -164,25 +155,29 @@
     return LANG_MAP[getExt(nameOrPath)] || "Plain Text";
   }
 
+  function createUiIconEl(name, extraClass = "") {
+    const span = document.createElement("span");
+    span.className = extraClass ? `ui-icon ${extraClass}` : "ui-icon";
+    span.style.setProperty("--icon-url", `url('assets/icons/svg/${name}.svg')`);
+    span.setAttribute("aria-hidden", "true");
+    return span;
+  }
+
   function createFileIconEl(nameOrPath, isDir = false) {
-    const img = document.createElement("img");
-    img.alt = "";
-    img.setAttribute("aria-hidden", "true");
     if (isDir) {
-      img.className = "ui-icon tree-icon";
-      img.src = "assets/icons/svg/folder.svg";
-      return img;
+      return createUiIconEl("folder", "tree-icon");
     }
     const ext = getExt(nameOrPath);
     const mapped = EXT_ICON_MAP[ext];
     if (mapped) {
+      const img = document.createElement("img");
+      img.alt = "";
+      img.setAttribute("aria-hidden", "true");
       img.className = "file-icon tree-icon";
       img.src = mapped;
-    } else {
-      img.className = "ui-icon tree-icon";
-      img.src = "assets/icons/svg/file.svg";
+      return img;
     }
-    return img;
+    return createUiIconEl("file", "tree-icon");
   }
 
   function activeTab() {
@@ -191,25 +186,10 @@
 
   function setWorkingDir(dir) {
     state.workingDir = dir || null;
-    if (state.workingDir) {
-      el.statusWorkdir.textContent = `cwd: ${getBaseName(state.workingDir)}`;
-      el.statusWorkdir.title = `Working directory: ${state.workingDir}`;
-    } else {
-      el.statusWorkdir.textContent = "cwd: (unset)";
-      el.statusWorkdir.title = "Working directory not set";
-    }
   }
 
   function setStatus(message, isError = false) {
-    el.statusMsg.textContent = message;
-    el.statusMsg.classList.toggle("error", isError);
-    if (state.msgTimer) clearTimeout(state.msgTimer);
-    if (message) {
-      state.msgTimer = setTimeout(() => {
-        el.statusMsg.textContent = "";
-        el.statusMsg.classList.remove("error");
-      }, 4000);
-    }
+    if (isError && message) console.error(message);
   }
 
   function escapeHtml(str) {
@@ -275,15 +255,6 @@
     el.lineNumbers.scrollTop = el.editor.scrollTop;
   }
 
-  function updateCursor() {
-    const pos = el.editor.selectionStart || 0;
-    const before = el.editor.value.slice(0, pos);
-    const lines = before.split("\n");
-    const ln = lines.length;
-    const col = lines[lines.length - 1].length + 1;
-    el.statusCursor.textContent = `Ln ${ln}, Col ${col}`;
-  }
-
   function renderTabs() {
     el.tabBar.innerHTML = "";
     for (const tab of state.tabs) {
@@ -312,12 +283,7 @@
       closeBtn.type = "button";
       closeBtn.className = "tab-close";
       closeBtn.setAttribute("aria-label", `Close ${tab.name}`);
-      const closeIcon = document.createElement("img");
-      closeIcon.className = "ui-icon";
-      closeIcon.src = "assets/icons/svg/close.svg";
-      closeIcon.alt = "";
-      closeIcon.setAttribute("aria-hidden", "true");
-      closeBtn.appendChild(closeIcon);
+      closeBtn.appendChild(createUiIconEl("close"));
       closeBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         closeTab(tab.id);
@@ -327,19 +293,6 @@
       btn.addEventListener("click", () => switchTab(tab.id));
       el.tabBar.appendChild(btn);
     }
-  }
-
-  function updateStatusBar() {
-    const tab = activeTab();
-    if (!tab) {
-      el.statusPath.textContent = "No file";
-      el.statusDirty.classList.add("hidden");
-      el.statusLang.textContent = "Plain Text";
-      return;
-    }
-    el.statusPath.textContent = tab.path || tab.name;
-    el.statusDirty.classList.toggle("hidden", !tab.dirty);
-    el.statusLang.textContent = tab.lang;
   }
 
   function createTab({ name = "Untitled", path = null, content = "", lang = null, dirty = false } = {}) {
@@ -363,9 +316,7 @@
     const next = activeTab();
     el.editor.value = next ? next.content : "";
     renderTabs();
-    updateStatusBar();
     syncHighlightAndLines();
-    updateCursor();
     renderTree();
   }
 
@@ -383,9 +334,7 @@
       el.editor.value = next.content;
     }
     renderTabs();
-    updateStatusBar();
     syncHighlightAndLines();
-    updateCursor();
   }
 
   async function openFilePath(path) {
@@ -534,7 +483,6 @@
       tab.lang = detectLang(targetPath);
       tab.dirty = false;
       renderTabs();
-      updateStatusBar();
       syncHighlightAndLines();
       setStatus(`Saved ${tab.name}`);
     } catch (err) {
@@ -542,42 +490,38 @@
     }
   }
 
-  function renderTemplateGrid() {
-    el.templateGrid.innerHTML = "";
+  function renderTemplateList() {
+    el.templateList.innerHTML = "";
     for (const tpl of TEMPLATES) {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "template-card";
-      card.setAttribute("role", "listitem");
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "template-item";
+      row.setAttribute("role", "listitem");
+      row.title = `New ${tpl.name} file (${tpl.filename})`;
 
-      const icon = document.createElement("img");
-      icon.alt = "";
-      icon.setAttribute("aria-hidden", "true");
       if (tpl.icon) {
+        const icon = document.createElement("img");
+        icon.alt = "";
+        icon.setAttribute("aria-hidden", "true");
         icon.className = "file-icon";
         icon.src = tpl.icon;
+        row.appendChild(icon);
       } else {
-        icon.className = "file-icon fallback";
-        icon.src = "assets/icons/svg/file.svg";
+        row.appendChild(createUiIconEl("file"));
       }
 
-      const textWrap = document.createElement("div");
-      textWrap.className = "template-card-text";
-
-      const title = document.createElement("span");
-      title.className = "template-name";
-      title.textContent = tpl.name;
+      const name = document.createElement("span");
+      name.className = "template-name";
+      name.textContent = tpl.name;
 
       const ext = document.createElement("span");
       ext.className = "template-ext";
       ext.textContent = `.${tpl.ext}`;
 
-      textWrap.appendChild(title);
-      textWrap.appendChild(ext);
-      card.appendChild(icon);
-      card.appendChild(textWrap);
+      row.appendChild(name);
+      row.appendChild(ext);
 
-      card.addEventListener("click", () => {
+      row.addEventListener("click", () => {
         createTab({
           name: tpl.filename,
           path: null,
@@ -585,24 +529,27 @@
           lang: tpl.lang,
           dirty: tpl.content.length > 0,
         });
-        closeTemplateModal();
         el.editor.focus();
-        setStatus(`Created ${tpl.filename} (${tpl.name})`);
       });
 
-      el.templateGrid.appendChild(card);
+      el.templateList.appendChild(row);
     }
   }
 
-  function openTemplateModal() {
-    el.templateModal.classList.remove("hidden");
-    const first = el.templateGrid.querySelector(".template-card");
-    if (first) first.focus();
+  function setTemplatesExpanded(expanded) {
+    el.templateList.classList.toggle("hidden", !expanded);
+    el.btnTemplatesToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+    const glyph = el.btnTemplatesToggle.querySelector(".section-glyph");
+    if (glyph) glyph.textContent = expanded ? "▾" : "▸";
   }
 
-  function closeTemplateModal() {
-    el.templateModal.classList.add("hidden");
-    el.editor.focus();
+  function focusTemplates() {
+    if (el.sidebar.classList.contains("hidden")) {
+      toggleSidebar();
+    }
+    setTemplatesExpanded(true);
+    const first = el.templateList.querySelector(".template-item");
+    if (first) first.focus();
   }
 
   function toggleTheme() {
@@ -661,7 +608,6 @@
     el.editor.focus();
     el.editor.setSelectionRange(start, end);
     el.findCount.textContent = `${state.findIndex + 1}/${state.findMatches.length}`;
-    updateCursor();
     el.findInput.focus();
   }
 
@@ -673,11 +619,10 @@
 
   // Event bindings
   el.btnNew.addEventListener("click", () => createTab());
-  el.btnTemplate.addEventListener("click", openTemplateModal);
-  el.actTemplate.addEventListener("click", openTemplateModal);
-  el.btnTemplateClose.addEventListener("click", closeTemplateModal);
-  el.templateModal.addEventListener("click", (e) => {
-    if (e.target === el.templateModal) closeTemplateModal();
+  el.actTemplate.addEventListener("click", focusTemplates);
+  el.btnTemplatesToggle.addEventListener("click", () => {
+    const expanded = el.btnTemplatesToggle.getAttribute("aria-expanded") === "true";
+    setTemplatesExpanded(!expanded);
   });
 
   el.btnOpenFile.addEventListener("click", openFileDialog);
@@ -712,16 +657,12 @@
       if (!tab.dirty) {
         tab.dirty = true;
         renderTabs();
-        updateStatusBar();
       }
     }
     syncHighlightAndLines();
-    updateCursor();
   });
 
   el.editor.addEventListener("scroll", syncScroll);
-  el.editor.addEventListener("click", updateCursor);
-  el.editor.addEventListener("keyup", updateCursor);
 
   el.editor.addEventListener("keydown", (e) => {
     if (e.key === "Tab") {
@@ -736,17 +677,12 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !el.templateModal.classList.contains("hidden")) {
-      e.preventDefault();
-      closeTemplateModal();
-      return;
-    }
     const ctrl = e.ctrlKey || e.metaKey;
     if (!ctrl) return;
     const key = e.key.toLowerCase();
     if (key === "n" && e.shiftKey) {
       e.preventDefault();
-      openTemplateModal();
+      focusTemplates();
     } else if (key === "n") {
       e.preventDefault();
       createTab();
@@ -770,6 +706,6 @@
   });
 
   // Boot
-  renderTemplateGrid();
+  renderTemplateList();
   createTab();
 })();
