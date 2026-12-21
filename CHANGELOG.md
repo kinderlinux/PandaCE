@@ -6,6 +6,12 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-21
+
+### Changed
+- Reverted to Tauri v2 + Rust desktop architecture after iced runtime panic.
+- Restored v1.2.0 editor UI/features as stable base.
+
 ## [1.3.0] - 2026-12-21
 
 ### Changed

@@ -1,37 +1,25 @@
 # PandaCE
 
-Minimal VS Code-like desktop code editor built in pure Rust with [`iced`](https://github.com/iced-rs/iced) and [`rfd`](https://github.com/PolyMeilex/rfd). No Tauri, no webview, no HTML/CSS/JS runtime.
+Minimal VS Code-like desktop code editor built with Rust + Tauri v2 and plain HTML/CSS/JS.
 
 ## Run
 
-Prerequisites: Rust toolchain (stable).
+Prerequisites: Rust toolchain and `tauri-cli` (`cargo install tauri-cli --version "^2"`), plus platform WebView dependencies for Tauri v2.
 
 ```bash
-cargo run
+cargo tauri dev
 ```
 
 Build release binary:
 
 ```bash
-cargo build --release
+cargo tauri build
 ```
-
-## Features
-
-- New File, Open File, Open Folder, Save, Save As (native dialogs)
-- Multiple tabs with switch, close, and dirty indicator (`●`)
-- Multiline monospace editor with line numbers gutter
-- Sidebar Templates section (20 formats) with starter snippets containing `Star PandaCE on GitHub`
-- Expandable folder file tree sidebar
-- Working directory display (Save/Save As defaults to it)
-- Case-insensitive Find (`Ctrl+F`) with Next/Prev
-- Compact status line (path, language, cursor line/col, dirty state)
-- Muted VS Code-like Dark and White themes toggle
-- Non-panicking error banner in the UI
 
 ## Shortcuts
 
 - `Ctrl+N`: New file
+- `Ctrl+Shift+N`: Focus templates section in sidebar
 - `Ctrl+O`: Open file
 - `Ctrl+S`: Save
 - `Ctrl+Shift+S`: Save As
@@ -40,4 +28,4 @@ cargo build --release
 
 ## Versioning
 
-PandaCE follows Semantic Versioning (`MAJOR.MINOR.PATCH`). Current version: `1.3.0`.
+PandaCE follows Semantic Versioning (`MAJOR.MINOR.PATCH`). Update `CHANGELOG.md` on each release and tag releases as `vX.Y.Z`.
