@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="black">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,33 +11,66 @@
     <header class="topbar" role="toolbar" aria-label="Main toolbar">
       <div class="brand">PandaCE</div>
       <div class="toolbar-actions">
-        <button id="btn-new" type="button" title="New File (Ctrl+N)">New</button>
-        <button id="btn-open-file" type="button" title="Open File (Ctrl+O)">Open File</button>
-        <button id="btn-open-folder" type="button" title="Open Folder">Open Folder</button>
-        <button id="btn-save" type="button" title="Save (Ctrl+S)">Save</button>
-        <button id="btn-save-as" type="button" title="Save As (Ctrl+Shift+S)">Save As</button>
+        <button id="btn-new" class="tool-btn" type="button" title="New File (Ctrl+N)" aria-label="New File">
+          <img class="ui-icon" src="assets/icons/svg/new_file.svg" alt="" aria-hidden="true" />
+        </button>
+        <button id="btn-template" class="tool-btn" type="button" title="New From Template (Ctrl+Shift+N)" aria-label="New From Template">
+          <img class="ui-icon" src="assets/icons/svg/template.svg" alt="" aria-hidden="true" />
+          <span class="btn-label">Template</span>
+        </button>
+        <button id="btn-open-file" class="tool-btn" type="button" title="Open File (Ctrl+O)" aria-label="Open File">
+          <img class="ui-icon" src="assets/icons/svg/open_file.svg" alt="" aria-hidden="true" />
+        </button>
+        <button id="btn-open-folder" class="tool-btn" type="button" title="Open Folder" aria-label="Open Folder">
+          <img class="ui-icon" src="assets/icons/svg/open_folder.svg" alt="" aria-hidden="true" />
+        </button>
+        <span class="toolbar-sep" aria-hidden="true"></span>
+        <button id="btn-save" class="tool-btn" type="button" title="Save (Ctrl+S)" aria-label="Save">
+          <img class="ui-icon" src="assets/icons/svg/save.svg" alt="" aria-hidden="true" />
+        </button>
+        <button id="btn-save-as" class="tool-btn" type="button" title="Save As (Ctrl+Shift+S)" aria-label="Save As">
+          <span class="btn-label">Save As</span>
+        </button>
+        <span class="toolbar-sep" aria-hidden="true"></span>
+        <button id="btn-working-dir" class="tool-btn" type="button" title="Set Working Directory" aria-label="Set Working Directory">
+          <img class="ui-icon" src="assets/icons/svg/working_dir.svg" alt="" aria-hidden="true" />
+          <span class="btn-label">Work Dir</span>
+        </button>
       </div>
       <div class="toolbar-right">
-        <button id="btn-theme" type="button" title="Toggle Black / White theme" aria-label="Toggle theme">Theme: Black</button>
+        <button id="btn-theme" class="tool-btn theme-btn" type="button" title="Toggle Dark / White theme" aria-label="Toggle theme">
+          <img class="ui-icon" src="assets/icons/svg/theme.svg" alt="" aria-hidden="true" />
+          <span id="theme-label" class="btn-label">Dark</span>
+        </button>
       </div>
     </header>
 
     <div class="workspace">
       <nav class="activity-bar" aria-label="Activity bar">
         <button id="act-explorer" class="activity-btn active" type="button" title="Toggle Explorer" aria-label="Explorer" aria-pressed="true">
-          <span aria-hidden="true">▣</span>
+          <img class="ui-icon" src="assets/icons/svg/explorer.svg" alt="" aria-hidden="true" />
         </button>
         <button id="act-search" class="activity-btn" type="button" title="Find (Ctrl+F)" aria-label="Find" aria-pressed="false">
-          <span aria-hidden="true">⌕</span>
+          <img class="ui-icon" src="assets/icons/svg/search.svg" alt="" aria-hidden="true" />
+        </button>
+        <button id="act-template" class="activity-btn" type="button" title="New From Template (Ctrl+Shift+N)" aria-label="New From Template">
+          <img class="ui-icon" src="assets/icons/svg/template.svg" alt="" aria-hidden="true" />
         </button>
       </nav>
 
       <aside id="sidebar" class="sidebar" aria-label="File Explorer">
         <div class="sidebar-header">
           <span class="sidebar-title">EXPLORER</span>
-          <button id="btn-sidebar-open" class="icon-btn" type="button" title="Open Folder" aria-label="Open Folder">+</button>
+          <div class="sidebar-actions">
+            <button id="btn-sidebar-workdir" class="icon-btn" type="button" title="Set Working Directory" aria-label="Set Working Directory">
+              <img class="ui-icon" src="assets/icons/svg/working_dir.svg" alt="" aria-hidden="true" />
+            </button>
+            <button id="btn-sidebar-open" class="icon-btn" type="button" title="Open Folder" aria-label="Open Folder">
+              <img class="ui-icon" src="assets/icons/svg/open_folder.svg" alt="" aria-hidden="true" />
+            </button>
+          </div>
         </div>
-        <div id="folder-label" class="folder-label">No folder opened</div>
+        <div id="folder-label" class="folder-label" title="No folder opened">No folder opened</div>
         <div id="file-tree" class="file-tree" role="tree" aria-label="Files"></div>
       </aside>
 
@@ -49,7 +82,9 @@
           <span id="find-count" class="find-count" aria-live="polite">0/0</span>
           <button id="btn-find-prev" class="icon-btn" type="button" title="Previous match" aria-label="Previous match">&lt;</button>
           <button id="btn-find-next" class="icon-btn" type="button" title="Next match" aria-label="Next match">&gt;</button>
-          <button id="btn-find-close" class="icon-btn" type="button" title="Close (Esc)" aria-label="Close find bar">×</button>
+          <button id="btn-find-close" class="icon-btn" type="button" title="Close (Esc)" aria-label="Close find bar">
+            <img class="ui-icon" src="assets/icons/svg/close.svg" alt="" aria-hidden="true" />
+          </button>
         </div>
 
         <div class="editor-shell">
@@ -73,6 +108,7 @@
 
     <footer class="status-bar" role="status" aria-live="polite">
       <div class="status-left">
+        <span id="status-workdir" class="status-item status-workdir" title="Working directory">cwd: (unset)</span>
         <span id="status-path" class="status-item">Untitled</span>
         <span id="status-dirty" class="status-item dirty-badge hidden">Modified</span>
         <span id="status-msg" class="status-item status-msg"></span>
@@ -82,6 +118,18 @@
         <span id="status-lang" class="status-item">Plain Text</span>
       </div>
     </footer>
+  </div>
+
+  <div id="template-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="template-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <span id="template-modal-title" class="modal-title">New From Template</span>
+        <button id="btn-template-close" class="icon-btn" type="button" title="Close (Esc)" aria-label="Close template picker">
+          <img class="ui-icon" src="assets/icons/svg/close.svg" alt="" aria-hidden="true" />
+        </button>
+      </div>
+      <div id="template-grid" class="template-grid" role="list"></div>
+    </div>
   </div>
 
   <script src="main.js"></script>

@@ -70,8 +70,13 @@ fn pick_folder() -> Option<String> {
 }
 
 #[tauri::command]
-fn save_dialog(default_name: Option<String>) -> Option<String> {
+fn save_dialog(default_name: Option<String>, default_dir: Option<String>) -> Option<String> {
     let mut dialog = rfd::FileDialog::new();
+    if let Some(dir) = default_dir {
+        if !dir.is_empty() && Path::new(&dir).is_dir() {
+            dialog = dialog.set_directory(dir);
+        }
+    }
     if let Some(name) = default_name {
         if !name.is_empty() {
             dialog = dialog.set_file_name(name);

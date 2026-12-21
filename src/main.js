@@ -28,9 +28,56 @@
     go: "Go",
     rb: "Ruby",
     php: "PHP",
+    lua: "Lua",
     asm: "Assembly",
     s: "Assembly",
   };
+
+  const EXT_ICON_MAP = {
+    py: "assets/fileicons/python.svg",
+    rs: "assets/fileicons/rust.svg",
+    js: "assets/fileicons/javascript.svg",
+    ts: "assets/fileicons/typescript.svg",
+    html: "assets/fileicons/html.svg",
+    css: "assets/fileicons/css.svg",
+    json: "assets/fileicons/json.svg",
+    md: "assets/fileicons/markdown.svg",
+    c: "assets/fileicons/c.svg",
+    h: "assets/fileicons/c.svg",
+    cpp: "assets/fileicons/cpp.svg",
+    java: "assets/fileicons/java.svg",
+    go: "assets/fileicons/go.svg",
+    php: "assets/fileicons/php.svg",
+    rb: "assets/fileicons/ruby.svg",
+    sh: "assets/fileicons/bash.svg",
+    yaml: "assets/fileicons/yaml.svg",
+    yml: "assets/fileicons/yaml.svg",
+    toml: "assets/fileicons/toml.svg",
+    lua: "assets/fileicons/lua.svg",
+  };
+
+  const TEMPLATES = [
+    { name: "Plain Text", filename: "untitled.txt", ext: "txt", lang: "Plain Text", icon: null, content: "" },
+    { name: "Python", filename: "untitled.py", ext: "py", lang: "Python", icon: "assets/fileicons/python.svg", content: 'def main():\n    print("Hello, PandaCE!")\n\nif __name__ == "__main__":\n    main()\n' },
+    { name: "Rust", filename: "untitled.rs", ext: "rs", lang: "Rust", icon: "assets/fileicons/rust.svg", content: 'fn main() {\n    println!("Hello, PandaCE!");\n}\n' },
+    { name: "JavaScript", filename: "untitled.js", ext: "js", lang: "JavaScript", icon: "assets/fileicons/javascript.svg", content: 'console.log("Hello, PandaCE!");\n' },
+    { name: "TypeScript", filename: "untitled.ts", ext: "ts", lang: "TypeScript", icon: "assets/fileicons/typescript.svg", content: 'const message: string = "Hello, PandaCE!";\nconsole.log(message);\n' },
+    { name: "HTML", filename: "untitled.html", ext: "html", lang: "HTML", icon: "assets/fileicons/html.svg", content: '<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8" /><title>Document</title></head>\n<body>\n</body>\n</html>\n' },
+    { name: "CSS", filename: "untitled.css", ext: "css", lang: "CSS", icon: "assets/fileicons/css.svg", content: ':root {\n  color-scheme: dark light;\n}\n' },
+    { name: "JSON", filename: "untitled.json", ext: "json", lang: "JSON", icon: "assets/fileicons/json.svg", content: '{\n  "name": "example"\n}\n' },
+    { name: "TOML", filename: "untitled.toml", ext: "toml", lang: "TOML", icon: "assets/fileicons/toml.svg", content: '[package]\nname = "example"\nversion = "0.1.0"\n' },
+    { name: "YAML", filename: "untitled.yaml", ext: "yaml", lang: "YAML", icon: "assets/fileicons/yaml.svg", content: 'name: example\nversion: 1.0\n' },
+    { name: "Markdown", filename: "untitled.md", ext: "md", lang: "Markdown", icon: "assets/fileicons/markdown.svg", content: '# Title\n\nWrite here.\n' },
+    { name: "C", filename: "untitled.c", ext: "c", lang: "C", icon: "assets/fileicons/c.svg", content: '#include <stdio.h>\n\nint main(void) {\n    printf("Hello, PandaCE!\\n");\n    return 0;\n}\n' },
+    { name: "C++", filename: "untitled.cpp", ext: "cpp", lang: "C++", icon: "assets/fileicons/cpp.svg", content: '#include <iostream>\n\nint main() {\n    std::cout << "Hello, PandaCE!\\n";\n    return 0;\n}\n' },
+    { name: "Java", filename: "Main.java", ext: "java", lang: "Java", icon: "assets/fileicons/java.svg", content: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, PandaCE!");\n    }\n}\n' },
+    { name: "Go", filename: "main.go", ext: "go", lang: "Go", icon: "assets/fileicons/go.svg", content: 'package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, PandaCE!")\n}\n' },
+    { name: "PHP", filename: "untitled.php", ext: "php", lang: "PHP", icon: "assets/fileicons/php.svg", content: '<?php\necho "Hello, PandaCE!\\n";\n' },
+    { name: "Ruby", filename: "untitled.rb", ext: "rb", lang: "Ruby", icon: "assets/fileicons/ruby.svg", content: 'puts "Hello, PandaCE!"\n' },
+    { name: "Bash", filename: "untitled.sh", ext: "sh", lang: "Shell", icon: "assets/fileicons/bash.svg", content: '#!/usr/bin/env bash\necho "Hello, PandaCE!"\n' },
+    { name: "Lua", filename: "untitled.lua", ext: "lua", lang: "Lua", icon: "assets/fileicons/lua.svg", content: 'print("Hello, PandaCE!")\n' },
+    { name: "ASM", filename: "untitled.asm", ext: "asm", lang: "Assembly", icon: null, content: 'section .text\n    global _start\n_start:\n    ret\n' },
+  ];
 
   const KEYWORDS = new Set([
     "fn", "let", "mut", "pub", "struct", "enum", "impl", "trait", "for", "while",
@@ -43,6 +90,7 @@
     "char", "void", "bool", "string", "package", "func", "defer", "go", "select",
     "end", "do", "elsif", "unless", "echo", "public", "private", "protected",
     "mov", "jmp", "call", "ret", "push", "pop", "eax", "rax", "ebx", "rbx",
+    "local", "then", "elseif", "section", "global",
   ]);
 
   const state = {
@@ -50,9 +98,10 @@
     activeId: null,
     nextTabId: 1,
     folderPath: null,
+    workingDir: null,
     expandedDirs: new Set(),
     dirCache: new Map(),
-    theme: "black",
+    theme: "dark",
     findMatches: [],
     findIndex: -1,
     msgTimer: null,
@@ -61,15 +110,20 @@
   const el = {
     html: document.documentElement,
     btnNew: document.getElementById("btn-new"),
+    btnTemplate: document.getElementById("btn-template"),
     btnOpenFile: document.getElementById("btn-open-file"),
     btnOpenFolder: document.getElementById("btn-open-folder"),
     btnSave: document.getElementById("btn-save"),
     btnSaveAs: document.getElementById("btn-save-as"),
+    btnWorkingDir: document.getElementById("btn-working-dir"),
     btnTheme: document.getElementById("btn-theme"),
+    themeLabel: document.getElementById("theme-label"),
     actExplorer: document.getElementById("act-explorer"),
     actSearch: document.getElementById("act-search"),
+    actTemplate: document.getElementById("act-template"),
     sidebar: document.getElementById("sidebar"),
     btnSidebarOpen: document.getElementById("btn-sidebar-open"),
+    btnSidebarWorkdir: document.getElementById("btn-sidebar-workdir"),
     folderLabel: document.getElementById("folder-label"),
     fileTree: document.getElementById("file-tree"),
     tabBar: document.getElementById("tab-bar"),
@@ -83,11 +137,15 @@
     highlightLayer: document.getElementById("highlight-layer"),
     highlightCode: document.getElementById("highlight-code"),
     editor: document.getElementById("editor-input"),
+    statusWorkdir: document.getElementById("status-workdir"),
     statusPath: document.getElementById("status-path"),
     statusDirty: document.getElementById("status-dirty"),
     statusMsg: document.getElementById("status-msg"),
     statusCursor: document.getElementById("status-cursor"),
     statusLang: document.getElementById("status-lang"),
+    templateModal: document.getElementById("template-modal"),
+    templateGrid: document.getElementById("template-grid"),
+    btnTemplateClose: document.getElementById("btn-template-close"),
   };
 
   function getExt(path) {
@@ -102,12 +160,44 @@
     return path.split(/[/\\]/).pop() || path;
   }
 
-  function detectLang(path) {
-    return LANG_MAP[getExt(path)] || "Plain Text";
+  function detectLang(nameOrPath) {
+    return LANG_MAP[getExt(nameOrPath)] || "Plain Text";
+  }
+
+  function createFileIconEl(nameOrPath, isDir = false) {
+    const img = document.createElement("img");
+    img.alt = "";
+    img.setAttribute("aria-hidden", "true");
+    if (isDir) {
+      img.className = "ui-icon tree-icon";
+      img.src = "assets/icons/svg/folder.svg";
+      return img;
+    }
+    const ext = getExt(nameOrPath);
+    const mapped = EXT_ICON_MAP[ext];
+    if (mapped) {
+      img.className = "file-icon tree-icon";
+      img.src = mapped;
+    } else {
+      img.className = "ui-icon tree-icon";
+      img.src = "assets/icons/svg/file.svg";
+    }
+    return img;
   }
 
   function activeTab() {
     return state.tabs.find((t) => t.id === state.activeId) || null;
+  }
+
+  function setWorkingDir(dir) {
+    state.workingDir = dir || null;
+    if (state.workingDir) {
+      el.statusWorkdir.textContent = `cwd: ${getBaseName(state.workingDir)}`;
+      el.statusWorkdir.title = `Working directory: ${state.workingDir}`;
+    } else {
+      el.statusWorkdir.textContent = "cwd: (unset)";
+      el.statusWorkdir.title = "Working directory not set";
+    }
   }
 
   function setStatus(message, isError = false) {
@@ -134,7 +224,7 @@
       return escapeHtml(text);
     }
     const tokenRe =
-      /(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+      /(\/\/[^\n]*|#[^\n]*|--[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
 
     let out = "";
     let last = 0;
@@ -142,7 +232,12 @@
     while ((m = tokenRe.exec(text)) !== null) {
       out += escapeHtml(text.slice(last, m.index));
       const tok = m[0];
-      if (tok.startsWith("//") || tok.startsWith("/*") || (tok.startsWith("#") && (lang === "Python" || lang === "Shell" || lang === "TOML" || lang === "YAML" || lang === "Ruby" || lang === "PHP"))) {
+      if (
+        tok.startsWith("//") ||
+        tok.startsWith("/*") ||
+        (tok.startsWith("--") && lang === "Lua") ||
+        (tok.startsWith("#") && (lang === "Python" || lang === "Shell" || lang === "TOML" || lang === "YAML" || lang === "Ruby" || lang === "PHP"))
+      ) {
         out += `<span class="tok-cmt">${escapeHtml(tok)}</span>`;
       } else if (tok.startsWith('"') || tok.startsWith("'") || tok.startsWith("`")) {
         out += `<span class="tok-str">${escapeHtml(tok)}</span>`;
@@ -198,6 +293,8 @@
       btn.setAttribute("aria-selected", tab.id === state.activeId ? "true" : "false");
       btn.title = tab.path || tab.name;
 
+      btn.appendChild(createFileIconEl(tab.path || tab.name, false));
+
       const label = document.createElement("span");
       label.className = "tab-label";
       label.textContent = tab.name;
@@ -214,8 +311,13 @@
       const closeBtn = document.createElement("button");
       closeBtn.type = "button";
       closeBtn.className = "tab-close";
-      closeBtn.textContent = "×";
       closeBtn.setAttribute("aria-label", `Close ${tab.name}`);
+      const closeIcon = document.createElement("img");
+      closeIcon.className = "ui-icon";
+      closeIcon.src = "assets/icons/svg/close.svg";
+      closeIcon.alt = "";
+      closeIcon.setAttribute("aria-hidden", "true");
+      closeBtn.appendChild(closeIcon);
       closeBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         closeTab(tab.id);
@@ -240,14 +342,14 @@
     el.statusLang.textContent = tab.lang;
   }
 
-  function createTab({ name = "Untitled", path = null, content = "" } = {}) {
+  function createTab({ name = "Untitled", path = null, content = "", lang = null, dirty = false } = {}) {
     const tab = {
       id: state.nextTabId++,
       name,
       path,
       content,
-      dirty: false,
-      lang: detectLang(path),
+      dirty,
+      lang: lang || detectLang(path || name),
     };
     state.tabs.push(tab);
     switchTab(tab.id);
@@ -315,6 +417,7 @@
       const folder = await invoke("pick_folder");
       if (!folder) return;
       state.folderPath = folder;
+      setWorkingDir(folder);
       state.expandedDirs.clear();
       state.dirCache.clear();
       state.expandedDirs.add(folder);
@@ -323,6 +426,17 @@
       await loadDir(folder);
       renderTree();
       setStatus(`Opened folder ${getBaseName(folder)}`);
+    } catch (err) {
+      setStatus(String(err), true);
+    }
+  }
+
+  async function setWorkingDirDialog() {
+    try {
+      const folder = await invoke("pick_folder");
+      if (!folder) return;
+      setWorkingDir(folder);
+      setStatus(`Working directory: ${getBaseName(folder)}`);
     } catch (err) {
       setStatus(String(err), true);
     }
@@ -344,7 +458,7 @@
       const row = document.createElement("button");
       row.type = "button";
       row.className = "tree-row" + (active && active.path === item.path ? " active" : "");
-      row.style.paddingLeft = `${10 + depth * 14}px`;
+      row.style.paddingLeft = `${8 + depth * 14}px`;
       row.setAttribute("role", "treeitem");
       row.title = item.path;
 
@@ -356,13 +470,14 @@
         glyph.textContent = expanded ? "▾" : "▸";
         row.setAttribute("aria-expanded", expanded ? "true" : "false");
       } else {
-        glyph.textContent = "·";
+        glyph.textContent = "";
       }
+
+      row.appendChild(glyph);
+      row.appendChild(createFileIconEl(item.name, item.is_dir));
 
       const name = document.createElement("span");
       name.textContent = item.name;
-
-      row.appendChild(glyph);
       row.appendChild(name);
 
       row.addEventListener("click", async () => {
@@ -400,7 +515,10 @@
     let targetPath = tab.path;
     if (!targetPath || forceSaveAs) {
       try {
-        targetPath = await invoke("save_dialog", { defaultName: tab.name });
+        targetPath = await invoke("save_dialog", {
+          defaultName: tab.name,
+          defaultDir: state.workingDir,
+        });
       } catch (err) {
         setStatus(String(err), true);
         return;
@@ -424,10 +542,73 @@
     }
   }
 
+  function renderTemplateGrid() {
+    el.templateGrid.innerHTML = "";
+    for (const tpl of TEMPLATES) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "template-card";
+      card.setAttribute("role", "listitem");
+
+      const icon = document.createElement("img");
+      icon.alt = "";
+      icon.setAttribute("aria-hidden", "true");
+      if (tpl.icon) {
+        icon.className = "file-icon";
+        icon.src = tpl.icon;
+      } else {
+        icon.className = "file-icon fallback";
+        icon.src = "assets/icons/svg/file.svg";
+      }
+
+      const textWrap = document.createElement("div");
+      textWrap.className = "template-card-text";
+
+      const title = document.createElement("span");
+      title.className = "template-name";
+      title.textContent = tpl.name;
+
+      const ext = document.createElement("span");
+      ext.className = "template-ext";
+      ext.textContent = `.${tpl.ext}`;
+
+      textWrap.appendChild(title);
+      textWrap.appendChild(ext);
+      card.appendChild(icon);
+      card.appendChild(textWrap);
+
+      card.addEventListener("click", () => {
+        createTab({
+          name: tpl.filename,
+          path: null,
+          content: tpl.content,
+          lang: tpl.lang,
+          dirty: tpl.content.length > 0,
+        });
+        closeTemplateModal();
+        el.editor.focus();
+        setStatus(`Created ${tpl.filename} (${tpl.name})`);
+      });
+
+      el.templateGrid.appendChild(card);
+    }
+  }
+
+  function openTemplateModal() {
+    el.templateModal.classList.remove("hidden");
+    const first = el.templateGrid.querySelector(".template-card");
+    if (first) first.focus();
+  }
+
+  function closeTemplateModal() {
+    el.templateModal.classList.add("hidden");
+    el.editor.focus();
+  }
+
   function toggleTheme() {
-    state.theme = state.theme === "black" ? "white" : "black";
+    state.theme = state.theme === "dark" ? "white" : "dark";
     el.html.setAttribute("data-theme", state.theme);
-    el.btnTheme.textContent = state.theme === "black" ? "Theme: Black" : "Theme: White";
+    el.themeLabel.textContent = state.theme === "dark" ? "Dark" : "White";
   }
 
   function toggleSidebar() {
@@ -492,9 +673,18 @@
 
   // Event bindings
   el.btnNew.addEventListener("click", () => createTab());
+  el.btnTemplate.addEventListener("click", openTemplateModal);
+  el.actTemplate.addEventListener("click", openTemplateModal);
+  el.btnTemplateClose.addEventListener("click", closeTemplateModal);
+  el.templateModal.addEventListener("click", (e) => {
+    if (e.target === el.templateModal) closeTemplateModal();
+  });
+
   el.btnOpenFile.addEventListener("click", openFileDialog);
   el.btnOpenFolder.addEventListener("click", openFolderDialog);
   el.btnSidebarOpen.addEventListener("click", openFolderDialog);
+  el.btnWorkingDir.addEventListener("click", setWorkingDirDialog);
+  el.btnSidebarWorkdir.addEventListener("click", setWorkingDirDialog);
   el.btnSave.addEventListener("click", () => saveActive(false));
   el.btnSaveAs.addEventListener("click", () => saveActive(true));
   el.btnTheme.addEventListener("click", toggleTheme);
@@ -546,10 +736,18 @@
   });
 
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !el.templateModal.classList.contains("hidden")) {
+      e.preventDefault();
+      closeTemplateModal();
+      return;
+    }
     const ctrl = e.ctrlKey || e.metaKey;
     if (!ctrl) return;
     const key = e.key.toLowerCase();
-    if (key === "n") {
+    if (key === "n" && e.shiftKey) {
+      e.preventDefault();
+      openTemplateModal();
+    } else if (key === "n") {
       e.preventDefault();
       createTab();
     } else if (key === "o") {
@@ -571,6 +769,7 @@
     }
   });
 
-  // Boot with one empty tab
+  // Boot
+  renderTemplateGrid();
   createTab();
 })();
