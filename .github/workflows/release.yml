@@ -1,0 +1,160 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release etiketi (ör. v1.0.0)"
+        required: true
+        type: string
+      title:
+        description: "Release başlığı (boşsa etiket kullanılır)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - id: meta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_TAG: ${{ inputs.tag }}
+          EVENT_TITLE: ${{ inputs.title }}
+        run: |
+          set -euo pipefail
+          TAG="${EVENT_TAG:-$GITHUB_REF_NAME}"
+          TITLE="${EVENT_TITLE:-$TAG}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+          EXISTING_TAGS="$(gh api --paginate "repos/$GH_REPO/releases" --jq '.[].tag_name')"
+          if ! printf '%s\n' "$EXISTING_TAGS" | grep -Fxq -- "$TAG"; then
+            EXTRA_ARGS=()
+            if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+              EXTRA_ARGS+=(--target "${GITHUB_SHA}")
+            fi
+            gh release create "$TAG" --draft --title "$TITLE" --notes "" "${EXTRA_ARGS[@]}"
+          fi
+
+  build:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows
+            os: windows-latest
+            target: ""
+            bundles: "msi,nsis"
+            bundle_dir: "src-tauri/target/release/bundle"
+          - name: linux
+            os: ubuntu-22.04
+            target: ""
+            bundles: "appimage,deb"
+            bundle_dir: "src-tauri/target/release/bundle"
+          - name: macos-arm64
+            os: macos-latest
+            target: "aarch64-apple-darwin"
+            bundles: "dmg"
+            bundle_dir: "src-tauri/target/aarch64-apple-darwin/release/bundle"
+          - name: macos-x64
+            os: macos-latest
+            target: "x86_64-apple-darwin"
+            bundles: "dmg"
+            bundle_dir: "src-tauri/target/x86_64-apple-darwin/release/bundle"
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@v4
+
+      - name: Linux bağımlılıkları
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libxdo-dev \
+            libssl-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf
+
+      - name: Node.js kur
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Rust kur
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Rust önbelleği
+        uses: swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.name }}
+          workspaces: "./src-tauri -> target"
+
+      - name: Frontend bağımlılıkları
+        if: hashFiles('package.json') != ''
+        shell: bash
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Derle
+        shell: bash
+        env:
+          NO_STRIP: "true"
+        run: |
+          ARGS=(build --bundles "${{ matrix.bundles }}")
+          if [[ -n "${{ matrix.target }}" ]]; then
+            ARGS+=(--target "${{ matrix.target }}")
+          fi
+
+          if [ -f package.json ]; then
+            npm run tauri -- "${ARGS[@]}"
+          else
+            cargo install tauri-cli --version "^2" --locked
+            cargo tauri "${ARGS[@]}"
+          fi
+
+      - name: Release'e yükle
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          BUNDLE_DIR: ${{ matrix.bundle_dir }}
+        run: |
+          set -euo pipefail
+          ASSETS=()
+          while IFS= read -r -d '' file; do
+            ASSETS+=("$file")
+          done < <(find "$BUNDLE_DIR" -maxdepth 2 -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.dmg' \) -print0)
+
+          if (( ${#ASSETS[@]} == 0 )); then
+            echo "Yüklenecek dosya bulunamadı: $BUNDLE_DIR" >&2
+            exit 1
+          fi
+
+          gh release upload "$TAG" "${ASSETS[@]}" --clobber
