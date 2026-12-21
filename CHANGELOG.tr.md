@@ -1,0 +1,70 @@
+# Değişiklik Günlüğü
+
+Bu projedeki önemli tüm değişiklikler bu dosyada belgelenecektir.
+
+Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MINOR.PATCH).
+
+## [Yayınlanmamış]
+
+## [1.5.0] - 2026-12-21
+
+### Eklendi
+- VS Code tarzı üst menü çubuğu (`File`, `Edit`, `Selection`, `View`), açılır menüler ve ortalanmış `Search` çubuğu.
+- Canlı dosya simgesi ve şablon filtresiyle aşağı açılan Yeni Dosya menüsü.
+- Görünüm, Düzenleyici seçenekleri ve kalıcı tercihler (`localStorage`) içeren Ayarlar görünümü (`Ctrl+,`).
+- Ayarlar içinde VS Code varsayılanları ve tek tıkla sıfırlama içeren özelleştirilebilir Kısayol Tuşları bölümü.
+
+### Değişti
+- Sol kenar çubuğundaki Şablonlar bölümü kaldırıldı.
+- Ayarlar dişli simgesi etkinlik çubuğunun en altına taşındı.
+- Uygulama sürümü 1.5.0'a yükseltildi.
+
+## [1.4.0] - 2026-12-21
+
+### Değişti
+- iced çalışma zamanı panik hatasının ardından Tauri v2 + Rust masaüstü mimarisine geri dönüldü.
+- Kararlı temel olarak v1.2.0 düzenleyici arayüzü/özellikleri geri yüklendi.
+
+## [1.3.0] - 2026-12-21
+
+### Değişti
+- PandaCE, `iced` kullanılarak saf Rust masaüstü uygulaması olarak yeniden yazıldı (Tauri/webview katmanı kaldırıldı).
+- Metin/unicode arayüz kontrolleriyle VS Code benzeri yumuşak Koyu/Beyaz temalar korundu.
+- Yeni dosya akışında şablonlar kenar çubuğundaki Şablonlar bölümüne taşındı.
+- Uygulama sürümü 1.3.0'a yükseltildi.
+
+## [1.2.0] - 2026-12-21
+
+### Eklendi
+- "Star PandaCE on GitHub" başlangıç metni içeren 20 biçimli kenar çubuğu Şablonlar bölümü.
+
+### Değişti
+- Tema bağımsız mask-image işleme ile arayüz simgeleri düzeltildi.
+- Şablon seçici modal pencereden kenar çubuğu bölümüne taşındı.
+- Uygulama sürümü 1.2.0'a yükseltildi.
+
+### Kaldırıldı
+- Alt durum çubuğu.
+
+## [1.1.0] - 2026-12-21
+
+### Eklendi
+- 20 biçimli, başlangıç kod parçacıkları ve dosya türü simgeleri içeren Şablondan Yeni modalı.
+- Çalışma dizini göstergesi ve Çalışma Dizinini Ayarla eylemi; kaydetme iletişim kutusu varsayılan olarak çalışma dizinini kullanır.
+- Arayüz düğmesi simge varlıkları (512x512 PNG + SVG) ve dosya türü simgeleri (Wikimedia/Devicon).
+
+### Değişti
+- Arayüz, VS Code benzeri yumuşak Koyu/Beyaz temalarla yeniden tasarlandı.
+- Metin kontrolleri SVG simge düğmeleriyle değiştirildi.
+- Uygulama sürümü 1.1.0'a yükseltildi.
+
+## [1.0.0] - 2026-05-13
+
+### Eklendi
+- İlk PandaCE MVP'si.
+- Tauri + Rust masaüstü uygulama kabuğu.
+- VS Code benzeri yerleşim (etkinlik çubuğu, kenar çubuğu gezgini, sekmeler, düzenleyici, durum çubuğu).
+- Aç/Kapa geçişli Siyah/Beyaz temalar.
+- Aç/Yeni/Kaydet/Farklı Kaydet ve klasör ağacı.
+- Yaygın kod dosyaları için temel sözdizimi vurgulama.
+- Bul (Ctrl+F) ve klavye kısayolları.

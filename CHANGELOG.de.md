@@ -1,0 +1,70 @@
+# Änderungsprotokoll
+
+Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
+
+Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (MAJOR.MINOR.PATCH).
+
+## [Unveröffentlicht]
+
+## [1.5.0] - 2026-12-21
+
+### Hinzugefügt
+- VS-Code-ähnliche obere Menüleiste (`File`, `Edit`, `Selection`, `View`) mit Dropdown-Menüs und zentrierter `Search`-Leiste.
+- Nach unten öffnendes „Neue Datei“-Dropdown mit Live-Dateisymbol und Vorlagenfilter.
+- Einstellungsansicht (`Ctrl+,`) mit Darstellung, Editor-Optionen und gespeicherten Einstellungen (`localStorage`).
+- Anpassbarer Tastenkürzel-Bereich in den Einstellungen mit VS-Code-Standardwerten und Ein-Klick-Zurücksetzen.
+
+### Geändert
+- Vorlagenbereich in der linken Seitenleiste entfernt.
+- Zahnrad-Symbol für Einstellungen an das untere Ende der Aktivitätsleiste verschoben.
+- App-Version auf 1.5.0 erhöht.
+
+## [1.4.0] - 2026-12-21
+
+### Geändert
+- Nach einem iced-Laufzeit-Panic zurück zur Tauri-v2- + Rust-Desktop-Architektur.
+- Editor-UI/Funktionen von v1.2.0 als stabile Basis wiederhergestellt.
+
+## [1.3.0] - 2026-12-21
+
+### Geändert
+- PandaCE als reine Rust-Desktop-App mit `iced` neu geschrieben (Tauri/Webview-Stack entfernt).
+- VS-Code-ähnliche, gedämpfte Dark/White-Themes mit Text/Unicode-UI-Steuerelementen beibehalten.
+- Vorlagen im Neue-Datei-Ablauf in den Seitenleistenbereich „Vorlagen“ verschoben.
+- App-Version auf 1.3.0 erhöht.
+
+## [1.2.0] - 2026-12-21
+
+### Hinzugefügt
+- Seitenleistenbereich „Vorlagen“ (20 Formate) mit Starter-Snippets mit dem Text „Star PandaCE on GitHub“.
+
+### Geändert
+- UI-Symbole mit theme-unabhängigem Mask-Image-Rendering korrigiert.
+- Vorlagenauswahl vom Modal in den Seitenleistenbereich verschoben.
+- App-Version auf 1.2.0 erhöht.
+
+### Entfernt
+- Untere Statusleiste.
+
+## [1.1.0] - 2026-12-21
+
+### Hinzugefügt
+- „Neu aus Vorlage“-Modal (20 Formate) mit Starter-Snippets und Dateityp-Symbolen.
+- Arbeitsverzeichnis-Anzeige und Aktion „Arbeitsverzeichnis festlegen“; Speicherdialog nutzt standardmäßig das Arbeitsverzeichnis.
+- UI-Button-Symbole (512x512 PNG + SVG) und Dateityp-Symbole (Wikimedia/Devicon).
+
+### Geändert
+- UI mit gedämpften, VS-Code-ähnlichen Dark/White-Themes neu gestaltet.
+- Textsteuerungen durch SVG-Symbolschaltflächen ersetzt.
+- App-Version auf 1.1.0 erhöht.
+
+## [1.0.0] - 2026-05-13
+
+### Hinzugefügt
+- Erstes PandaCE-MVP.
+- Tauri- + Rust-Desktop-App-Shell.
+- VS-Code-ähnliches Layout (Aktivitätsleiste, Seitenleisten-Explorer, Tabs, Editor, Statusleiste).
+- Schwarz/Weiß-Themes mit Umschalter.
+- Öffnen/Neu/Speichern/Speichern unter und Ordnerbaum.
+- Einfache Syntaxhervorhebung für gängige Codedateien.
+- Suchen (Ctrl+F) und Tastenkürzel.
