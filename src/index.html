@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="black">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PandaCE</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" role="toolbar" aria-label="Main toolbar">
+      <div class="brand">PandaCE</div>
+      <div class="toolbar-actions">
+        <button id="btn-new" type="button" title="New File (Ctrl+N)">New</button>
+        <button id="btn-open-file" type="button" title="Open File (Ctrl+O)">Open File</button>
+        <button id="btn-open-folder" type="button" title="Open Folder">Open Folder</button>
+        <button id="btn-save" type="button" title="Save (Ctrl+S)">Save</button>
+        <button id="btn-save-as" type="button" title="Save As (Ctrl+Shift+S)">Save As</button>
+      </div>
+      <div class="toolbar-right">
+        <button id="btn-theme" type="button" title="Toggle Black / White theme" aria-label="Toggle theme">Theme: Black</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <nav class="activity-bar" aria-label="Activity bar">
+        <button id="act-explorer" class="activity-btn active" type="button" title="Toggle Explorer" aria-label="Explorer" aria-pressed="true">
+          <span aria-hidden="true">▣</span>
+        </button>
+        <button id="act-search" class="activity-btn" type="button" title="Find (Ctrl+F)" aria-label="Find" aria-pressed="false">
+          <span aria-hidden="true">⌕</span>
+        </button>
+      </nav>
+
+      <aside id="sidebar" class="sidebar" aria-label="File Explorer">
+        <div class="sidebar-header">
+          <span class="sidebar-title">EXPLORER</span>
+          <button id="btn-sidebar-open" class="icon-btn" type="button" title="Open Folder" aria-label="Open Folder">+</button>
+        </div>
+        <div id="folder-label" class="folder-label">No folder opened</div>
+        <div id="file-tree" class="file-tree" role="tree" aria-label="Files"></div>
+      </aside>
+
+      <main class="main-area">
+        <div id="tab-bar" class="tab-bar" role="tablist" aria-label="Open files"></div>
+
+        <div id="find-bar" class="find-bar hidden" role="search" aria-label="Find in file">
+          <input id="find-input" type="text" placeholder="Find (case-insensitive)..." aria-label="Find query" />
+          <span id="find-count" class="find-count" aria-live="polite">0/0</span>
+          <button id="btn-find-prev" class="icon-btn" type="button" title="Previous match" aria-label="Previous match">&lt;</button>
+          <button id="btn-find-next" class="icon-btn" type="button" title="Next match" aria-label="Next match">&gt;</button>
+          <button id="btn-find-close" class="icon-btn" type="button" title="Close (Esc)" aria-label="Close find bar">×</button>
+        </div>
+
+        <div class="editor-shell">
+          <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+          <div class="editor-surface">
+            <pre id="highlight-layer" class="highlight-layer" aria-hidden="true"><code id="highlight-code"></code></pre>
+            <textarea
+              id="editor-input"
+              class="editor-input"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              wrap="off"
+              aria-label="Code editor"
+            ></textarea>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer class="status-bar" role="status" aria-live="polite">
+      <div class="status-left">
+        <span id="status-path" class="status-item">Untitled</span>
+        <span id="status-dirty" class="status-item dirty-badge hidden">Modified</span>
+        <span id="status-msg" class="status-item status-msg"></span>
+      </div>
+      <div class="status-right">
+        <span id="status-cursor" class="status-item">Ln 1, Col 1</span>
+        <span id="status-lang" class="status-item">Plain Text</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
