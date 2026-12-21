@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "PandaCE",
-  "version": "1.4.0",
-  "identifier": "com.pandace.editor",
+  "version": "1.5.0",
+  "identifier": "pandace.kinderlinux.github",
   "build": {
     "frontendDist": "../src"
   },

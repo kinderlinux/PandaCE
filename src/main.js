@@ -106,26 +106,67 @@
     findIndex: -1,
   };
 
+  const DEFAULT_KEYBINDINGS = {
+    newFile: "Ctrl+N",
+    newFileDialog: "Ctrl+Alt+N",
+    openFile: "Ctrl+O",
+    save: "Ctrl+S",
+    saveAs: "Ctrl+Shift+S",
+    closeTab: "Ctrl+W",
+    find: "Ctrl+F",
+    toggleSidebar: "Ctrl+B",
+    settings: "Ctrl+,",
+    toggleComment: "Ctrl+/",
+    moveLineUp: "Alt+ArrowUp",
+    moveLineDown: "Alt+ArrowDown",
+    copyLineUp: "Shift+Alt+ArrowUp",
+    copyLineDown: "Shift+Alt+ArrowDown",
+    zoomIn: "Ctrl+=",
+    zoomOut: "Ctrl+-",
+  };
+
+  const KB_LABELS = {
+    newFile: "New Text File",
+    newFileDialog: "New File Dialog",
+    openFile: "Open File",
+    save: "Save",
+    saveAs: "Save As",
+    closeTab: "Close Editor",
+    find: "Find",
+    toggleSidebar: "Toggle Explorer",
+    settings: "Open Settings",
+    toggleComment: "Toggle Line Comment",
+    moveLineUp: "Move Line Up",
+    moveLineDown: "Move Line Down",
+    copyLineUp: "Copy Line Up",
+    copyLineDown: "Copy Line Down",
+    zoomIn: "Zoom In",
+    zoomOut: "Zoom Out",
+  };
+
   const el = {
     html: document.documentElement,
     btnNew: document.getElementById("btn-new"),
-    btnOpenFile: document.getElementById("btn-open-file"),
-    btnOpenFolder: document.getElementById("btn-open-folder"),
-    btnSave: document.getElementById("btn-save"),
-    btnSaveAs: document.getElementById("btn-save-as"),
-    btnWorkingDir: document.getElementById("btn-working-dir"),
+    btnTopbarSearch: document.getElementById("btn-topbar-search"),
     btnTheme: document.getElementById("btn-theme"),
     themeLabel: document.getElementById("theme-label"),
     actExplorer: document.getElementById("act-explorer"),
     actSearch: document.getElementById("act-search"),
-    actTemplate: document.getElementById("act-template"),
+    actSettings: document.getElementById("act-settings"),
     sidebar: document.getElementById("sidebar"),
     btnSidebarOpen: document.getElementById("btn-sidebar-open"),
     btnSidebarWorkdir: document.getElementById("btn-sidebar-workdir"),
     folderLabel: document.getElementById("folder-label"),
     fileTree: document.getElementById("file-tree"),
-    btnTemplatesToggle: document.getElementById("btn-templates-toggle"),
-    templateList: document.getElementById("template-list"),
+    settingsView: document.getElementById("settings-view"),
+    btnSettingsClose: document.getElementById("btn-settings-close"),
+    setTheme: document.getElementById("set-theme"),
+    setFontSize: document.getElementById("set-font-size"),
+    setTabSize: document.getElementById("set-tab-size"),
+    setWordWrap: document.getElementById("set-word-wrap"),
+    setLineNumbers: document.getElementById("set-line-numbers"),
+    keybindingsList: document.getElementById("keybindings-list"),
+    btnKbReset: document.getElementById("btn-kb-reset"),
     tabBar: document.getElementById("tab-bar"),
     findBar: document.getElementById("find-bar"),
     findInput: document.getElementById("find-input"),
@@ -137,6 +178,14 @@
     highlightLayer: document.getElementById("highlight-layer"),
     highlightCode: document.getElementById("highlight-code"),
     editor: document.getElementById("editor-input"),
+    newFileModal: document.getElementById("new-file-modal"),
+    newFileForm: document.getElementById("new-file-form"),
+    newFileName: document.getElementById("new-file-name"),
+    newFileIconSlot: document.getElementById("new-file-icon-slot"),
+    newFileFilter: document.getElementById("new-file-filter"),
+    newFileTemplates: document.getElementById("new-file-templates"),
+    btnNewFileClose: document.getElementById("btn-new-file-close"),
+    btnNewFileCancel: document.getElementById("btn-new-file-cancel"),
   };
 
   function getExt(path) {
@@ -490,72 +539,64 @@
     }
   }
 
-  function renderTemplateList() {
-    el.templateList.innerHTML = "";
-    for (const tpl of TEMPLATES) {
-      const row = document.createElement("button");
-      row.type = "button";
-      row.className = "template-item";
-      row.setAttribute("role", "listitem");
-      row.title = `New ${tpl.name} file (${tpl.filename})`;
+  function applySettings(s) {
+    state.theme = s.theme === "white" ? "white" : "dark";
+    el.html.setAttribute("data-theme", state.theme);
+    el.themeLabel.textContent = state.theme === "dark" ? "Dark" : "White";
+    el.setTheme.value = state.theme;
 
-      if (tpl.icon) {
-        const icon = document.createElement("img");
-        icon.alt = "";
-        icon.setAttribute("aria-hidden", "true");
-        icon.className = "file-icon";
-        icon.src = tpl.icon;
-        row.appendChild(icon);
-      } else {
-        row.appendChild(createUiIconEl("file"));
-      }
+    const fs = Math.min(24, Math.max(11, Number(s.fontSize) || 13));
+    document.documentElement.style.setProperty("--editor-font-size", `${fs}px`);
+    document.documentElement.style.setProperty("--editor-line-height", `${Math.round(fs * 1.54)}px`);
+    el.setFontSize.value = String(fs);
 
-      const name = document.createElement("span");
-      name.className = "template-name";
-      name.textContent = tpl.name;
+    const ts = [2, 4, 8].includes(Number(s.tabSize)) ? Number(s.tabSize) : 4;
+    state.tabSize = ts;
+    el.editor.style.tabSize = String(ts);
+    el.highlightLayer.style.tabSize = String(ts);
+    el.setTabSize.value = String(ts);
 
-      const ext = document.createElement("span");
-      ext.className = "template-ext";
-      ext.textContent = `.${tpl.ext}`;
+    const wrap = Boolean(s.wordWrap);
+    el.editor.setAttribute("wrap", wrap ? "soft" : "off");
+    el.editor.style.whiteSpace = wrap ? "pre-wrap" : "pre";
+    el.highlightLayer.style.whiteSpace = wrap ? "pre-wrap" : "pre";
+    el.setWordWrap.checked = wrap;
 
-      row.appendChild(name);
-      row.appendChild(ext);
+    const lineNums = s.lineNumbers !== false;
+    el.lineNumbers.classList.toggle("hidden", !lineNums);
+    el.setLineNumbers.checked = lineNums;
 
-      row.addEventListener("click", () => {
-        createTab({
-          name: tpl.filename,
-          path: null,
-          content: tpl.content,
-          lang: tpl.lang,
-          dirty: tpl.content.length > 0,
-        });
-        el.editor.focus();
-      });
+    try {
+      localStorage.setItem("pandace_settings", JSON.stringify({
+        theme: state.theme,
+        fontSize: fs,
+        tabSize: ts,
+        wordWrap: wrap,
+        lineNumbers: lineNums,
+      }));
+    } catch {}
+  }
 
-      el.templateList.appendChild(row);
+  function loadSettings() {
+    try {
+      const raw = localStorage.getItem("pandace_settings");
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
     }
   }
 
-  function setTemplatesExpanded(expanded) {
-    el.templateList.classList.toggle("hidden", !expanded);
-    el.btnTemplatesToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
-    const glyph = el.btnTemplatesToggle.querySelector(".section-glyph");
-    if (glyph) glyph.textContent = expanded ? "▾" : "▸";
-  }
-
-  function focusTemplates() {
-    if (el.sidebar.classList.contains("hidden")) {
-      toggleSidebar();
-    }
-    setTemplatesExpanded(true);
-    const first = el.templateList.querySelector(".template-item");
-    if (first) first.focus();
+  function toggleSettings(forceOpen) {
+    const isHidden = el.settingsView.classList.contains("hidden");
+    const open = typeof forceOpen === "boolean" ? forceOpen : isHidden;
+    el.settingsView.classList.toggle("hidden", !open);
+    el.actSettings.classList.toggle("active", open);
+    el.actSettings.setAttribute("aria-pressed", open ? "true" : "false");
+    if (!open) el.editor.focus();
   }
 
   function toggleTheme() {
-    state.theme = state.theme === "dark" ? "white" : "dark";
-    el.html.setAttribute("data-theme", state.theme);
-    el.themeLabel.textContent = state.theme === "dark" ? "Dark" : "White";
+    applySettings({ ...loadSettings(), theme: state.theme === "dark" ? "white" : "dark" });
   }
 
   function toggleSidebar() {
@@ -617,21 +658,292 @@
     selectCurrentMatch();
   }
 
+  let selectedNewFileTpl = TEMPLATES[0];
+
+  function updateNewFileIcon() {
+    el.newFileIconSlot.innerHTML = "";
+    const name = el.newFileName.value.trim() || selectedNewFileTpl.filename;
+    el.newFileIconSlot.appendChild(createFileIconEl(name, false));
+  }
+
+  function renderNewFileTemplates(filter = "") {
+    const q = filter.trim().toLowerCase();
+    el.newFileTemplates.innerHTML = "";
+    for (const tpl of TEMPLATES) {
+      if (q && !tpl.name.toLowerCase().includes(q) && !tpl.ext.toLowerCase().includes(q)) {
+        continue;
+      }
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dialog-tpl-item" + (tpl === selectedNewFileTpl ? " selected" : "");
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-selected", tpl === selectedNewFileTpl ? "true" : "false");
+
+      if (tpl.icon) {
+        const icon = document.createElement("img");
+        icon.alt = "";
+        icon.setAttribute("aria-hidden", "true");
+        icon.className = "file-icon";
+        icon.src = tpl.icon;
+        btn.appendChild(icon);
+      } else {
+        btn.appendChild(createUiIconEl("file"));
+      }
+
+      const text = document.createElement("div");
+      text.className = "dialog-tpl-text";
+      const name = document.createElement("span");
+      name.className = "dialog-tpl-name";
+      name.textContent = tpl.name;
+      const ext = document.createElement("span");
+      ext.className = "dialog-tpl-ext";
+      ext.textContent = `.${tpl.ext}`;
+      text.appendChild(name);
+      text.appendChild(ext);
+      btn.appendChild(text);
+
+      btn.addEventListener("click", () => {
+        selectedNewFileTpl = tpl;
+        const current = el.newFileName.value.trim();
+        const dot = current.lastIndexOf(".");
+        const stem = dot > 0 ? current.slice(0, dot) : (current || "untitled");
+        el.newFileName.value = tpl.filename.startsWith("untitled.") ? `${stem}.${tpl.ext}` : tpl.filename;
+        updateNewFileIcon();
+        renderNewFileTemplates(el.newFileFilter.value);
+        el.newFileName.focus();
+      });
+
+      el.newFileTemplates.appendChild(btn);
+    }
+  }
+
+  function openNewFileModal() {
+    selectedNewFileTpl = TEMPLATES[0];
+    el.newFileName.value = selectedNewFileTpl.filename;
+    el.newFileFilter.value = "";
+    updateNewFileIcon();
+    renderNewFileTemplates("");
+    el.newFileModal.classList.remove("hidden");
+    el.btnNew.setAttribute("aria-expanded", "true");
+    el.newFileName.focus();
+    const dot = el.newFileName.value.lastIndexOf(".");
+    el.newFileName.setSelectionRange(0, dot > 0 ? dot : el.newFileName.value.length);
+  }
+
+  function closeNewFileModal() {
+    el.newFileModal.classList.add("hidden");
+    el.btnNew.setAttribute("aria-expanded", "false");
+    el.editor.focus();
+  }
+
   // Event bindings
-  el.btnNew.addEventListener("click", () => createTab());
-  el.actTemplate.addEventListener("click", focusTemplates);
-  el.btnTemplatesToggle.addEventListener("click", () => {
-    const expanded = el.btnTemplatesToggle.getAttribute("aria-expanded") === "true";
-    setTemplatesExpanded(!expanded);
+  el.btnNew.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (el.newFileModal.classList.contains("hidden")) {
+      openNewFileModal();
+    } else {
+      closeNewFileModal();
+    }
+  });
+  el.btnNewFileClose.addEventListener("click", closeNewFileModal);
+  el.btnNewFileCancel.addEventListener("click", closeNewFileModal);
+  document.addEventListener("click", (e) => {
+    if (
+      !el.newFileModal.classList.contains("hidden") &&
+      !el.newFileModal.contains(e.target) &&
+      !el.btnNew.contains(e.target)
+    ) {
+      closeNewFileModal();
+    }
+  });
+  el.newFileName.addEventListener("input", updateNewFileIcon);
+  el.newFileFilter.addEventListener("input", () => renderNewFileTemplates(el.newFileFilter.value));
+  el.newFileForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const rawName = el.newFileName.value.trim();
+    const filename = rawName || selectedNewFileTpl.filename;
+    const content = selectedNewFileTpl.content;
+    createTab({
+      name: filename,
+      path: null,
+      content,
+      lang: detectLang(filename),
+      dirty: content.length > 0,
+    });
+    toggleSettings(false);
+    closeNewFileModal();
+  });
+  el.actSettings.addEventListener("click", () => toggleSettings());
+  el.btnSettingsClose.addEventListener("click", () => toggleSettings(false));
+  const onSettingChange = () => applySettings({
+    theme: el.setTheme.value,
+    fontSize: el.setFontSize.value,
+    tabSize: el.setTabSize.value,
+    wordWrap: el.setWordWrap.checked,
+    lineNumbers: el.setLineNumbers.checked,
+  });
+  el.setTheme.addEventListener("change", onSettingChange);
+  el.setFontSize.addEventListener("change", onSettingChange);
+  el.setTabSize.addEventListener("change", onSettingChange);
+  el.setWordWrap.addEventListener("change", onSettingChange);
+  el.setLineNumbers.addEventListener("change", onSettingChange);
+
+  function loadKeybindings() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("pandace_keybindings") || "{}");
+      return { ...DEFAULT_KEYBINDINGS, ...saved };
+    } catch {
+      return { ...DEFAULT_KEYBINDINGS };
+    }
+  }
+
+  let keybindings = loadKeybindings();
+  let recordingKbId = null;
+
+  function saveKeybindings() {
+    try {
+      localStorage.setItem("pandace_keybindings", JSON.stringify(keybindings));
+    } catch {}
+    document.querySelectorAll("[data-kb]").forEach((node) => {
+      const id = node.getAttribute("data-kb");
+      if (keybindings[id]) node.textContent = keybindings[id];
+    });
+  }
+
+  function eventToCombo(e) {
+    const parts = [];
+    if (e.ctrlKey || e.metaKey) parts.push("Ctrl");
+    if (e.shiftKey) parts.push("Shift");
+    if (e.altKey) parts.push("Alt");
+    let k = e.key;
+    if (k === "Control" || k === "Shift" || k === "Alt" || k === "Meta") return null;
+    if (k.length === 1) k = k.toUpperCase();
+    parts.push(k);
+    return parts.join("+");
+  }
+
+  function renderKeybindings() {
+    el.keybindingsList.innerHTML = "";
+    for (const [id, label] of Object.entries(KB_LABELS)) {
+      const row = document.createElement("div");
+      row.className = "kb-row";
+      const lbl = document.createElement("span");
+      lbl.className = "kb-label";
+      lbl.textContent = label;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "kb-btn" + (recordingKbId === id ? " recording" : "");
+      btn.textContent = recordingKbId === id ? "Press keys..." : (keybindings[id] || "Unbound");
+      btn.addEventListener("click", () => {
+        recordingKbId = recordingKbId === id ? null : id;
+        renderKeybindings();
+      });
+      row.appendChild(lbl);
+      row.appendChild(btn);
+      el.keybindingsList.appendChild(row);
+    }
+  }
+
+  function closeAllMenus() {
+    document.querySelectorAll(".menu-dropdown").forEach((m) => m.classList.add("hidden"));
+    document.querySelectorAll(".menu-trigger").forEach((t) => t.setAttribute("aria-expanded", "false"));
+  }
+
+  function getLineBounds(text, pos) {
+    const start = text.lastIndexOf("\n", Math.max(0, pos - 1)) + 1;
+    let end = text.indexOf("\n", pos);
+    if (end === -1) end = text.length;
+    return [start, end];
+  }
+
+  function toggleLineComment() {
+    const tab = activeTab();
+    const text = el.editor.value;
+    const [start, end] = getLineBounds(text, el.editor.selectionStart);
+    const line = text.slice(start, end);
+    const lang = tab ? tab.lang : "Plain Text";
+    const prefix = ["Python", "Shell", "Ruby", "YAML", "TOML"].includes(lang) ? "# " : (lang === "Lua" ? "-- " : (lang === "Assembly" ? "; " : "// "));
+    const next = line.startsWith(prefix) ? line.slice(prefix.length) : prefix + line;
+    el.editor.value = text.slice(0, start) + next + text.slice(end);
+    el.editor.selectionStart = el.editor.selectionEnd = start + next.length;
+    el.editor.dispatchEvent(new Event("input"));
+  }
+
+  function moveOrCopyLine(dir, copy) {
+    const text = el.editor.value;
+    const lines = text.split("\n");
+    const pos = el.editor.selectionStart;
+    const idx = text.slice(0, pos).split("\n").length - 1;
+    if (copy) {
+      lines.splice(dir < 0 ? idx : idx + 1, 0, lines[idx]);
+    } else {
+      const target = idx + dir;
+      if (target < 0 || target >= lines.length) return;
+      [lines[idx], lines[target]] = [lines[target], lines[idx]];
+    }
+    el.editor.value = lines.join("\n");
+    el.editor.dispatchEvent(new Event("input"));
+  }
+
+  function runCommand(cmd) {
+    closeAllMenus();
+    switch (cmd) {
+      case "newFile": createTab(); toggleSettings(false); break;
+      case "newFileDialog": openNewFileModal(); break;
+      case "openFile": openFileDialog(); break;
+      case "openFolder": openFolderDialog(); break;
+      case "workingDir": setWorkingDirDialog(); break;
+      case "save": saveActive(false); break;
+      case "saveAs": saveActive(true); break;
+      case "closeTab": { const t = activeTab(); if (t) closeTab(t.id); break; }
+      case "find": openFind(); break;
+      case "toggleSidebar": toggleSidebar(); break;
+      case "toggleTheme": toggleTheme(); break;
+      case "settings": toggleSettings(); break;
+      case "toggleComment": toggleLineComment(); break;
+      case "moveLineUp": moveOrCopyLine(-1, false); break;
+      case "moveLineDown": moveOrCopyLine(1, false); break;
+      case "copyLineUp": moveOrCopyLine(-1, true); break;
+      case "copyLineDown": moveOrCopyLine(1, true); break;
+      case "zoomIn": applySettings({ ...loadSettings(), fontSize: (Number(el.setFontSize.value) || 13) + 1 }); break;
+      case "zoomOut": applySettings({ ...loadSettings(), fontSize: (Number(el.setFontSize.value) || 13) - 1 }); break;
+      case "undo": document.execCommand("undo"); break;
+      case "redo": document.execCommand("redo"); break;
+      case "cut": document.execCommand("cut"); break;
+      case "copy": document.execCommand("copy"); break;
+      case "paste": document.execCommand("paste"); break;
+      case "selectAll": el.editor.focus(); el.editor.select(); break;
+      default: break;
+    }
+  }
+
+  document.querySelectorAll(".menu-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const name = trigger.getAttribute("data-menu");
+      const panel = document.querySelector(`[data-menu-panel="${name}"]`);
+      const wasHidden = panel.classList.contains("hidden");
+      closeAllMenus();
+      if (wasHidden) {
+        panel.classList.remove("hidden");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+  document.querySelectorAll(".menu-action").forEach((btn) => {
+    btn.addEventListener("click", () => runCommand(btn.getAttribute("data-cmd")));
+  });
+  document.addEventListener("click", closeAllMenus);
+  el.btnTopbarSearch.addEventListener("click", openFind);
+  el.btnKbReset.addEventListener("click", () => {
+    keybindings = { ...DEFAULT_KEYBINDINGS };
+    recordingKbId = null;
+    saveKeybindings();
+    renderKeybindings();
   });
 
-  el.btnOpenFile.addEventListener("click", openFileDialog);
-  el.btnOpenFolder.addEventListener("click", openFolderDialog);
   el.btnSidebarOpen.addEventListener("click", openFolderDialog);
-  el.btnWorkingDir.addEventListener("click", setWorkingDirDialog);
   el.btnSidebarWorkdir.addEventListener("click", setWorkingDirDialog);
-  el.btnSave.addEventListener("click", () => saveActive(false));
-  el.btnSaveAs.addEventListener("click", () => saveActive(true));
   el.btnTheme.addEventListener("click", toggleTheme);
   el.actExplorer.addEventListener("click", toggleSidebar);
   el.actSearch.addEventListener("click", openFind);
@@ -669,7 +981,7 @@
       e.preventDefault();
       const start = el.editor.selectionStart;
       const end = el.editor.selectionEnd;
-      const spaces = "    ";
+      const spaces = " ".repeat(state.tabSize || 4);
       el.editor.value = el.editor.value.slice(0, start) + spaces + el.editor.value.slice(end);
       el.editor.selectionStart = el.editor.selectionEnd = start + spaces.length;
       el.editor.dispatchEvent(new Event("input"));
@@ -677,35 +989,49 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    const ctrl = e.ctrlKey || e.metaKey;
-    if (!ctrl) return;
-    const key = e.key.toLowerCase();
-    if (key === "n" && e.shiftKey) {
+    if (recordingKbId) {
       e.preventDefault();
-      focusTemplates();
-    } else if (key === "n") {
-      e.preventDefault();
-      createTab();
-    } else if (key === "o") {
-      e.preventDefault();
-      openFileDialog();
-    } else if (key === "s" && e.shiftKey) {
-      e.preventDefault();
-      saveActive(true);
-    } else if (key === "s") {
-      e.preventDefault();
-      saveActive(false);
-    } else if (key === "w") {
-      e.preventDefault();
-      const tab = activeTab();
-      if (tab) closeTab(tab.id);
-    } else if (key === "f") {
-      e.preventDefault();
-      openFind();
+      if (e.key === "Escape") {
+        recordingKbId = null;
+        renderKeybindings();
+        return;
+      }
+      const combo = eventToCombo(e);
+      if (combo) {
+        keybindings[recordingKbId] = combo;
+        recordingKbId = null;
+        saveKeybindings();
+        renderKeybindings();
+      }
+      return;
+    }
+    if (e.key === "Escape") {
+      closeAllMenus();
+      if (!el.newFileModal.classList.contains("hidden")) {
+        e.preventDefault();
+        closeNewFileModal();
+        return;
+      }
+      if (!el.settingsView.classList.contains("hidden")) {
+        e.preventDefault();
+        toggleSettings(false);
+        return;
+      }
+    }
+    const combo = eventToCombo(e);
+    if (!combo) return;
+    for (const [cmd, binding] of Object.entries(keybindings)) {
+      if (binding === combo) {
+        e.preventDefault();
+        runCommand(cmd);
+        return;
+      }
     }
   });
 
   // Boot
-  renderTemplateList();
+  applySettings(loadSettings());
+  saveKeybindings();
+  renderKeybindings();
   createTab();
 })();

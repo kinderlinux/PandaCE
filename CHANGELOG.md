@@ -6,6 +6,19 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-21
+
+### Added
+- VS Code-style top menu bar (`File`, `Edit`, `Selection`, `View`) with dropdown menus and centered `Search` bar.
+- Downward-opening New File dropdown with live file icon and template filter.
+- Settings view (`Ctrl+,`) with Appearance, Editor options, and persisted preferences (`localStorage`).
+- Customizable Keybindings section in Settings with VS Code defaults and one-click reset.
+
+### Changed
+- Removed left sidebar Templates section.
+- Moved Settings gear icon to the bottom of the activity bar.
+- Bumped app version to 1.5.0.
+
 ## [1.4.0] - 2026-12-21
 
 ### Changed

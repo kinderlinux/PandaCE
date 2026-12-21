@@ -8,29 +8,106 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar" role="toolbar" aria-label="Main toolbar">
-      <div class="brand">PandaCE</div>
-      <div class="toolbar-actions">
-        <button id="btn-new" class="tool-btn" type="button" title="New File (Ctrl+N)" aria-label="New File">
-          <span class="ui-icon" style="--icon-url: url('assets/icons/svg/new_file.svg')" aria-hidden="true"></span>
-        </button>
-        <button id="btn-open-file" class="tool-btn" type="button" title="Open File (Ctrl+O)" aria-label="Open File">
-          <span class="ui-icon" style="--icon-url: url('assets/icons/svg/open_file.svg')" aria-hidden="true"></span>
-        </button>
-        <button id="btn-open-folder" class="tool-btn" type="button" title="Open Folder" aria-label="Open Folder">
-          <span class="ui-icon" style="--icon-url: url('assets/icons/svg/open_folder.svg')" aria-hidden="true"></span>
-        </button>
-        <span class="toolbar-sep" aria-hidden="true"></span>
-        <button id="btn-save" class="tool-btn" type="button" title="Save (Ctrl+S)" aria-label="Save">
-          <span class="ui-icon" style="--icon-url: url('assets/icons/svg/save.svg')" aria-hidden="true"></span>
-        </button>
-        <button id="btn-save-as" class="tool-btn" type="button" title="Save As (Ctrl+Shift+S)" aria-label="Save As">
-          <span class="btn-label">Save As</span>
-        </button>
-        <span class="toolbar-sep" aria-hidden="true"></span>
-        <button id="btn-working-dir" class="tool-btn" type="button" title="Set Working Directory" aria-label="Set Working Directory">
-          <span class="ui-icon" style="--icon-url: url('assets/icons/svg/working_dir.svg')" aria-hidden="true"></span>
-          <span class="btn-label">Work Dir</span>
+    <header class="topbar" role="menubar" aria-label="Main menu">
+      <div class="menubar-left">
+        <span class="brand">PandaCE</span>
+        <div class="menu-item">
+          <button class="menu-trigger" type="button" data-menu="file" aria-haspopup="true" aria-expanded="false">File</button>
+          <div class="menu-dropdown hidden" data-menu-panel="file" role="menu">
+            <button class="menu-action" type="button" data-cmd="newFile"><span>New Text File</span><span class="menu-shortcut" data-kb="newFile">Ctrl+N</span></button>
+            <button class="menu-action" type="button" data-cmd="newFileDialog"><span>New File...</span><span class="menu-shortcut" data-kb="newFileDialog">Ctrl+Alt+N</span></button>
+            <div class="menu-sep"></div>
+            <button class="menu-action" type="button" data-cmd="openFile"><span>Open File...</span><span class="menu-shortcut" data-kb="openFile">Ctrl+O</span></button>
+            <button class="menu-action" type="button" data-cmd="openFolder"><span>Open Folder...</span><span class="menu-shortcut"></span></button>
+            <button class="menu-action" type="button" data-cmd="workingDir"><span>Set Working Directory...</span><span class="menu-shortcut"></span></button>
+            <div class="menu-sep"></div>
+            <button class="menu-action" type="button" data-cmd="save"><span>Save</span><span class="menu-shortcut" data-kb="save">Ctrl+S</span></button>
+            <button class="menu-action" type="button" data-cmd="saveAs"><span>Save As...</span><span class="menu-shortcut" data-kb="saveAs">Ctrl+Shift+S</span></button>
+            <div class="menu-sep"></div>
+            <button class="menu-action" type="button" data-cmd="settings"><span>Preferences: Settings</span><span class="menu-shortcut" data-kb="settings">Ctrl+,</span></button>
+            <div class="menu-sep"></div>
+            <button class="menu-action" type="button" data-cmd="closeTab"><span>Close Editor</span><span class="menu-shortcut" data-kb="closeTab">Ctrl+W</span></button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <button class="menu-trigger" type="button" data-menu="edit" aria-haspopup="true" aria-expanded="false">Edit</button>
+          <div class="menu-dropdown hidden" data-menu-panel="edit" role="menu">
+            <button class="menu-action" type="button" data-cmd="undo"><span>Undo</span><span class="menu-shortcut">Ctrl+Z</span></button>
+            <button class="menu-action" type="button" data-cmd="redo"><span>Redo</span><span class="menu-shortcut">Ctrl+Y</span></button>
+            <div class="menu-sep"></div>
+            <button class="menu-action" type="button" data-cmd="cut"><span>Cut</span><span class="menu-shortcut">Ctrl+X</span></button>
+            <button class="menu-action" type="button" data-cmd="copy"><span>Copy</span><span class="menu-shortcut">Ctrl+C</span></button>
+            <button class="menu-action" type="button" data-cmd="paste"><span>Paste</span><span class="menu-shortcut">Ctrl+V</span></button>
+            <div class="menu-sep"></div>
+            <button class="menu-action" type="button" data-cmd="find"><span>Find</span><span class="menu-shortcut" data-kb="find">Ctrl+F</span></button>
+            <button class="menu-action" type="button" data-cmd="toggleComment"><span>Toggle Line Comment</span><span class="menu-shortcut" data-kb="toggleComment">Ctrl+/</span></button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <button class="menu-trigger" type="button" data-menu="selection" aria-haspopup="true" aria-expanded="false">Selection</button>
+          <div class="menu-dropdown hidden" data-menu-panel="selection" role="menu">
+            <button class="menu-action" type="button" data-cmd="selectAll"><span>Select All</span><span class="menu-shortcut">Ctrl+A</span></button>
+            <div class="menu-sep"></div>
+            <button class="menu-action" type="button" data-cmd="copyLineUp"><span>Copy Line Up</span><span class="menu-shortcut" data-kb="copyLineUp">Shift+Alt+ArrowUp</span></button>
+            <button class="menu-action" type="button" data-cmd="copyLineDown"><span>Copy Line Down</span><span class="menu-shortcut" data-kb="copyLineDown">Shift+Alt+ArrowDown</span></button>
+            <button class="menu-action" type="button" data-cmd="moveLineUp"><span>Move Line Up</span><span class="menu-shortcut" data-kb="moveLineUp">Alt+ArrowUp</span></button>
+            <button class="menu-action" type="button" data-cmd="moveLineDown"><span>Move Line Down</span><span class="menu-shortcut" data-kb="moveLineDown">Alt+ArrowDown</span></button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <button class="menu-trigger" type="button" data-menu="view" aria-haspopup="true" aria-expanded="false">View</button>
+          <div class="menu-dropdown hidden" data-menu-panel="view" role="menu">
+            <button class="menu-action" type="button" data-cmd="toggleSidebar"><span>Toggle Explorer</span><span class="menu-shortcut" data-kb="toggleSidebar">Ctrl+B</span></button>
+            <button class="menu-action" type="button" data-cmd="toggleTheme"><span>Toggle Theme</span><span class="menu-shortcut"></span></button>
+            <div class="menu-sep"></div>
+            <button class="menu-action" type="button" data-cmd="zoomIn"><span>Zoom In</span><span class="menu-shortcut" data-kb="zoomIn">Ctrl+=</span></button>
+            <button class="menu-action" type="button" data-cmd="zoomOut"><span>Zoom Out</span><span class="menu-shortcut" data-kb="zoomOut">Ctrl+-</span></button>
+            <div class="menu-sep"></div>
+            <button class="menu-action" type="button" data-cmd="settings"><span>Settings</span><span class="menu-shortcut" data-kb="settings">Ctrl+,</span></button>
+          </div>
+        </div>
+        <div class="new-file-anchor">
+          <button id="btn-new" class="tool-btn" type="button" title="New File (Ctrl+Alt+N)" aria-label="New File" aria-expanded="false" aria-controls="new-file-modal">
+            <span class="ui-icon" style="--icon-url: url('assets/icons/svg/new_file.svg')" aria-hidden="true"></span>
+            <span class="dropdown-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="new-file-modal" class="new-file-dropdown hidden" role="dialog" aria-labelledby="new-file-modal-title">
+            <div class="dialog-header">
+              <div class="dialog-title-wrap">
+                <span class="ui-icon" style="--icon-url: url('assets/icons/svg/new_file.svg')" aria-hidden="true"></span>
+                <h2 id="new-file-modal-title" class="dialog-title">New File</h2>
+              </div>
+              <button id="btn-new-file-close" class="icon-btn" type="button" title="Close (Esc)" aria-label="Close new file dropdown">
+                <span class="ui-icon" style="--icon-url: url('assets/icons/svg/close.svg')" aria-hidden="true"></span>
+              </button>
+            </div>
+            <form id="new-file-form" class="dialog-body">
+              <label class="field-group" for="new-file-name">
+                <span class="field-label">File name</span>
+                <div class="field-input-row">
+                  <span id="new-file-icon-slot" class="field-icon-slot" aria-hidden="true"></span>
+                  <input id="new-file-name" class="dialog-input" type="text" value="untitled.txt" placeholder="e.g. app.py" autocomplete="off" spellcheck="false" />
+                </div>
+              </label>
+              <div class="field-group">
+                <div class="field-header-row">
+                  <span class="field-label">Template</span>
+                  <input id="new-file-filter" class="dialog-filter" type="text" placeholder="Filter..." aria-label="Filter templates" autocomplete="off" spellcheck="false" />
+                </div>
+                <div id="new-file-templates" class="dialog-template-grid" role="listbox" aria-label="File templates"></div>
+              </div>
+              <div class="dialog-footer">
+                <button id="btn-new-file-cancel" class="dialog-btn" type="button">Cancel</button>
+                <button id="btn-new-file-create" class="dialog-btn primary" type="submit">Create File</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-search-wrap">
+        <button id="btn-topbar-search" class="topbar-search" type="button" title="Find in file (Ctrl+F)">
+          <span class="ui-icon" style="--icon-url: url('assets/icons/svg/search.svg')" aria-hidden="true"></span>
+          <span class="topbar-search-text">Search</span>
         </button>
       </div>
       <div class="toolbar-right">
@@ -43,15 +120,22 @@
 
     <div class="workspace">
       <nav class="activity-bar" aria-label="Activity bar">
-        <button id="act-explorer" class="activity-btn active" type="button" title="Toggle Explorer" aria-label="Explorer" aria-pressed="true">
-          <span class="ui-icon" style="--icon-url: url('assets/icons/svg/explorer.svg')" aria-hidden="true"></span>
-        </button>
-        <button id="act-search" class="activity-btn" type="button" title="Find (Ctrl+F)" aria-label="Find" aria-pressed="false">
-          <span class="ui-icon" style="--icon-url: url('assets/icons/svg/search.svg')" aria-hidden="true"></span>
-        </button>
-        <button id="act-template" class="activity-btn" type="button" title="Templates (Ctrl+Shift+N)" aria-label="Templates">
-          <span class="ui-icon" style="--icon-url: url('assets/icons/svg/template.svg')" aria-hidden="true"></span>
-        </button>
+        <div class="activity-top">
+          <button id="act-explorer" class="activity-btn active" type="button" title="Toggle Explorer" aria-label="Explorer" aria-pressed="true">
+            <span class="ui-icon" style="--icon-url: url('assets/icons/svg/explorer.svg')" aria-hidden="true"></span>
+          </button>
+          <button id="act-search" class="activity-btn" type="button" title="Find (Ctrl+F)" aria-label="Find" aria-pressed="false">
+            <span class="ui-icon" style="--icon-url: url('assets/icons/svg/search.svg')" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="activity-bottom">
+          <button id="act-settings" class="activity-btn" type="button" title="Settings (Ctrl+,)" aria-label="Settings" aria-pressed="false">
+            <svg class="activity-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
       </nav>
 
       <aside id="sidebar" class="sidebar" aria-label="File Explorer">
@@ -68,14 +152,6 @@
         </div>
         <div id="folder-label" class="folder-label" title="No folder opened">No folder opened</div>
         <div id="file-tree" class="file-tree" role="tree" aria-label="Files"></div>
-
-        <section id="templates-section" class="templates-section" aria-label="New file templates">
-          <button id="btn-templates-toggle" class="sidebar-section-header" type="button" aria-expanded="true" aria-controls="template-list">
-            <span class="section-glyph" aria-hidden="true">▾</span>
-            <span class="sidebar-title">TEMPLATES</span>
-          </button>
-          <div id="template-list" class="template-list" role="list"></div>
-        </section>
       </aside>
 
       <main class="main-area">
@@ -107,6 +183,71 @@
             ></textarea>
           </div>
         </div>
+        <section id="settings-view" class="settings-view hidden" aria-label="Settings">
+          <div class="settings-header">
+            <h2 class="settings-title">Settings</h2>
+            <button id="btn-settings-close" class="icon-btn" type="button" title="Close Settings (Esc)" aria-label="Close Settings">
+              <span class="ui-icon" style="--icon-url: url('assets/icons/svg/close.svg')" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="settings-content">
+            <div class="settings-group">
+              <h3 class="settings-group-title">Appearance</h3>
+              <label class="setting-row" for="set-theme">
+                <div class="setting-info">
+                  <span class="setting-name">Color Theme</span>
+                  <span class="setting-desc">Choose between Dark and White editor theme.</span>
+                </div>
+                <select id="set-theme" class="setting-control">
+                  <option value="dark">Dark</option>
+                  <option value="white">White</option>
+                </select>
+              </label>
+            </div>
+            <div class="settings-group">
+              <h3 class="settings-group-title">Editor</h3>
+              <label class="setting-row" for="set-font-size">
+                <div class="setting-info">
+                  <span class="setting-name">Font Size</span>
+                  <span class="setting-desc">Controls the font size in pixels.</span>
+                </div>
+                <input id="set-font-size" class="setting-control setting-number" type="number" min="11" max="24" step="1" value="13" />
+              </label>
+              <label class="setting-row" for="set-tab-size">
+                <div class="setting-info">
+                  <span class="setting-name">Tab Size</span>
+                  <span class="setting-desc">Number of spaces inserted when pressing Tab.</span>
+                </div>
+                <select id="set-tab-size" class="setting-control">
+                  <option value="2">2</option>
+                  <option value="4" selected>4</option>
+                  <option value="8">8</option>
+                </select>
+              </label>
+              <label class="setting-row" for="set-word-wrap">
+                <div class="setting-info">
+                  <span class="setting-name">Word Wrap</span>
+                  <span class="setting-desc">Wrap long lines inside the editor viewport.</span>
+                </div>
+                <input id="set-word-wrap" type="checkbox" class="setting-checkbox" />
+              </label>
+              <label class="setting-row" for="set-line-numbers">
+                <div class="setting-info">
+                  <span class="setting-name">Line Numbers</span>
+                  <span class="setting-desc">Show line numbers in the left gutter.</span>
+                </div>
+                <input id="set-line-numbers" type="checkbox" class="setting-checkbox" checked />
+              </label>
+            </div>
+            <div class="settings-group">
+              <div class="settings-group-header">
+                <h3 class="settings-group-title">Keybindings</h3>
+                <button id="btn-kb-reset" class="dialog-btn" type="button">Reset to VS Code Defaults</button>
+              </div>
+              <div id="keybindings-list" class="keybindings-list"></div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   </div>
