@@ -1,6 +1,7 @@
 use serde::Serialize;
 use std::fs;
 use std::path::Path;
+use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 pub struct DirEntryItem {
@@ -85,6 +86,23 @@ fn save_dialog(default_name: Option<String>, default_dir: Option<String>) -> Opt
     dialog.save_file().map(|p| p.to_string_lossy().into_owned())
 }
 
+#[tauri::command]
+fn open_settings_window(app: tauri::AppHandle) -> Result<(), String> {
+    if let Some(win) = app.get_webview_window("settings") {
+        win.set_focus().map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    WebviewWindowBuilder::new(&app, "settings", WebviewUrl::App("settings.html".into()))
+        .title("Settings - PandaCE")
+        .inner_size(760.0, 640.0)
+        .min_inner_size(520.0, 420.0)
+        .resizable(true)
+        .decorations(false)
+        .build()
+        .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -94,7 +112,8 @@ pub fn run() {
             list_dir,
             pick_file,
             pick_folder,
-            save_dialog
+            save_dialog,
+            open_settings_window
         ])
         .run(tauri::generate_context!())
         .expect("error while running PandaCE");

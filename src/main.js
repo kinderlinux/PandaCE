@@ -151,22 +151,12 @@
     btnTheme: document.getElementById("btn-theme"),
     themeLabel: document.getElementById("theme-label"),
     actExplorer: document.getElementById("act-explorer"),
-    actSearch: document.getElementById("act-search"),
     actSettings: document.getElementById("act-settings"),
     sidebar: document.getElementById("sidebar"),
     btnSidebarOpen: document.getElementById("btn-sidebar-open"),
     btnSidebarWorkdir: document.getElementById("btn-sidebar-workdir"),
     folderLabel: document.getElementById("folder-label"),
     fileTree: document.getElementById("file-tree"),
-    settingsView: document.getElementById("settings-view"),
-    btnSettingsClose: document.getElementById("btn-settings-close"),
-    setTheme: document.getElementById("set-theme"),
-    setFontSize: document.getElementById("set-font-size"),
-    setTabSize: document.getElementById("set-tab-size"),
-    setWordWrap: document.getElementById("set-word-wrap"),
-    setLineNumbers: document.getElementById("set-line-numbers"),
-    keybindingsList: document.getElementById("keybindings-list"),
-    btnKbReset: document.getElementById("btn-kb-reset"),
     tabBar: document.getElementById("tab-bar"),
     findBar: document.getElementById("find-bar"),
     findInput: document.getElementById("find-input"),
@@ -186,6 +176,10 @@
     newFileTemplates: document.getElementById("new-file-templates"),
     btnNewFileClose: document.getElementById("btn-new-file-close"),
     btnNewFileCancel: document.getElementById("btn-new-file-cancel"),
+    windowTitle: document.getElementById("window-title"),
+    winMinimize: document.getElementById("win-minimize"),
+    winMaximize: document.getElementById("win-maximize"),
+    winClose: document.getElementById("win-close"),
   };
 
   function getExt(path) {
@@ -342,6 +336,7 @@
       btn.addEventListener("click", () => switchTab(tab.id));
       el.tabBar.appendChild(btn);
     }
+    updateWindowTitle();
   }
 
   function createTab({ name = "Untitled", path = null, content = "", lang = null, dirty = false } = {}) {
@@ -367,6 +362,7 @@
     renderTabs();
     syncHighlightAndLines();
     renderTree();
+    updateWindowTitle();
   }
 
   function closeTab(id) {
@@ -539,42 +535,39 @@
     }
   }
 
-  function applySettings(s) {
+  function applySettings(s, persist = true) {
     state.theme = s.theme === "white" ? "white" : "dark";
     el.html.setAttribute("data-theme", state.theme);
     el.themeLabel.textContent = state.theme === "dark" ? "Dark" : "White";
-    el.setTheme.value = state.theme;
 
     const fs = Math.min(24, Math.max(11, Number(s.fontSize) || 13));
     document.documentElement.style.setProperty("--editor-font-size", `${fs}px`);
     document.documentElement.style.setProperty("--editor-line-height", `${Math.round(fs * 1.54)}px`);
-    el.setFontSize.value = String(fs);
 
     const ts = [2, 4, 8].includes(Number(s.tabSize)) ? Number(s.tabSize) : 4;
     state.tabSize = ts;
     el.editor.style.tabSize = String(ts);
     el.highlightLayer.style.tabSize = String(ts);
-    el.setTabSize.value = String(ts);
 
     const wrap = Boolean(s.wordWrap);
     el.editor.setAttribute("wrap", wrap ? "soft" : "off");
     el.editor.style.whiteSpace = wrap ? "pre-wrap" : "pre";
     el.highlightLayer.style.whiteSpace = wrap ? "pre-wrap" : "pre";
-    el.setWordWrap.checked = wrap;
 
     const lineNums = s.lineNumbers !== false;
     el.lineNumbers.classList.toggle("hidden", !lineNums);
-    el.setLineNumbers.checked = lineNums;
 
-    try {
-      localStorage.setItem("pandace_settings", JSON.stringify({
-        theme: state.theme,
-        fontSize: fs,
-        tabSize: ts,
-        wordWrap: wrap,
-        lineNumbers: lineNums,
-      }));
-    } catch {}
+    if (persist) {
+      try {
+        localStorage.setItem("pandace_settings", JSON.stringify({
+          theme: state.theme,
+          fontSize: fs,
+          tabSize: ts,
+          wordWrap: wrap,
+          lineNumbers: lineNums,
+        }));
+      } catch {}
+    }
   }
 
   function loadSettings() {
@@ -586,13 +579,24 @@
     }
   }
 
-  function toggleSettings(forceOpen) {
-    const isHidden = el.settingsView.classList.contains("hidden");
-    const open = typeof forceOpen === "boolean" ? forceOpen : isHidden;
-    el.settingsView.classList.toggle("hidden", !open);
-    el.actSettings.classList.toggle("active", open);
-    el.actSettings.setAttribute("aria-pressed", open ? "true" : "false");
-    if (!open) el.editor.focus();
+  async function openSettingsWindow() {
+    try {
+      await invoke("open_settings_window");
+    } catch (err) {
+      setStatus(String(err), true);
+    }
+  }
+
+  function updateWindowTitle() {
+    const tab = activeTab();
+    const name = tab ? (tab.name || "Untitled") : "Untitled";
+    const dirty = tab && tab.dirty ? "● " : "";
+    const title = `${dirty}${name} - PandaCE`;
+    if (el.windowTitle) el.windowTitle.textContent = title;
+    document.title = title;
+    if (window.__TAURI__ && window.__TAURI__.window && window.__TAURI__.window.getCurrentWindow) {
+      window.__TAURI__.window.getCurrentWindow().setTitle(title).catch(() => {});
+    }
   }
 
   function toggleTheme() {
@@ -607,8 +611,6 @@
 
   function openFind() {
     el.findBar.classList.remove("hidden");
-    el.actSearch.classList.add("active");
-    el.actSearch.setAttribute("aria-pressed", "true");
     el.findInput.focus();
     el.findInput.select();
     computeFindMatches();
@@ -616,8 +618,6 @@
 
   function closeFind() {
     el.findBar.classList.add("hidden");
-    el.actSearch.classList.remove("active");
-    el.actSearch.setAttribute("aria-pressed", "false");
     el.editor.focus();
   }
 
@@ -770,23 +770,9 @@
       lang: detectLang(filename),
       dirty: content.length > 0,
     });
-    toggleSettings(false);
     closeNewFileModal();
   });
-  el.actSettings.addEventListener("click", () => toggleSettings());
-  el.btnSettingsClose.addEventListener("click", () => toggleSettings(false));
-  const onSettingChange = () => applySettings({
-    theme: el.setTheme.value,
-    fontSize: el.setFontSize.value,
-    tabSize: el.setTabSize.value,
-    wordWrap: el.setWordWrap.checked,
-    lineNumbers: el.setLineNumbers.checked,
-  });
-  el.setTheme.addEventListener("change", onSettingChange);
-  el.setFontSize.addEventListener("change", onSettingChange);
-  el.setTabSize.addEventListener("change", onSettingChange);
-  el.setWordWrap.addEventListener("change", onSettingChange);
-  el.setLineNumbers.addEventListener("change", onSettingChange);
+  el.actSettings.addEventListener("click", openSettingsWindow);
 
   function loadKeybindings() {
     try {
@@ -822,27 +808,7 @@
     return parts.join("+");
   }
 
-  function renderKeybindings() {
-    el.keybindingsList.innerHTML = "";
-    for (const [id, label] of Object.entries(KB_LABELS)) {
-      const row = document.createElement("div");
-      row.className = "kb-row";
-      const lbl = document.createElement("span");
-      lbl.className = "kb-label";
-      lbl.textContent = label;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "kb-btn" + (recordingKbId === id ? " recording" : "");
-      btn.textContent = recordingKbId === id ? "Press keys..." : (keybindings[id] || "Unbound");
-      btn.addEventListener("click", () => {
-        recordingKbId = recordingKbId === id ? null : id;
-        renderKeybindings();
-      });
-      row.appendChild(lbl);
-      row.appendChild(btn);
-      el.keybindingsList.appendChild(row);
-    }
-  }
+  function renderKeybindings() { /* settings UI lives in settings window */ }
 
   function closeAllMenus() {
     document.querySelectorAll(".menu-dropdown").forEach((m) => m.classList.add("hidden"));
@@ -888,7 +854,7 @@
   function runCommand(cmd) {
     closeAllMenus();
     switch (cmd) {
-      case "newFile": createTab(); toggleSettings(false); break;
+      case "newFile": createTab(); break;
       case "newFileDialog": openNewFileModal(); break;
       case "openFile": openFileDialog(); break;
       case "openFolder": openFolderDialog(); break;
@@ -899,7 +865,7 @@
       case "find": openFind(); break;
       case "toggleSidebar": toggleSidebar(); break;
       case "toggleTheme": toggleTheme(); break;
-      case "settings": toggleSettings(); break;
+      case "settings": openSettingsWindow(); break;
       case "toggleComment": toggleLineComment(); break;
       case "moveLineUp": moveOrCopyLine(-1, false); break;
       case "moveLineDown": moveOrCopyLine(1, false); break;
@@ -935,18 +901,11 @@
   });
   document.addEventListener("click", closeAllMenus);
   el.btnTopbarSearch.addEventListener("click", openFind);
-  el.btnKbReset.addEventListener("click", () => {
-    keybindings = { ...DEFAULT_KEYBINDINGS };
-    recordingKbId = null;
-    saveKeybindings();
-    renderKeybindings();
-  });
 
   el.btnSidebarOpen.addEventListener("click", openFolderDialog);
   el.btnSidebarWorkdir.addEventListener("click", setWorkingDirDialog);
   el.btnTheme.addEventListener("click", toggleTheme);
   el.actExplorer.addEventListener("click", toggleSidebar);
-  el.actSearch.addEventListener("click", openFind);
 
   el.findInput.addEventListener("input", computeFindMatches);
   el.findInput.addEventListener("keydown", (e) => {
@@ -1012,9 +971,9 @@
         closeNewFileModal();
         return;
       }
-      if (!el.settingsView.classList.contains("hidden")) {
+      if (!el.findBar.classList.contains("hidden")) {
         e.preventDefault();
-        toggleSettings(false);
+        closeFind();
         return;
       }
     }
@@ -1029,9 +988,28 @@
     }
   });
 
+  function bindWindowControls() {
+    const w = window.__TAURI__ && window.__TAURI__.window && window.__TAURI__.window.getCurrentWindow
+      ? window.__TAURI__.window.getCurrentWindow()
+      : null;
+    if (!w) return;
+    el.winMinimize?.addEventListener("click", () => w.minimize());
+    el.winMaximize?.addEventListener("click", () => w.toggleMaximize());
+    el.winClose?.addEventListener("click", () => w.close());
+  }
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === "pandace_settings") {
+      applySettings(loadSettings(), false);
+    }
+    if (e.key === "pandace_keybindings") {
+      keybindings = loadKeybindings();
+    }
+  });
+
   // Boot
+  bindWindowControls();
   applySettings(loadSettings());
   saveKeybindings();
-  renderKeybindings();
   createTab();
 })();

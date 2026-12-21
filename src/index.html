@@ -8,9 +8,9 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar" role="menubar" aria-label="Main menu">
+    <header class="topbar" role="menubar" aria-label="Main menu" data-tauri-drag-region>
       <div class="menubar-left">
-        <span class="brand">PandaCE</span>
+        <span class="brand" data-tauri-drag-region>PandaCE</span>
         <div class="menu-item">
           <button class="menu-trigger" type="button" data-menu="file" aria-haspopup="true" aria-expanded="false">File</button>
           <div class="menu-dropdown hidden" data-menu-panel="file" role="menu">
@@ -104,17 +104,29 @@
           </div>
         </div>
       </div>
-      <div class="topbar-search-wrap">
+      <div class="topbar-center" data-tauri-drag-region>
+        <span id="window-title" class="window-title" data-tauri-drag-region>Untitled - PandaCE</span>
+      </div>
+      <div class="toolbar-right">
         <button id="btn-topbar-search" class="topbar-search" type="button" title="Find in file (Ctrl+F)">
           <span class="ui-icon" style="--icon-url: url('assets/icons/svg/search.svg')" aria-hidden="true"></span>
           <span class="topbar-search-text">Search</span>
         </button>
-      </div>
-      <div class="toolbar-right">
         <button id="btn-theme" class="tool-btn theme-btn" type="button" title="Toggle Dark / White theme" aria-label="Toggle theme">
           <span class="ui-icon" style="--icon-url: url('assets/icons/svg/theme.svg')" aria-hidden="true"></span>
           <span id="theme-label" class="btn-label">Dark</span>
         </button>
+        <div class="window-controls" aria-label="Window controls">
+          <button id="win-minimize" class="win-btn" type="button" title="Minimize" aria-label="Minimize">
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+          </button>
+          <button id="win-maximize" class="win-btn" type="button" title="Maximize" aria-label="Maximize">
+            <svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+          </button>
+          <button id="win-close" class="win-btn win-close" type="button" title="Close" aria-label="Close">
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5 8.5 8.5M8.5 1.5 1.5 8.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -123,9 +135,6 @@
         <div class="activity-top">
           <button id="act-explorer" class="activity-btn active" type="button" title="Toggle Explorer" aria-label="Explorer" aria-pressed="true">
             <span class="ui-icon" style="--icon-url: url('assets/icons/svg/explorer.svg')" aria-hidden="true"></span>
-          </button>
-          <button id="act-search" class="activity-btn" type="button" title="Find (Ctrl+F)" aria-label="Find" aria-pressed="false">
-            <span class="ui-icon" style="--icon-url: url('assets/icons/svg/search.svg')" aria-hidden="true"></span>
           </button>
         </div>
         <div class="activity-bottom">
@@ -183,71 +192,7 @@
             ></textarea>
           </div>
         </div>
-        <section id="settings-view" class="settings-view hidden" aria-label="Settings">
-          <div class="settings-header">
-            <h2 class="settings-title">Settings</h2>
-            <button id="btn-settings-close" class="icon-btn" type="button" title="Close Settings (Esc)" aria-label="Close Settings">
-              <span class="ui-icon" style="--icon-url: url('assets/icons/svg/close.svg')" aria-hidden="true"></span>
-            </button>
-          </div>
-          <div class="settings-content">
-            <div class="settings-group">
-              <h3 class="settings-group-title">Appearance</h3>
-              <label class="setting-row" for="set-theme">
-                <div class="setting-info">
-                  <span class="setting-name">Color Theme</span>
-                  <span class="setting-desc">Choose between Dark and White editor theme.</span>
-                </div>
-                <select id="set-theme" class="setting-control">
-                  <option value="dark">Dark</option>
-                  <option value="white">White</option>
-                </select>
-              </label>
-            </div>
-            <div class="settings-group">
-              <h3 class="settings-group-title">Editor</h3>
-              <label class="setting-row" for="set-font-size">
-                <div class="setting-info">
-                  <span class="setting-name">Font Size</span>
-                  <span class="setting-desc">Controls the font size in pixels.</span>
-                </div>
-                <input id="set-font-size" class="setting-control setting-number" type="number" min="11" max="24" step="1" value="13" />
-              </label>
-              <label class="setting-row" for="set-tab-size">
-                <div class="setting-info">
-                  <span class="setting-name">Tab Size</span>
-                  <span class="setting-desc">Number of spaces inserted when pressing Tab.</span>
-                </div>
-                <select id="set-tab-size" class="setting-control">
-                  <option value="2">2</option>
-                  <option value="4" selected>4</option>
-                  <option value="8">8</option>
-                </select>
-              </label>
-              <label class="setting-row" for="set-word-wrap">
-                <div class="setting-info">
-                  <span class="setting-name">Word Wrap</span>
-                  <span class="setting-desc">Wrap long lines inside the editor viewport.</span>
-                </div>
-                <input id="set-word-wrap" type="checkbox" class="setting-checkbox" />
-              </label>
-              <label class="setting-row" for="set-line-numbers">
-                <div class="setting-info">
-                  <span class="setting-name">Line Numbers</span>
-                  <span class="setting-desc">Show line numbers in the left gutter.</span>
-                </div>
-                <input id="set-line-numbers" type="checkbox" class="setting-checkbox" checked />
-              </label>
-            </div>
-            <div class="settings-group">
-              <div class="settings-group-header">
-                <h3 class="settings-group-title">Keybindings</h3>
-                <button id="btn-kb-reset" class="dialog-btn" type="button">Reset to VS Code Defaults</button>
-              </div>
-              <div id="keybindings-list" class="keybindings-list"></div>
-            </div>
-          </div>
-        </section>
+
       </main>
     </div>
   </div>
