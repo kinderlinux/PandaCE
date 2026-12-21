@@ -6,6 +6,14 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-21
+
+### Changed
+- Rewrote PandaCE as a pure Rust desktop app using `iced` (removed Tauri/webview stack).
+- Kept VS Code-like muted Dark/White themes with text/unicode UI controls.
+- Moved templates into a sidebar Templates section in the new-file workflow.
+- Bumped app version to 1.3.0.
+
 ## [1.2.0] - 2026-12-21
 
 ### Added
