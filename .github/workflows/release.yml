@@ -100,6 +100,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
           ASSETS=()
@@ -113,8 +114,11 @@ jobs:
           fi
 
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release bulunamadı: $TAG (önce release notunu oluşturup release'i aç)" >&2
-            exit 1
+            EXTRA=()
+            if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+              EXTRA+=(--target "${GITHUB_SHA}")
+            fi
+            gh release create "$TAG" --draft --title "$TAG" --generate-notes "${EXTRA[@]}" || gh release view "$TAG" >/dev/null
           fi
 
           gh release upload "$TAG" "${ASSETS[@]}" --clobber
