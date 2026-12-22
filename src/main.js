@@ -1195,12 +1195,14 @@
   }
 
   function togglePanel(force) {
+    if (!el.bottomPanel) return;
     const open = typeof force === "boolean" ? force : el.bottomPanel.classList.contains("hidden");
     el.bottomPanel.classList.toggle("hidden", !open);
     state.panelOpen = open;
   }
 
   function openPanelTab(name) {
+    if (!el.bottomPanel) return;
     state.panelTab = name;
     document.querySelectorAll("[data-panel-tab]").forEach((b) => b.classList.toggle("active", b.dataset.panelTab === name));
     ["problems","output","debug","terminal"].forEach((n) => {

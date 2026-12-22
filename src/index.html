@@ -44,11 +44,23 @@
           </div>
         </div>
         <div class="menu-item">
+          <button class="menu-trigger" type="button" data-menu="selection" aria-haspopup="true" aria-expanded="false">Selection</button>
+          <div class="menu-dropdown hidden" data-menu-panel="selection" role="menu">
+            <button class="menu-action" type="button" data-cmd="selectAll"><span>Select All</span><span class="menu-shortcut">Ctrl+A</span></button>
+            <div class="menu-sep"></div>
+            <button class="menu-action" type="button" data-cmd="copyLineUp"><span>Copy Line Up</span><span class="menu-shortcut" data-kb="copyLineUp">Shift+Alt+ArrowUp</span></button>
+            <button class="menu-action" type="button" data-cmd="copyLineDown"><span>Copy Line Down</span><span class="menu-shortcut" data-kb="copyLineDown">Shift+Alt+ArrowDown</span></button>
+            <button class="menu-action" type="button" data-cmd="moveLineUp"><span>Move Line Up</span><span class="menu-shortcut" data-kb="moveLineUp">Alt+ArrowUp</span></button>
+            <button class="menu-action" type="button" data-cmd="moveLineDown"><span>Move Line Down</span><span class="menu-shortcut" data-kb="moveLineDown">Alt+ArrowDown</span></button>
+          </div>
+        </div>
+        <div class="menu-item">
           <button class="menu-trigger" type="button" data-menu="view" aria-haspopup="true" aria-expanded="false">View</button>
           <div class="menu-dropdown hidden" data-menu-panel="view" role="menu">
             <button class="menu-action" type="button" data-cmd="commandPalette"><span>Command Palette...</span><span class="menu-shortcut" data-kb="commandPalette">Ctrl+P</span></button>
             <div class="menu-sep"></div>
-            <button class="menu-action" type="button" data-cmd="toggleSidebar"><span>Toggle Sidebar</span><span class="menu-shortcut" data-kb="toggleSidebar">Ctrl+B</span></button>
+            <button class="menu-action" type="button" data-cmd="toggleSidebar"><span>Toggle Explorer</span><span class="menu-shortcut" data-kb="toggleSidebar">Ctrl+B</span></button>
+            <button class="menu-action" type="button" data-cmd="togglePanel"><span>Toggle Panel</span><span class="menu-shortcut" data-kb="togglePanel">Ctrl+J</span></button>
             <button class="menu-action" type="button" data-cmd="toggleTheme"><span>Toggle Theme</span><span class="menu-shortcut"></span></button>
             <div class="menu-sep"></div>
             <button class="menu-action" type="button" data-cmd="zoomIn"><span>Zoom In</span><span class="menu-shortcut" data-kb="zoomIn">Ctrl+=</span></button>
@@ -64,8 +76,44 @@
             <button class="menu-action" type="button" data-cmd="goLine"><span>Go to Line...</span><span class="menu-shortcut" data-kb="goLine">Ctrl+G</span></button>
           </div>
         </div>
+        <div class="new-file-anchor">
+          <button id="btn-new" class="tool-btn" type="button" title="New File (Ctrl+Alt+N)" aria-label="New File" aria-expanded="false" aria-controls="new-file-modal">
+            <span class="ui-icon" style="--icon-url: url('assets/icons/svg/new_file.svg')" aria-hidden="true"></span>
+            <span class="dropdown-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="new-file-modal" class="new-file-dropdown hidden" role="dialog" aria-labelledby="new-file-modal-title">
+            <div class="dialog-header">
+              <div class="dialog-title-wrap">
+                <span class="ui-icon" style="--icon-url: url('assets/icons/svg/new_file.svg')" aria-hidden="true"></span>
+                <h2 id="new-file-modal-title" class="dialog-title">New File</h2>
+              </div>
+              <button id="btn-new-file-close" class="icon-btn" type="button" title="Close (Esc)" aria-label="Close new file dropdown">
+                <span class="ui-icon" style="--icon-url: url('assets/icons/svg/close.svg')" aria-hidden="true"></span>
+              </button>
+            </div>
+            <form id="new-file-form" class="dialog-body">
+              <label class="field-group" for="new-file-name">
+                <span class="field-label">File name</span>
+                <div class="field-input-row">
+                  <span id="new-file-icon-slot" class="field-icon-slot" aria-hidden="true"></span>
+                  <input id="new-file-name" class="dialog-input" type="text" value="untitled.txt" placeholder="e.g. app.py" autocomplete="off" spellcheck="false" />
+                </div>
+              </label>
+              <div class="field-group">
+                <div class="field-header-row">
+                  <span class="field-label">Template</span>
+                  <input id="new-file-filter" class="dialog-filter" type="text" placeholder="Filter..." aria-label="Filter templates" autocomplete="off" spellcheck="false" />
+                </div>
+                <div id="new-file-templates" class="dialog-template-grid" role="listbox" aria-label="File templates"></div>
+              </div>
+              <div class="dialog-footer">
+                <button id="btn-new-file-cancel" class="dialog-btn" type="button">Cancel</button>
+                <button id="btn-new-file-create" class="dialog-btn primary" type="submit">Create File</button>
+              </div>
+            </form>
+          </div>
+        </div>
       </div>
-
       <div class="topbar-center" data-tauri-drag-region>
         <button id="btn-command-palette" class="command-palette-trigger" type="button" title="Search files or commands (Ctrl+P)">
           <span class="ui-icon" style="--icon-url: url('assets/icons/svg/search.svg')" aria-hidden="true"></span>
@@ -73,13 +121,23 @@
           <span class="command-palette-trigger-kbd">Ctrl+P</span>
         </button>
       </div>
-
       <div class="toolbar-right">
         <div class="layout-toggles" aria-label="Layout toggles">
           <button id="btn-toggle-sidebar" class="tool-btn layout-toggle" type="button" title="Toggle Sidebar (Ctrl+B)" aria-label="Toggle Sidebar">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M5.5 2.5v11"/></svg>
           </button>
+          <button id="btn-toggle-panel" class="tool-btn layout-toggle" type="button" title="Toggle Panel (Ctrl+J)" aria-label="Toggle Panel">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 10h13"/></svg>
+          </button>
         </div>
+        <button id="btn-topbar-search" class="topbar-search" type="button" title="Find in file (Ctrl+F)">
+          <span class="ui-icon" style="--icon-url: url('assets/icons/svg/search.svg')" aria-hidden="true"></span>
+          <span class="topbar-search-text">Search</span>
+        </button>
+        <button id="btn-theme" class="tool-btn theme-btn" type="button" title="Toggle Dark / Light theme" aria-label="Toggle theme">
+          <span class="ui-icon" style="--icon-url: url('assets/icons/svg/theme.svg')" aria-hidden="true"></span>
+          <span id="theme-label" class="btn-label">Dark</span>
+        </button>
         <div class="window-controls" aria-label="Window controls">
           <button id="win-minimize" class="win-btn" type="button" title="Minimize" aria-label="Minimize">
             <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8" fill="none" stroke="currentColor" stroke-width="1"/></svg>
