@@ -6,6 +6,17 @@ Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MIN
 
 ## [Yayınlanmamış]
 
+## [1.6.0] - 2026-12-22
+
+### Eklendi
+- Ayarlar'da görsel tema kartlarıyla seçilebilen 8 renk teması (Dark, Light, Midnight, Nord, Dracula, Catppuccin, Rosé Pine, Monokai).
+- Sekmeli Ayarlar penceresi bölümleri (Görünüm, Düzenleyici, Kısayol Tuşları).
+
+### Değişti
+- Daha temiz ve modern bir görünüm için arayüz renkleri ve stili yenilendi.
+- Daha iyi okunabilirlik için Ayarlar penceresi daha büyük açılıyor.
+- Uygulama sürümü 1.6.0'a yükseltildi.
+
 ## [1.5.0] - 2026-12-21
 
 ### Eklendi

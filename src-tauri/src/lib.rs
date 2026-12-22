@@ -94,8 +94,8 @@ fn open_settings_window(app: tauri::AppHandle) -> Result<(), String> {
     }
     WebviewWindowBuilder::new(&app, "settings", WebviewUrl::App("settings.html".into()))
         .title("Settings - PandaCE")
-        .inner_size(760.0, 640.0)
-        .min_inner_size(520.0, 420.0)
+        .inner_size(1040.0, 760.0)
+        .min_inner_size(720.0, 540.0)
         .resizable(true)
         .decorations(false)
         .build()

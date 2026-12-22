@@ -6,6 +6,17 @@ Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (M
 
 ## [Unveröffentlicht]
 
+## [1.6.0] - 2026-12-22
+
+### Hinzugefügt
+- 8 auswählbare Farbthemen (Dark, Light, Midnight, Nord, Dracula, Catppuccin, Rosé Pine, Monokai) mit visuellen Theme-Karten in den Einstellungen.
+- Einstellungen-Fenster mit Tabs (Darstellung, Editor, Tastenkürzel).
+
+### Geändert
+- UI-Farben und Stil für ein saubereres, moderneres Erscheinungsbild überarbeitet.
+- Einstellungen-Fenster öffnet größer für bessere Lesbarkeit.
+- App-Version auf 1.6.0 erhöht.
+
 ## [1.5.0] - 2026-12-21
 
 ### Hinzugefügt

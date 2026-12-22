@@ -6,6 +6,17 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-22
+
+### Added
+- 8 selectable color themes (Dark, Light, Midnight, Nord, Dracula, Catppuccin, Rosé Pine, Monokai) with visual theme cards in Settings.
+- Tabbed Settings window sections (Appearance, Editor, Keybindings).
+
+### Changed
+- Refreshed UI colors and styling for a cleaner, more modern look.
+- Settings window opens larger for better readability.
+- Bumped app version to 1.6.0.
+
 ## [1.5.0] - 2026-12-21
 
 ### Added

@@ -535,10 +535,15 @@
     }
   }
 
+  const THEME_NAMES = { dark: "Dark", white: "Light", midnight: "Midnight", nord: "Nord", dracula: "Dracula", catppuccin: "Catppuccin", rosepine: "Rosé Pine", monokai: "Monokai" };
+  function normalizeTheme(theme) {
+    return Object.prototype.hasOwnProperty.call(THEME_NAMES, theme) ? theme : "dark";
+  }
+
   function applySettings(s, persist = true) {
-    state.theme = s.theme === "white" ? "white" : "dark";
+    state.theme = normalizeTheme(s.theme);
     el.html.setAttribute("data-theme", state.theme);
-    el.themeLabel.textContent = state.theme === "dark" ? "Dark" : "White";
+    el.themeLabel.textContent = THEME_NAMES[state.theme] || "Dark";
 
     const fs = Math.min(24, Math.max(11, Number(s.fontSize) || 13));
     document.documentElement.style.setProperty("--editor-font-size", `${fs}px`);
@@ -600,7 +605,8 @@
   }
 
   function toggleTheme() {
-    applySettings({ ...loadSettings(), theme: state.theme === "dark" ? "white" : "dark" });
+    const next = state.theme === "white" ? "dark" : "white";
+    applySettings({ ...loadSettings(), theme: next });
   }
 
   function toggleSidebar() {
@@ -871,8 +877,8 @@
       case "moveLineDown": moveOrCopyLine(1, false); break;
       case "copyLineUp": moveOrCopyLine(-1, true); break;
       case "copyLineDown": moveOrCopyLine(1, true); break;
-      case "zoomIn": applySettings({ ...loadSettings(), fontSize: (Number(el.setFontSize.value) || 13) + 1 }); break;
-      case "zoomOut": applySettings({ ...loadSettings(), fontSize: (Number(el.setFontSize.value) || 13) - 1 }); break;
+      case "zoomIn": applySettings({ ...loadSettings(), fontSize: (Number(loadSettings().fontSize) || 13) + 1 }); break;
+      case "zoomOut": applySettings({ ...loadSettings(), fontSize: (Number(loadSettings().fontSize) || 13) - 1 }); break;
       case "undo": document.execCommand("undo"); break;
       case "redo": document.execCommand("redo"); break;
       case "cut": document.execCommand("cut"); break;
