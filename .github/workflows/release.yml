@@ -71,7 +71,7 @@ jobs:
           projectPath: src-tauri
           tagName: ${{ inputs.tag || github.ref_name }}
           releaseName: "${{ inputs.tag || github.ref_name }}"
-          releaseDraft: false
+          releaseDraft: true
           prerelease: false
           includeUpdaterJson: true
           args: ${{ matrix.args }}
