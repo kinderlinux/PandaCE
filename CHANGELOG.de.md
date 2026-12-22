@@ -6,7 +6,7 @@ Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (M
 
 ## [Unveröffentlicht]
 
-## [1.9.3] - 2026-12-22
+## [2.0.0] - 2026-12-22
 
 ### Geändert
 - Obere Leiste und Gesamtlayout überarbeitet; Werkzeuglayout passt sich besser an schmale Fenster an, mit aktualisierten gemeinsamen Icons und Theme-Oberflächen.

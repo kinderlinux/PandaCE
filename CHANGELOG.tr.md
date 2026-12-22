@@ -6,7 +6,7 @@ Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MIN
 
 ## [Yayınlanmamış]
 
-## [1.9.3] - 2026-12-22
+## [2.0.0] - 2026-12-22
 
 ### Değişti
 - Üst bar ve genel görünüm yeniden düzenlendi; dar pencerelerde araç yerleşimi iyileştirildi, ortak ikon dili ve tema yüzeyleri güncellendi.

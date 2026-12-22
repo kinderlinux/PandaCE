@@ -6,7 +6,7 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
-## [1.9.3] - 2026-12-22
+## [2.0.0] - 2026-12-22
 
 ### Changed
 - Reworked top bar and overall layout; toolbar adapts better to narrow windows, with updated shared icons and theme surfaces.
