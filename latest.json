@@ -1,43 +1,35 @@
 {
-  "version": "1.8.3",
-  "notes": "See CHANGELOG.md for details.",
-  "pub_date": "2026-12-22T17:36:03.561Z",
+  "version": "1.9.0",
+  "notes": "",
+  "pub_date": "2026-12-22T17:56:23.970Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWGZEYWhwSlgwVmVYZnMydDJrV3lHRXJ3bTJwLzJXeDJneXpsVFJtNFd0b0FoMm5kekNuSm5yRFhUOC9QNTlLTGRHYXhTWm5HbytFSCtzQ3ZCVzh4amc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYwMzg2CWZpbGU6UGFuZGFDRV8xLjguM194NjRfZW4tVVMubXNpCXZlcnNpb246MS44LjMKbEZ5bzRDQytCMTNSQTdxTnEva2hPS2Ywc0RDbHo0d2FNTFluSXVkb1UvVStCYjI4Ymd5aTdCbnhwVFpyVDA1MVdiUkRVWUN2bHFMdVhKT3JobkVsQnc9PQo=",
-      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.8.3/PandaCE_1.8.3_x64_en-US.msi"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWGNCZmpVZUxhc1ZOVEdJSUs4NEYyb2o1RVJpMmlTTnRBUis1R2xQd0Z5NitQRkZrQjVaK1U5eFlVME5Zd2s0ZUFucndTRDNGSGxmaVJvVWkxKzFEYWdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYyMTE2CWZpbGU6UGFuZGFDRV8xLjkuMF94NjRfZW4tVVMubXNpCXZlcnNpb246MS45LjAKSjB3T1BJSE9VeHNwbTJiTGNSbWtYWldqMHlnaXhoV2FaejM0YUlaYndhS3BjOGVDRG1nZG9YU0d3M0E4dUgySlNVOWxoSFVscnlhQ2x2cTF2NFYrQ2c9PQo=",
+      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.9.0/PandaCE_1.9.0_x64_en-US.msi"
     },
     "windows-x86_64-msi": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWGZEYWhwSlgwVmVYZnMydDJrV3lHRXJ3bTJwLzJXeDJneXpsVFJtNFd0b0FoMm5kekNuSm5yRFhUOC9QNTlLTGRHYXhTWm5HbytFSCtzQ3ZCVzh4amc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYwMzg2CWZpbGU6UGFuZGFDRV8xLjguM194NjRfZW4tVVMubXNpCXZlcnNpb246MS44LjMKbEZ5bzRDQytCMTNSQTdxTnEva2hPS2Ywc0RDbHo0d2FNTFluSXVkb1UvVStCYjI4Ymd5aTdCbnhwVFpyVDA1MVdiUkRVWUN2bHFMdVhKT3JobkVsQnc9PQo=",
-      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.8.3/PandaCE_1.8.3_x64_en-US.msi"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWGNCZmpVZUxhc1ZOVEdJSUs4NEYyb2o1RVJpMmlTTnRBUis1R2xQd0Z5NitQRkZrQjVaK1U5eFlVME5Zd2s0ZUFucndTRDNGSGxmaVJvVWkxKzFEYWdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYyMTE2CWZpbGU6UGFuZGFDRV8xLjkuMF94NjRfZW4tVVMubXNpCXZlcnNpb246MS45LjAKSjB3T1BJSE9VeHNwbTJiTGNSbWtYWldqMHlnaXhoV2FaejM0YUlaYndhS3BjOGVDRG1nZG9YU0d3M0E4dUgySlNVOWxoSFVscnlhQ2x2cTF2NFYrQ2c9PQo=",
+      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.9.0/PandaCE_1.9.0_x64_en-US.msi"
     },
     "windows-x86_64-nsis": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWFR2YzM0azRqMDl6UVYvaHFNWlBYbDFUUUNBMjJDK3ZLQmlvWm9UdEEyTVZ0UjFKUUpheEViMXBxUGpMQjRJbjBjMHBEbFNzOUF4WnZRSHkvRVhSZ2dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYwMzg2CWZpbGU6UGFuZGFDRV8xLjguM194NjQtc2V0dXAuZXhlCXZlcnNpb246MS44LjMKeWt1a2tMaTVseXBaVEswdTVpSUd0QTFxTlp4NUxXck1EY3hlVUNvY0Z6MmpGcDlYZUtVQzM5NnlIaTE0QVJ3TzNFeFpYKzYzMkkxTEMvLzlCVlEyQWc9PQo=",
-      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.8.3/PandaCE_1.8.3_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWGNyVmd1VmFQNW5pZU4rdjZ2eDZQRnI5R0tFclhWV1FFNGUrRkZLSUlIeVR1VmxDK0NrWkVoUzZpdDk5ZDJINFJNYm81VVhPaXhnUzI1SzBGb1psaUFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYyMTE2CWZpbGU6UGFuZGFDRV8xLjkuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS45LjAKUFF4QTBJTGQ0U0VrZDBrQStXSU8yeU5uVFZVTWgySHhZd2hGV3MvVFFiWXhOaTB2SmxRVy85Mkg2SVZxVEF0cVpjOVlqK2hxbERIQ1c4VnF2WUo0Q2c9PQo=",
+      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.9.0/PandaCE_1.9.0_x64-setup.exe"
     },
     "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWFp1QTVyQnY4OEdjYjU2dExDR0pRWnVZK1pKWmt0dUtFdTJqZTlhdGhHR29SZk1lY3lmS3ZUd3hDc1E3LzYvN2xSaGJaakEybjhpVm5ORkUvemVsZEFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYwMjQwCWZpbGU6UGFuZGFDRV8xLjguM19hbWQ2NC5BcHBJbWFnZQl2ZXJzaW9uOjEuOC4zCkY5UXhpaDVrSWJDaUFRYTZieWdacko2a0ZNQnJ2R2s5ODNTYTZJV2ZOcGJ3UThJNnBPRVhNa1kxeWxPZkIvd2U1KzB4ejBhdEo3WWhBVGI5c0dBTEJnPT0K",
-      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.8.3/PandaCE_1.8.3_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWGNvT1NnRDdYbTYzY1BDY3JCQTUwdncvenZ5cDlyT0lJdytiTlBDdnRJR1ZDWU9FenRGV1ZwRW1kRTVVeFc3K0FIQ3pSWk9ZZFlHVG1LZ2xGRnAwUEEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYyMTcwCWZpbGU6UGFuZGFDRV8xLjkuMF9hbWQ2NC5BcHBJbWFnZQl2ZXJzaW9uOjEuOS4wCml5eE9Id0NuZXNseXNTZnN4QW1Ua3RndzBzTmtVTnAzMHBBMzZhU3RjZUlaTVZCOVNROEhScnVDaUJBRStYQyt3UGNDS1FiTitwaVNnTTA1djNhbkNRPT0K",
+      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.9.0/PandaCE_1.9.0_amd64.AppImage"
     },
     "linux-x86_64-appimage": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWFp1QTVyQnY4OEdjYjU2dExDR0pRWnVZK1pKWmt0dUtFdTJqZTlhdGhHR29SZk1lY3lmS3ZUd3hDc1E3LzYvN2xSaGJaakEybjhpVm5ORkUvemVsZEFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYwMjQwCWZpbGU6UGFuZGFDRV8xLjguM19hbWQ2NC5BcHBJbWFnZQl2ZXJzaW9uOjEuOC4zCkY5UXhpaDVrSWJDaUFRYTZieWdacko2a0ZNQnJ2R2s5ODNTYTZJV2ZOcGJ3UThJNnBPRVhNa1kxeWxPZkIvd2U1KzB4ejBhdEo3WWhBVGI5c0dBTEJnPT0K",
-      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.8.3/PandaCE_1.8.3_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWGNvT1NnRDdYbTYzY1BDY3JCQTUwdncvenZ5cDlyT0lJdytiTlBDdnRJR1ZDWU9FenRGV1ZwRW1kRTVVeFc3K0FIQ3pSWk9ZZFlHVG1LZ2xGRnAwUEEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYyMTcwCWZpbGU6UGFuZGFDRV8xLjkuMF9hbWQ2NC5BcHBJbWFnZQl2ZXJzaW9uOjEuOS4wCml5eE9Id0NuZXNseXNTZnN4QW1Ua3RndzBzTmtVTnAzMHBBMzZhU3RjZUlaTVZCOVNROEhScnVDaUJBRStYQyt3UGNDS1FiTitwaVNnTTA1djNhbkNRPT0K",
+      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.9.0/PandaCE_1.9.0_amd64.AppImage"
     },
     "linux-x86_64-deb": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWGFNekJQZzJUb25SdzNoeXM4cTFwREdqVTBUb09JODZiaUFyMGJwTWdzT2pPZitnVnEzQVBPSWIvdS9Sb1RBOURxWmxDTjlPSGVEcHBVL0JIUEc2eHd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYwMjQwCWZpbGU6UGFuZGFDRV8xLjguM19hbWQ2NC5kZWIJdmVyc2lvbjoxLjguMwo3ZHRGRzh0L1czWFZlQ0lWT2YxWklOZk8xWnNZMms1NmdJUmFNOGxXaExuRXJTdXJTL3hla1BZZ2ZpMGtCRElqSVcrUlBqNUVkZnZ1ZWxkeUkvVlVEZz09Cg==",
-      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.8.3/PandaCE_1.8.3_amd64.deb"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWFh6ekJHK0RRUGVmLzBYQnJ1OGkydC8yUEFia3FPUFJ3NGxBN3hDNit1RzJ1dko1QUpUWldFUElXa0VvbGFGMHVVM0lpRkt4MXJMenY0MS9hbzR0MEFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYyMTcwCWZpbGU6UGFuZGFDRV8xLjkuMF9hbWQ2NC5kZWIJdmVyc2lvbjoxLjkuMAp5SWJjZkM5U3NiaGRXY3BBNjVla0JndW9RS09mdXViZHNkQjlQVE9xSHREdHdRdmNQRXRoL3c2eU9wVThFYjlvc2hRR1NKNG82TWxQWVpQeXRYRFhCQT09Cg==",
+      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.9.0/PandaCE_1.9.0_amd64.deb"
     },
     "linux-x86_64-rpm": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWFhXc0J3VThYQkFzNHY1UjFLMkNjbnJ2WXRnZlBzSXRRSlBzOXlsb1pYeHJFOVVBcmNPZEdvOFJlZ2RlQ1NkUm9GeG9Wc1R6MnpPcWs0Y2VJZkYra1E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYwMjQwCWZpbGU6UGFuZGFDRS0xLjguMy0xLng4Nl82NC5ycG0JdmVyc2lvbjoxLjguMwo1RlRzMnJrcHVlZWxGaDNTUE1FZGFzRlE1aGthUzRGNDNMbG1vVWRMalF0RUhaUnJadXprYzV0dDZQQ2RVaksvNHBaeXFid2JDS0Rxb2RUUW8zSllEdz09Cg==",
-      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.8.3/PandaCE-1.8.3-1.x86_64.rpm"
-    },
-    "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWFdqTnpPVHU1eG9qR1JLaHRFZnI1NlZCdjJTTU1lYnhHQzFmcnBma2FSK1JTV2JQTHJrNDZvZ3RHOHpEck53NzlsSUVpbjdSU053UnhWQ0pTZHo1eVFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYwOTU3CWZpbGU6UGFuZGFDRS5hcHAudGFyLmd6CXZlcnNpb246MS44LjMKSnJhZG1meDB1N0xrdWtLWW45REt5QXFxbmpnRllCbEZ3b2JOMmtpVWpxRUR5cnRaeXZGN3ZmZHRZdFZ2WXpKeXNCbmlGcTZIN0JpUHdmbnE3a2tFQmc9PQo=",
-      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.8.3/PandaCE_x64.app.tar.gz"
-    },
-    "darwin-x86_64-app": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWFdqTnpPVHU1eG9qR1JLaHRFZnI1NlZCdjJTTU1lYnhHQzFmcnBma2FSK1JTV2JQTHJrNDZvZ3RHOHpEck53NzlsSUVpbjdSU053UnhWQ0pTZHo1eVFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYwOTU3CWZpbGU6UGFuZGFDRS5hcHAudGFyLmd6CXZlcnNpb246MS44LjMKSnJhZG1meDB1N0xrdWtLWW45REt5QXFxbmpnRllCbEZ3b2JOMmtpVWpxRUR5cnRaeXZGN3ZmZHRZdFZ2WXpKeXNCbmlGcTZIN0JpUHdmbnE3a2tFQmc9PQo=",
-      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.8.3/PandaCE_x64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2RkNXlGSGlyWGExWTkrQ1hicnAwSGxLV255cTJ1OC9mZmxZZGtrQnJKczl0YmltUnRHTHl0TGIzaEkzbkxHYTR1Y0RWaGtZZG93N0JaRGc5cjhHODZ0MUZpWUUvZHdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYyMTcwCWZpbGU6UGFuZGFDRS0xLjkuMC0xLng4Nl82NC5ycG0JdmVyc2lvbjoxLjkuMAoydzgvTDYxbjdQbTJsVThLeUI0OUlnNzk4cCswMXRUWk5hd1NmeGs4SzdIRHhab1ZKWnpJYlhJZVl2R0M2M21sNU10UWxnL1lSWmVJcTJ0aHF5dFdEQT09Cg==",
+      "url": "https://github.com/kinderlinux/PandaCE/releases/download/v1.9.0/PandaCE-1.9.0-1.x86_64.rpm"
     }
   }
 }
