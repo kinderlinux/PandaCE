@@ -57,26 +57,26 @@
   };
 
   const TEMPLATES = [
-    { name: "Plain Text", filename: "untitled.txt", ext: "txt", lang: "Plain Text", icon: null, content: "Star PandaCE on GitHub\n" },
-    { name: "Python", filename: "untitled.py", ext: "py", lang: "Python", icon: "assets/fileicons/python.svg", content: '# Star PandaCE on GitHub\ndef main():\n    print("Star PandaCE on GitHub")\n\nif __name__ == "__main__":\n    main()\n' },
-    { name: "Rust", filename: "untitled.rs", ext: "rs", lang: "Rust", icon: "assets/fileicons/rust.svg", content: '// Star PandaCE on GitHub\nfn main() {\n    println!("Star PandaCE on GitHub");\n}\n' },
-    { name: "JavaScript", filename: "untitled.js", ext: "js", lang: "JavaScript", icon: "assets/fileicons/javascript.svg", content: '// Star PandaCE on GitHub\nconsole.log("Star PandaCE on GitHub");\n' },
-    { name: "TypeScript", filename: "untitled.ts", ext: "ts", lang: "TypeScript", icon: "assets/fileicons/typescript.svg", content: '// Star PandaCE on GitHub\nconst message: string = "Star PandaCE on GitHub";\nconsole.log(message);\n' },
-    { name: "HTML", filename: "untitled.html", ext: "html", lang: "HTML", icon: "assets/fileicons/html.svg", content: '<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8" /><title>Document</title></head>\n<body>\n  <p>Star PandaCE on GitHub</p>\n</body>\n</html>\n' },
-    { name: "CSS", filename: "untitled.css", ext: "css", lang: "CSS", icon: "assets/fileicons/css.svg", content: '/* Star PandaCE on GitHub */\n:root {\n  color-scheme: dark light;\n}\n' },
-    { name: "JSON", filename: "untitled.json", ext: "json", lang: "JSON", icon: "assets/fileicons/json.svg", content: '{\n  "message": "Star PandaCE on GitHub"\n}\n' },
-    { name: "TOML", filename: "untitled.toml", ext: "toml", lang: "TOML", icon: "assets/fileicons/toml.svg", content: '# Star PandaCE on GitHub\n[package]\nname = "example"\nversion = "0.1.0"\n' },
-    { name: "YAML", filename: "untitled.yaml", ext: "yaml", lang: "YAML", icon: "assets/fileicons/yaml.svg", content: '# Star PandaCE on GitHub\nname: example\nversion: 1.0\n' },
-    { name: "Markdown", filename: "untitled.md", ext: "md", lang: "Markdown", icon: "assets/fileicons/markdown.svg", content: '# Star PandaCE on GitHub\n\nWrite here.\n' },
-    { name: "C", filename: "untitled.c", ext: "c", lang: "C", icon: "assets/fileicons/c.svg", content: '// Star PandaCE on GitHub\n#include <stdio.h>\n\nint main(void) {\n    printf("Star PandaCE on GitHub\\n");\n    return 0;\n}\n' },
-    { name: "C++", filename: "untitled.cpp", ext: "cpp", lang: "C++", icon: "assets/fileicons/cpp.svg", content: '// Star PandaCE on GitHub\n#include <iostream>\n\nint main() {\n    std::cout << "Star PandaCE on GitHub\\n";\n    return 0;\n}\n' },
-    { name: "Java", filename: "Main.java", ext: "java", lang: "Java", icon: "assets/fileicons/java.svg", content: '// Star PandaCE on GitHub\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println("Star PandaCE on GitHub");\n    }\n}\n' },
-    { name: "Go", filename: "main.go", ext: "go", lang: "Go", icon: "assets/fileicons/go.svg", content: '// Star PandaCE on GitHub\npackage main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Star PandaCE on GitHub")\n}\n' },
-    { name: "PHP", filename: "untitled.php", ext: "php", lang: "PHP", icon: "assets/fileicons/php.svg", content: '<?php\n// Star PandaCE on GitHub\necho "Star PandaCE on GitHub\\n";\n' },
-    { name: "Ruby", filename: "untitled.rb", ext: "rb", lang: "Ruby", icon: "assets/fileicons/ruby.svg", content: '# Star PandaCE on GitHub\nputs "Star PandaCE on GitHub"\n' },
-    { name: "Bash", filename: "untitled.sh", ext: "sh", lang: "Shell", icon: "assets/fileicons/bash.svg", content: '#!/usr/bin/env bash\n# Star PandaCE on GitHub\necho "Star PandaCE on GitHub"\n' },
-    { name: "Lua", filename: "untitled.lua", ext: "lua", lang: "Lua", icon: "assets/fileicons/lua.svg", content: '-- Star PandaCE on GitHub\nprint("Star PandaCE on GitHub")\n' },
-    { name: "ASM", filename: "untitled.asm", ext: "asm", lang: "Assembly", icon: null, content: '; Star PandaCE on GitHub\nsection .text\n    global _start\n_start:\n    ret\n' },
+    { name: "Plain Text", filename: "untitled.txt", ext: "txt", lang: "Plain Text", icon: null, content: "Hello, world!\n" },
+    { name: "Python", filename: "untitled.py", ext: "py", lang: "Python", icon: "assets/fileicons/python.svg", content: '# Hello, world!\ndef main():\n    print("Hello, world!")\n\nif __name__ == "__main__":\n    main()\n' },
+    { name: "Rust", filename: "untitled.rs", ext: "rs", lang: "Rust", icon: "assets/fileicons/rust.svg", content: '// Hello, world!\nfn main() {\n    println!("Hello, world!");\n}\n' },
+    { name: "JavaScript", filename: "untitled.js", ext: "js", lang: "JavaScript", icon: "assets/fileicons/javascript.svg", content: '// Hello, world!\nconsole.log("Hello, world!");\n' },
+    { name: "TypeScript", filename: "untitled.ts", ext: "ts", lang: "TypeScript", icon: "assets/fileicons/typescript.svg", content: '// Hello, world!\nconst message: string = "Hello, world!";\nconsole.log(message);\n' },
+    { name: "HTML", filename: "untitled.html", ext: "html", lang: "HTML", icon: "assets/fileicons/html.svg", content: '<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8" /><title>Document</title></head>\n<body>\n  <p>Hello, world!</p>\n</body>\n</html>\n' },
+    { name: "CSS", filename: "untitled.css", ext: "css", lang: "CSS", icon: "assets/fileicons/css.svg", content: '/* Hello, world! */\n:root {\n  color-scheme: dark light;\n}\n' },
+    { name: "JSON", filename: "untitled.json", ext: "json", lang: "JSON", icon: "assets/fileicons/json.svg", content: '{\n  "message": "Hello, world!"\n}\n' },
+    { name: "TOML", filename: "untitled.toml", ext: "toml", lang: "TOML", icon: "assets/fileicons/toml.svg", content: '# Hello, world!\n[package]\nname = "example"\nversion = "0.1.0"\n' },
+    { name: "YAML", filename: "untitled.yaml", ext: "yaml", lang: "YAML", icon: "assets/fileicons/yaml.svg", content: '# Hello, world!\nname: example\nversion: 1.0\n' },
+    { name: "Markdown", filename: "untitled.md", ext: "md", lang: "Markdown", icon: "assets/fileicons/markdown.svg", content: '# Hello, world!\n\nWrite here.\n' },
+    { name: "C", filename: "untitled.c", ext: "c", lang: "C", icon: "assets/fileicons/c.svg", content: '// Hello, world!\n#include <stdio.h>\n\nint main(void) {\n    printf("Hello, world!\\n");\n    return 0;\n}\n' },
+    { name: "C++", filename: "untitled.cpp", ext: "cpp", lang: "C++", icon: "assets/fileicons/cpp.svg", content: '// Hello, world!\n#include <iostream>\n\nint main() {\n    std::cout << "Hello, world!\\n";\n    return 0;\n}\n' },
+    { name: "Java", filename: "Main.java", ext: "java", lang: "Java", icon: "assets/fileicons/java.svg", content: '// Hello, world!\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, world!");\n    }\n}\n' },
+    { name: "Go", filename: "main.go", ext: "go", lang: "Go", icon: "assets/fileicons/go.svg", content: '// Hello, world!\npackage main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, world!")\n}\n' },
+    { name: "PHP", filename: "untitled.php", ext: "php", lang: "PHP", icon: "assets/fileicons/php.svg", content: '<?php\n// Hello, world!\necho "Hello, world!\\n";\n' },
+    { name: "Ruby", filename: "untitled.rb", ext: "rb", lang: "Ruby", icon: "assets/fileicons/ruby.svg", content: '# Hello, world!\nputs "Hello, world!"\n' },
+    { name: "Bash", filename: "untitled.sh", ext: "sh", lang: "Shell", icon: "assets/fileicons/bash.svg", content: '#!/usr/bin/env bash\n# Hello, world!\necho "Hello, world!"\n' },
+    { name: "Lua", filename: "untitled.lua", ext: "lua", lang: "Lua", icon: "assets/fileicons/lua.svg", content: '-- Hello, world!\nprint("Hello, world!")\n' },
+    { name: "ASM", filename: "untitled.asm", ext: "asm", lang: "Assembly", icon: null, content: '; Hello, world!\nsection .text\n    global _start\n_start:\n    ret\n' },
   ];
 
   const KEYWORDS = new Set([
@@ -108,6 +108,8 @@
     panelTab: "terminal",
     sidebarView: "explorer",
   };
+  let terminalStartPromise = null;
+  let terminalOutputListening = false;
 
   const DEFAULT_KEYBINDINGS = {
     newFile: "Ctrl+N",
@@ -161,9 +163,6 @@
     updatePercent: document.getElementById("update-percent"),
     themeLabel: document.getElementById("theme-label"),
     actExplorer: document.getElementById("act-explorer"),
-    actSearch: document.getElementById("act-search"),
-    actScm: document.getElementById("act-scm"),
-    actRun: document.getElementById("act-run"),
     actSettings: document.getElementById("act-settings"),
     sidebar: document.getElementById("sidebar"),
     sidebarTitle: document.getElementById("sidebar-title"),
@@ -172,14 +171,6 @@
     folderLabel: document.getElementById("folder-label"),
     fileTree: document.getElementById("file-tree"),
     viewExplorer: document.getElementById("view-explorer"),
-    viewSearch: document.getElementById("view-search"),
-    viewScm: document.getElementById("view-scm"),
-    viewRun: document.getElementById("view-run"),
-    searchViewInput: document.getElementById("search-view-input"),
-    searchViewResults: document.getElementById("search-view-results"),
-    scmStatus: document.getElementById("scm-status"),
-    btnScmRefresh: document.getElementById("btn-scm-refresh"),
-    btnRunActive: document.getElementById("btn-run-active"),
     outlineList: document.getElementById("outline-list"),
     tabBar: document.getElementById("tab-bar"),
     breadcrumbs: document.getElementById("breadcrumbs"),
@@ -192,6 +183,7 @@
     lineNumbers: document.getElementById("line-numbers"),
     highlightLayer: document.getElementById("highlight-layer"),
     highlightCode: document.getElementById("highlight-code"),
+    editorEmpty: document.getElementById("editor-empty-state"),
     editor: document.getElementById("editor-input"),
     minimap: document.getElementById("minimap"),
     minimapContent: document.getElementById("minimap-content"),
@@ -211,7 +203,6 @@
     newFileTemplates: document.getElementById("new-file-templates"),
     btnNewFileClose: document.getElementById("btn-new-file-close"),
     btnNewFileCancel: document.getElementById("btn-new-file-cancel"),
-    windowTitle: document.getElementById("window-title"),
     winMinimize: document.getElementById("win-minimize"),
     winMaximize: document.getElementById("win-maximize"),
     winClose: document.getElementById("win-close"),
@@ -222,6 +213,7 @@
     commandPaletteInput: document.getElementById("command-palette-input"),
     commandPaletteList: document.getElementById("command-palette-list"),
     statusCursor: document.getElementById("status-cursor"),
+    statusMessage: document.getElementById("status-message"),
     statusIndent: document.getElementById("status-indent"),
     statusLang: document.getElementById("status-lang"),
     statusEol: document.getElementById("status-eol"),
@@ -274,9 +266,17 @@
 
   function setWorkingDir(dir) {
     state.workingDir = dir || null;
+    if (state.workingDir && terminalStartPromise) {
+      terminalStartPromise.then(() => changeTerminalDirectory(state.workingDir)).catch(() => {});
+    }
   }
 
   function setStatus(message, isError = false) {
+    if (el.statusMessage) {
+      el.statusMessage.textContent = message || "Ready";
+      el.statusMessage.classList.toggle("status-error", Boolean(isError));
+      el.statusMessage.title = message || "Ready";
+    }
     if (isError && message) console.error(message);
   }
 
@@ -327,6 +327,7 @@
   function syncHighlightAndLines() {
     const tab = activeTab();
     const text = el.editor.value;
+    el.editorEmpty?.classList.toggle("hidden", Boolean(text || tab?.path));
     const lang = tab ? tab.lang : "Plain Text";
     el.highlightCode.innerHTML = highlightText(text, lang) + "\n";
 
@@ -415,9 +416,11 @@
     updateStatusBar();
   }
 
-  function closeTab(id) {
+  async function closeTab(id) {
     const idx = state.tabs.findIndex((t) => t.id === id);
     if (idx === -1) return;
+    const closing = state.tabs[idx];
+    if (closing.dirty && !window.confirm(`Discard unsaved changes to ${closing.name}?`)) return;
     state.tabs.splice(idx, 1);
     if (state.tabs.length === 0) {
       createTab();
@@ -572,7 +575,11 @@
       if (!targetPath) return;
     }
     try {
-      const content = el.editor.value;
+      const saveSettings = loadSettings();
+      const content = saveSettings.formatOnSave
+        ? el.editor.value.replace(/[ \t]+$/gm, "")
+        : el.editor.value;
+      if (content !== el.editor.value) el.editor.value = content;
       await invoke("write_file", { path: targetPath, content });
       tab.path = targetPath;
       tab.name = getBaseName(targetPath);
@@ -585,6 +592,17 @@
     } catch (err) {
       setStatus(String(err), true);
     }
+  }
+
+  let autoSaveTimer = null;
+  function scheduleAutoSave() {
+    clearTimeout(autoSaveTimer);
+    if (loadSettings().autoSave !== "afterDelay") return;
+    autoSaveTimer = setTimeout(() => {
+      const tab = activeTab();
+      if (!tab?.dirty || !tab.path) return;
+      saveActive(false);
+    }, 1000);
   }
 
   const THEME_NAMES = { dark: "PandaCE Dark", white: "PandaCE Light", midnight: "Midnight", nord: "Nord", dracula: "Dracula", catppuccin: "Catppuccin", rosepine: "Rosé Pine", monokai: "Monokai", "github-dark": "GitHub Dark", "one-dark": "One Dark", solarized: "Solarized Dark" };
@@ -634,6 +652,7 @@
           minimap,
           fontFamily: s.fontFamily || prev.fontFamily || "",
         }));
+        persistUserConfigToDisk();
       } catch {}
     }
     updateStatusBar();
@@ -645,6 +664,27 @@
       return raw ? JSON.parse(raw) : {};
     } catch {
       return {};
+    }
+  }
+
+  function persistUserConfigToDisk() {
+    if (!window.__TAURI__?.core?.invoke) return;
+    invoke("save_user_config", {
+      config: { settings: loadSettings(), keybindings: loadKeybindings() },
+    }).catch((error) => console.error("Could not save PandaCE settings:", error));
+  }
+
+  async function hydrateUserConfig() {
+    try {
+      const config = await invoke("load_user_config");
+      if (config?.settings && typeof config.settings === "object") {
+        localStorage.setItem("pandace_settings", JSON.stringify(config.settings));
+      }
+      if (config?.keybindings && typeof config.keybindings === "object") {
+        localStorage.setItem("pandace_keybindings", JSON.stringify(config.keybindings));
+      }
+    } catch (error) {
+      console.error("Could not load PandaCE settings:", error);
     }
   }
 
@@ -770,15 +810,14 @@
     const shouldShow = typeof force === "boolean" ? force : el.sidebar.classList.contains("hidden");
     el.sidebar.classList.toggle("hidden", !shouldShow);
     const isOpen = shouldShow;
-    [el.actExplorer, el.actSearch, el.actScm, el.actRun].forEach((btn) => {
-      const on = isOpen && btn?.dataset.view === state.sidebarView;
-      btn?.classList.toggle("active", !!on);
-      btn?.setAttribute("aria-pressed", on ? "true" : "false");
-    });
+    el.btnToggleSidebar?.setAttribute("aria-pressed", isOpen ? "true" : "false");
+    el.actExplorer?.classList.toggle("active", isOpen);
+    el.actExplorer?.setAttribute("aria-pressed", isOpen ? "true" : "false");
   }
 
   function openFind() {
     el.findBar.classList.remove("hidden");
+    el.btnTopbarSearch?.setAttribute("aria-expanded", "true");
     el.findInput.focus();
     el.findInput.select();
     computeFindMatches();
@@ -786,6 +825,7 @@
 
   function closeFind() {
     el.findBar.classList.add("hidden");
+    el.btnTopbarSearch?.setAttribute("aria-expanded", "false");
     el.editor.focus();
   }
 
@@ -961,6 +1001,7 @@
     try {
       localStorage.setItem("pandace_keybindings", JSON.stringify(keybindings));
     } catch {}
+    persistUserConfigToDisk();
     document.querySelectorAll("[data-kb]").forEach((node) => {
       const id = node.getAttribute("data-kb");
       if (keybindings[id]) node.textContent = keybindings[id];
@@ -1081,7 +1122,6 @@
     btn.addEventListener("click", () => runCommand(btn.getAttribute("data-cmd")));
   });
   document.addEventListener("click", closeAllMenus);
-  el.btnTopbarSearch.addEventListener("click", openFind);
 
   el.btnSidebarOpen.addEventListener("click", openFolderDialog);
   el.btnSidebarWorkdir.addEventListener("click", setWorkingDirDialog);
@@ -1121,6 +1161,7 @@
       }
     }
     syncHighlightAndLines();
+    scheduleAutoSave();
   });
 
   el.editor.addEventListener("scroll", syncScroll);
@@ -1284,16 +1325,12 @@
   }
 
   function setSidebarView(view) {
+    if (view !== "explorer") return;
     state.sidebarView = view;
-    const map = { explorer: el.viewExplorer, search: el.viewSearch, scm: el.viewScm, run: el.viewRun };
-    Object.entries(map).forEach(([k, node]) => node?.classList.toggle("hidden", k !== view));
-    const buttons = [el.actExplorer, el.actSearch, el.actScm, el.actRun].filter(Boolean);
-    buttons.forEach((btn) => {
-      const on = btn?.dataset.view === view;
-      btn?.classList.toggle("active", on);
-      btn?.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    if (el.sidebarTitle) el.sidebarTitle.textContent = ({ explorer: "EXPLORER", search: "SEARCH", scm: "SOURCE CONTROL", run: "RUN AND DEBUG" })[view] || "EXPLORER";
+    el.viewExplorer?.classList.remove("hidden");
+    el.actExplorer?.classList.add("active");
+    el.actExplorer?.setAttribute("aria-pressed", "true");
+    if (el.sidebarTitle) el.sidebarTitle.textContent = "EXPLORER";
     if (el.sidebar.classList.contains("hidden")) toggleSidebar(true);
     if (view === "scm") refreshScm();
   }
@@ -1314,21 +1351,54 @@
       pane?.classList.toggle("hidden", n !== name);
     });
     togglePanel(true);
+    if (name === "terminal") requestAnimationFrame(() => { resizeTerminal(); el.terminalInput?.focus(); });
   }
 
   function appendTerminal(text) {
     if (!el.terminalOutput) return;
-    el.terminalOutput.textContent += (el.terminalOutput.textContent ? "\n" : "") + String(text ?? "");
+    const clean = String(text ?? "").replace(/\x1b\][^\x07]*(?:\x07|\x1b\\)/g, "").replace(/\x1b\[[0-?]*[ -/]*[@-~]/g, "");
+    el.terminalOutput.textContent += clean;
     el.terminalOutput.scrollTop = el.terminalOutput.scrollHeight;
   }
 
-  async function runShellCmd(command, cwd) {
-    try {
-      const out = await invoke("run_shell", { command, cwd: cwd || state.workingDir || state.folderPath || null });
-      return out || "";
-    } catch (err) {
-      return String(err);
+  async function startTerminal() {
+    const events = window.__TAURI__?.event;
+    if (events?.listen && !terminalOutputListening) {
+      await events.listen("terminal-output", (event) => appendTerminal(event.payload));
+      terminalOutputListening = true;
     }
+    await invoke("terminal_start", { cwd: state.workingDir || state.folderPath || null });
+    resizeTerminal();
+  }
+
+  async function terminalWrite(data) {
+    if (!terminalStartPromise) terminalStartPromise = startTerminal();
+    await terminalStartPromise;
+    try {
+      await invoke("terminal_write", { data });
+    } catch (error) {
+      terminalStartPromise = startTerminal();
+      await terminalStartPromise;
+      await invoke("terminal_write", { data });
+    }
+  }
+
+  function resizeTerminal() {
+    if (!el.terminalOutput || !window.__TAURI__?.core?.invoke) return;
+    const style = getComputedStyle(el.terminalOutput);
+    const fontSize = parseFloat(style.fontSize) || 12;
+    const lineHeight = parseFloat(style.lineHeight) || fontSize * 1.55;
+    const cols = Math.max(20, Math.floor((el.terminalOutput.clientWidth - 28) / (fontSize * 0.62)));
+    const rows = Math.max(5, Math.floor(el.terminalOutput.clientHeight / lineHeight));
+    invoke("terminal_resize", { cols, rows }).catch(() => {});
+  }
+
+  function changeTerminalDirectory(dir) {
+    if (!dir) return Promise.resolve();
+    const command = navigator.platform.toLowerCase().includes("win")
+      ? `cd /d "${dir.replace(/"/g, '""')}"\n`
+      : `cd -- '${dir.replace(/'/g, "'\\''")}'\n`;
+    return terminalWrite(command);
   }
 
   async function runActiveFile() {
@@ -1336,7 +1406,10 @@
     if (!tab) return;
     const file = tab.path || tab.name;
     const ext = getExt(file);
-    const cmdMap = { py: `python3 "${file}"`, js: `node "${file}"`, ts: `npx tsx "${file}"`, rs: `rustc "${file}" -o /tmp/pandace_run && /tmp/pandace_run`, go: `go run "${file}"`, sh: `bash "${file}"`, c: `cc "${file}" -o /tmp/pandace_run && /tmp/pandace_run`, cpp: `c++ "${file}" -o /tmp/pandace_run && /tmp/pandace_run`, java: `java "${file}"`, rb: `ruby "${file}"`, php: `php "${file}"`, lua: `lua "${file}"` };
+    const win = navigator.platform.toLowerCase().includes("win");
+    const cmdMap = win
+      ? { py: `py -3 "${file}"`, js: `node "${file}"`, ts: `npx tsx "${file}"`, rs: `rustc "${file}" -o pandace_run.exe && pandace_run.exe`, go: `go run "${file}"`, sh: `bash "${file}"`, c: `cc "${file}" -o pandace_run.exe && pandace_run.exe`, cpp: `c++ "${file}" -o pandace_run.exe && pandace_run.exe`, java: `java "${file}"`, rb: `ruby "${file}"`, php: `php "${file}"`, lua: `lua "${file}"` }
+      : { py: `python3 "${file}"`, js: `node "${file}"`, ts: `npx tsx "${file}"`, rs: `rustc "${file}" -o /tmp/pandace_run && /tmp/pandace_run`, go: `go run "${file}"`, sh: `bash "${file}"`, c: `cc "${file}" -o /tmp/pandace_run && /tmp/pandace_run`, cpp: `c++ "${file}" -o /tmp/pandace_run && /tmp/pandace_run`, java: `java "${file}"`, rb: `ruby "${file}"`, php: `php "${file}"`, lua: `lua "${file}"` };
     let cmd = cmdMap[ext];
     if (!tab.path) {
       appendTerminal(`[run] Save the file first to run it.`);
@@ -1345,66 +1418,17 @@
     }
     if (!cmd) { appendTerminal(`[run] No runner for .${ext || "file"}`); openPanelTab("terminal"); return; }
     openPanelTab("terminal");
-    appendTerminal(`$ ${cmd}`);
-    const out = await runShellCmd(cmd, state.workingDir || state.folderPath || null);
-    if (out.trim()) appendTerminal(out.trimEnd());
-  }
-
-  async function refreshScm() {
-    if (!state.folderPath && !state.workingDir) {
-      if (el.scmStatus) el.scmStatus.innerHTML = '<span class="muted-note">Open a folder to view source control.</span>';
-      return;
-    }
-    const cwd = state.workingDir || state.folderPath;
-    const status = (await runShellCmd("git status --short 2>/dev/null || echo 'Not a git repository'", cwd)).trim();
-    if (el.scmStatus) {
-      el.scmStatus.innerHTML = "";
-      if (!status) { el.scmStatus.innerHTML = '<span class="muted-note">No changes.</span>'; return; }
-      status.split("\n").slice(0, 200).forEach((line) => {
-        const d = document.createElement("div");
-        d.className = "scm-item";
-        d.textContent = line;
-        el.scmStatus.appendChild(d);
-      });
-    }
-  }
-
-  async function searchInFolder(query) {
-    const cwd = state.workingDir || state.folderPath;
-    if (!cwd) { if (el.searchViewResults) el.searchViewResults.innerHTML = '<span class="muted-note">Open a folder first.</span>'; return; }
-    if (!query || query.trim().length < 2) { if (el.searchViewResults) el.searchViewResults.innerHTML = '<span class="muted-note">Type at least 2 characters.</span>'; return; }
-    const q = query.replace(/"/g, '\\"');
-    const out = await runShellCmd(`grep -Rn --exclude-dir=.git --exclude-dir=target -I "${q}" . | head -80`, cwd);
-    if (!el.searchViewResults) return;
-    el.searchViewResults.innerHTML = "";
-    const lines = out.trim() ? out.trim().split("\n") : [];
-    if (!lines.length) { el.searchViewResults.innerHTML = '<span class="muted-note">No results.</span>'; return; }
-    lines.forEach((line) => {
-      const m = line.match(/^([^:]+):(\d+):(.*)$/);
-      const item = document.createElement("button");
-      item.type = "button";
-      item.className = "search-hit";
-      item.textContent = m ? `${m[1]}:${m[2]}  ${m[3].trim()}` : line;
-      item.addEventListener("click", async () => {
-        if (!m) return;
-        const full = cwd.replace(/\/$/, "") + "/" + m[1].replace(/^\.\//, "");
-        try {
-          const content = await invoke("read_file", { path: full });
-          createTab({ name: getBaseName(full), path: full, content, lang: detectLang(full), dirty: false });
-          const lineNum = Number(m[2]) || 1;
-          const pos = (el.editor.value || "").split("\n").slice(0, lineNum - 1).join("\n").length + (lineNum > 1 ? 1 : 0);
-          el.editor.focus(); el.editor.selectionStart = el.editor.selectionEnd = pos; syncEditor();
-        } catch (err) { appendTerminal(String(err)); openPanelTab("output"); }
-      });
-      el.searchViewResults.appendChild(item);
-    });
+    try {
+      await changeTerminalDirectory(state.workingDir || state.folderPath || ".");
+      await terminalWrite(`${cmd}\n`);
+    } catch (error) { appendTerminal(`\n[terminal] ${String(error)}\n`); }
   }
 
   function commandItems() {
     const cmds = [
       ["New Text File", "newFile"], ["New File...", "newFileDialog"], ["Open File...", "openFile"], ["Open Folder...", "openFolder"],
       ["Save", "save"], ["Save As...", "saveAs"], ["Close Editor", "closeTab"], ["Find", "find"], ["Toggle Sidebar", "toggleSidebar"],
-      ["Toggle Panel", "togglePanel"], ["Toggle Theme", "toggleTheme"], ["Settings", "settings"], ["Go to Line...", "goLine"],
+      ["Toggle Panel", "togglePanel"], ["Toggle Theme", "toggleTheme"], ["Run Active File", "runFile"], ["Settings", "settings"], ["Go to Line...", "goLine"],
     ].map(([label, cmd]) => ({ label, kind: "command", run: () => runCommand(cmd) }));
     const tabs = state.tabs.map((t) => ({ label: `Open: ${t.name}`, kind: "tab", run: () => setActiveTab(t.id) }));
     return cmds.concat(tabs);
@@ -1438,6 +1462,13 @@
     el.btnToggleSidebar?.addEventListener("click", () => toggleSidebar());
     el.btnTogglePanel?.addEventListener("click", () => togglePanel());
     el.btnCommandPalette?.addEventListener("click", openCommandPalette);
+    el.btnTopbarSearch?.addEventListener("click", () => {
+      if (el.findBar.classList.contains("hidden")) openFind();
+      else closeFind();
+    });
+    document.querySelectorAll("[data-cmd]").forEach((btn) => {
+      if (!btn.classList.contains("menu-action")) btn.addEventListener("click", () => runCommand(btn.dataset.cmd));
+    });
     el.commandPalette?.addEventListener("click", (e) => { if (e.target === el.commandPalette) closeCommandPalette(); });
     el.commandPaletteInput?.addEventListener("input", (e) => renderCommandPalette(e.target.value));
     el.commandPaletteInput?.addEventListener("keydown", (e) => {
@@ -1448,31 +1479,31 @@
         if (first) first.click();
       }
     });
-    [el.actExplorer, el.actSearch, el.actScm, el.actRun].filter(Boolean).forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const view = btn.dataset.view;
-        if (view === "explorer" && state.sidebarView === "explorer" && !el.sidebar.classList.contains("hidden")) { toggleSidebar(false); return; }
-        setSidebarView(view);
-      });
+    el.actExplorer?.addEventListener("click", () => {
+      if (!el.sidebar.classList.contains("hidden")) { toggleSidebar(false); return; }
+      setSidebarView("explorer");
     });
     document.querySelectorAll("[data-panel-tab]").forEach((b) => b.addEventListener("click", () => openPanelTab(b.dataset.panelTab)));
     el.btnPanelClose?.addEventListener("click", () => togglePanel(false));
     el.terminalInput?.addEventListener("keydown", async (e) => {
-      if (e.key !== "Enter") return;
-      const cmd = el.terminalInput.value.trim();
-      if (!cmd) return;
-      appendTerminal(`$ ${cmd}`);
-      el.terminalInput.value = "";
-      const out = await runShellCmd(cmd, state.workingDir || state.folderPath || null);
-      if (out.trim()) appendTerminal(out.trimEnd());
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const data = `${el.terminalInput.value}\n`;
+        el.terminalInput.value = "";
+        try { await terminalWrite(data); }
+        catch (error) { appendTerminal(`\n[terminal] ${String(error)}\n`); }
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "c") {
+        e.preventDefault(); el.terminalInput.value = "";
+        try { await terminalWrite("\u0003"); } catch {}
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") {
+        e.preventDefault();
+        try { await terminalWrite("\u0004"); } catch {}
+      } else if (e.key === "Tab" && !el.terminalInput.value) {
+        e.preventDefault();
+        try { await terminalWrite("\t"); } catch {}
+      }
     });
-    el.btnRunActive?.addEventListener("click", runActiveFile);
-    el.btnScmRefresh?.addEventListener("click", refreshScm);
-    let searchTimer = null;
-    el.searchViewInput?.addEventListener("input", (e) => {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => searchInFolder(e.target.value), 250);
-    });
+    window.addEventListener("resize", resizeTerminal);
     document.querySelectorAll(".sidebar-section-toggle").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.section;
@@ -1486,13 +1517,20 @@
     });
   }
 
-  // Boot
-  bindWindowControls();
-  bindNewUi();
-  applySettings(loadSettings());
-  saveKeybindings();
-  createTab();
-  updateStatusBar();
-  updateBreadcrumbs();
-  setTimeout(() => { checkForUpdates({ silent: true }); }, 2500);
+  async function boot() {
+    await hydrateUserConfig();
+    keybindings = loadKeybindings();
+    bindWindowControls();
+    bindNewUi();
+    el.btnToggleSidebar?.setAttribute("aria-pressed", "true");
+    applySettings(loadSettings());
+    saveKeybindings();
+    createTab();
+    updateStatusBar();
+    updateBreadcrumbs();
+    terminalStartPromise = startTerminal();
+    terminalStartPromise.catch((error) => setStatus(`Terminal failed to start: ${String(error)}`, true));
+    setTimeout(() => { checkForUpdates({ silent: true }); }, 2500);
+  }
+  boot();
 })();

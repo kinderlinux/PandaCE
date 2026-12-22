@@ -17,13 +17,13 @@
       <div class="toolbar-right">
         <div class="window-controls" aria-label="Window controls">
           <button id="win-minimize" class="win-btn" type="button" title="Minimize" aria-label="Minimize">
-            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+            <span class="ui-icon" style="--icon-url: url('assets/icons/svg/minimize.svg')" aria-hidden="true"></span>
           </button>
           <button id="win-maximize" class="win-btn" type="button" title="Maximize" aria-label="Maximize">
-            <svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+            <span class="ui-icon" style="--icon-url: url('assets/icons/svg/maximize.svg')" aria-hidden="true"></span>
           </button>
           <button id="win-close" class="win-btn win-close" type="button" title="Close" aria-label="Close">
-            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5 8.5 8.5M8.5 1.5 1.5 8.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+            <span class="ui-icon" style="--icon-url: url('assets/icons/svg/close.svg')" aria-hidden="true"></span>
           </button>
         </div>
       </div>
@@ -31,6 +31,9 @@
 
     <main class="settings-page settings-page-figma">
       <div class="settings-layout">
+        <div class="settings-heading">
+          <div><h1 class="settings-page-title">Preferences</h1><p class="settings-page-subtitle">Personalize your editor and workspace.</p></div>
+        </div>
         <div class="settings-search-wrap">
           <input id="settings-search" class="settings-search" type="text" placeholder="Search settings" aria-label="Search settings" />
         </div>
@@ -38,9 +41,9 @@
           <aside class="settings-categories" aria-label="Settings categories">
             <button class="settings-cat active" type="button" data-cat="commonly">Commonly Used</button>
             <button class="settings-cat" type="button" data-cat="editor">Text Editor</button>
-            <button class="settings-cat" type="button" data-cat="workbench">Workbench</button>
-            <button class="settings-cat" type="button" data-cat="window">Window</button>
-            <button class="settings-cat" type="button" data-cat="features">Features</button>
+            <button class="settings-cat" type="button" data-cat="appearance">Appearance</button>
+            <button class="settings-cat" type="button" data-cat="files">Files</button>
+            <button class="settings-cat" type="button" data-cat="keyboard">Keyboard Shortcuts</button>
           </aside>
           <div class="settings-main">
             <section class="settings-section" data-section="commonly editor">
@@ -98,16 +101,16 @@
                 </label>
                 <label class="setting-item" for="set-format-on-save" data-search="format save editor">
                   <div class="setting-item-head">
-                    <div class="setting-name">Editor: Format On Save</div>
-                    <div class="setting-desc">Format a file on save.</div>
+                    <div class="setting-name">Files: Trim trailing whitespace on save</div>
+                    <div class="setting-desc">Remove spaces and tabs at the end of each line when saving.</div>
                   </div>
                   <input id="set-format-on-save" type="checkbox" class="setting-checkbox" />
                 </label>
               </div>
             </section>
 
-            <section class="settings-section" data-section="commonly workbench">
-              <h2 class="settings-section-title">Workbench</h2>
+            <section class="settings-section" data-section="commonly appearance">
+              <h2 class="settings-section-title">Appearance</h2>
               <div class="settings-list">
                 <div class="setting-item setting-item-block" data-search="color theme workbench appearance dark light">
                   <div class="setting-item-head">
@@ -120,7 +123,7 @@
               </div>
             </section>
 
-            <section class="settings-section" data-section="commonly features">
+            <section class="settings-section" data-section="commonly files">
               <h2 class="settings-section-title">Files</h2>
               <div class="settings-list">
                 <label class="setting-item" for="set-auto-save" data-search="auto save files">
@@ -136,7 +139,7 @@
               </div>
             </section>
 
-            <section class="settings-section" data-section="commonly features">
+            <section class="settings-section" data-section="keyboard">
               <h2 class="settings-section-title">Keyboard Shortcuts</h2>
               <div class="settings-list">
                 <div class="setting-item setting-item-block" data-search="keyboard shortcuts keybindings">

@@ -1,14 +1,234 @@
 use serde::Serialize;
-use std::fs;
+use std::fs::{self, File};
+use std::io::{Read, Write};
 use std::path::Path;
-use std::process::Command;
-use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
+use std::process::{Child, Command, Stdio};
+use std::sync::Mutex;
+use std::thread;
+use tauri::{AppHandle, Emitter, Manager, State, WebviewUrl, WebviewWindowBuilder};
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 pub struct DirEntryItem {
     pub name: String,
     pub path: String,
     pub is_dir: bool,
+}
+
+struct TerminalSession {
+    child: Child,
+    writer: Box<dyn Write + Send>,
+    #[cfg(unix)]
+    master_fd: std::os::fd::RawFd,
+}
+
+impl Drop for TerminalSession {
+    fn drop(&mut self) {
+        #[cfg(unix)]
+        unsafe {
+            libc::kill(-(self.child.id() as libc::pid_t), libc::SIGTERM);
+        }
+        let _ = self.child.kill();
+        let _ = self.child.wait();
+    }
+}
+
+#[derive(Default)]
+struct TerminalState(Mutex<Option<TerminalSession>>);
+
+fn emit_terminal_output(app: &AppHandle, mut reader: impl Read + Send + 'static) {
+    let app = app.clone();
+    thread::spawn(move || {
+        let mut buffer = [0_u8; 4096];
+        loop {
+            match reader.read(&mut buffer) {
+                Ok(0) | Err(_) => break,
+                Ok(n) => {
+                    let text = String::from_utf8_lossy(&buffer[..n]).into_owned();
+                    let _ = app.emit_to("main", "terminal-output", text);
+                }
+            }
+        }
+    });
+}
+
+#[tauri::command]
+fn terminal_start(
+    app: AppHandle,
+    state: State<'_, TerminalState>,
+    cwd: Option<String>,
+) -> Result<(), String> {
+    let mut slot = state.0.lock().map_err(|e| e.to_string())?;
+    if let Some(session) = slot.as_mut() {
+        if session
+            .child
+            .try_wait()
+            .map_err(|e| e.to_string())?
+            .is_none()
+        {
+            return Ok(());
+        }
+    }
+    *slot = None;
+
+    #[cfg(unix)]
+    {
+        use std::os::fd::FromRawFd;
+        use std::os::unix::process::CommandExt;
+        let mut master_fd = -1;
+        let mut slave_fd = -1;
+        let opened = unsafe {
+            libc::openpty(
+                &mut master_fd,
+                &mut slave_fd,
+                std::ptr::null_mut(),
+                std::ptr::null(),
+                std::ptr::null(),
+            )
+        };
+        if opened != 0 {
+            return Err(std::io::Error::last_os_error().to_string());
+        }
+        let slave = unsafe { File::from_raw_fd(slave_fd) };
+        let shell = std::env::var("SHELL").unwrap_or_else(|_| "/bin/sh".to_string());
+        let mut command = Command::new(shell);
+        command.arg("-i");
+        if let Some(dir) = cwd.filter(|p| !p.is_empty()) {
+            command.current_dir(dir);
+        }
+        command
+            .stdin(Stdio::from(slave.try_clone().map_err(|e| e.to_string())?))
+            .stdout(Stdio::from(slave.try_clone().map_err(|e| e.to_string())?))
+            .stderr(Stdio::from(slave.try_clone().map_err(|e| e.to_string())?));
+        unsafe {
+            command.pre_exec(|| {
+                if libc::setsid() < 0 {
+                    return Err(std::io::Error::last_os_error());
+                }
+                if libc::ioctl(0, libc::TIOCSCTTY as _, 0) < 0 {
+                    return Err(std::io::Error::last_os_error());
+                }
+                Ok(())
+            });
+        }
+        let child = match command.spawn() {
+            Ok(child) => child,
+            Err(error) => {
+                unsafe {
+                    libc::close(master_fd);
+                }
+                return Err(error.to_string());
+            }
+        };
+        drop(slave);
+        let master = unsafe { File::from_raw_fd(master_fd) };
+        let reader = master.try_clone().map_err(|e| e.to_string())?;
+        let ws = libc::winsize {
+            ws_row: 30,
+            ws_col: 100,
+            ws_xpixel: 0,
+            ws_ypixel: 0,
+        };
+        unsafe {
+            libc::ioctl(master_fd, libc::TIOCSWINSZ, &ws);
+        }
+        *slot = Some(TerminalSession {
+            child,
+            writer: Box::new(master),
+            master_fd,
+        });
+        emit_terminal_output(&app, reader);
+    }
+
+    #[cfg(windows)]
+    {
+        let mut command = Command::new("cmd.exe");
+        command.arg("/Q");
+        if let Some(dir) = cwd.filter(|p| !p.is_empty()) {
+            command.current_dir(dir);
+        }
+        let mut child = command
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .map_err(|e| e.to_string())?;
+        let writer = child.stdin.take().ok_or("Could not open terminal input")?;
+        if let Some(reader) = child.stdout.take() {
+            emit_terminal_output(&app, reader);
+        }
+        if let Some(reader) = child.stderr.take() {
+            emit_terminal_output(&app, reader);
+        }
+        *slot = Some(TerminalSession {
+            child,
+            writer: Box::new(writer),
+        });
+    }
+    Ok(())
+}
+
+#[tauri::command]
+fn terminal_write(state: State<'_, TerminalState>, data: String) -> Result<(), String> {
+    let mut slot = state.0.lock().map_err(|e| e.to_string())?;
+    let session = slot.as_mut().ok_or("Terminal is not running")?;
+    session
+        .writer
+        .write_all(data.as_bytes())
+        .map_err(|e| e.to_string())?;
+    session.writer.flush().map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn terminal_resize(state: State<'_, TerminalState>, cols: u16, rows: u16) -> Result<(), String> {
+    #[cfg(unix)]
+    {
+        let slot = state.0.lock().map_err(|e| e.to_string())?;
+        if let Some(session) = slot.as_ref() {
+            let size = libc::winsize {
+                ws_row: rows.max(1),
+                ws_col: cols.max(1),
+                ws_xpixel: 0,
+                ws_ypixel: 0,
+            };
+            let result = unsafe { libc::ioctl(session.master_fd, libc::TIOCSWINSZ, &size) };
+            if result < 0 {
+                return Err(std::io::Error::last_os_error().to_string());
+            }
+        }
+    }
+    #[cfg(windows)]
+    {
+        let _ = (state, cols, rows);
+    }
+    Ok(())
+}
+
+fn user_config_path() -> Result<std::path::PathBuf, String> {
+    let home = std::env::var_os("HOME")
+        .or_else(|| std::env::var_os("USERPROFILE"))
+        .map(std::path::PathBuf::from)
+        .ok_or("Could not locate the current user's home directory")?;
+    Ok(home.join(".pandace").join("settings.json"))
+}
+
+#[tauri::command]
+fn load_user_config() -> Result<serde_json::Value, String> {
+    let path = user_config_path()?;
+    if !path.exists() {
+        return Ok(serde_json::json!({}));
+    }
+    let text =
+        fs::read_to_string(&path).map_err(|e| format!("Could not read {}: {e}", path.display()))?;
+    serde_json::from_str(&text).map_err(|e| format!("Invalid config at {}: {e}", path.display()))
+}
+
+#[tauri::command]
+fn save_user_config(config: serde_json::Value) -> Result<(), String> {
+    let path = user_config_path()?;
+    let dir = path.parent().ok_or("Invalid config directory")?;
+    fs::create_dir_all(dir).map_err(|e| format!("Could not create {}: {e}", dir.display()))?;
+    let content = serde_json::to_vec_pretty(&config).map_err(|e| e.to_string())?;
+    fs::write(&path, content).map_err(|e| format!("Could not write {}: {e}", path.display()))
 }
 
 #[tauri::command]
@@ -88,29 +308,6 @@ fn save_dialog(default_name: Option<String>, default_dir: Option<String>) -> Opt
 }
 
 #[tauri::command]
-fn run_shell(command: String, cwd: Option<String>) -> Result<String, String> {
-    let mut cmd = if cfg!(target_os = "windows") {
-        let mut c = Command::new("cmd");
-        c.args(["/C", &command]);
-        c
-    } else {
-        let mut c = Command::new("sh");
-        c.args(["-lc", &command]);
-        c
-    };
-    if let Some(dir) = cwd {
-        if !dir.is_empty() {
-            cmd.current_dir(dir);
-        }
-    }
-    let out = cmd.output().map_err(|e| e.to_string())?;
-    let mut s = String::new();
-    s.push_str(&String::from_utf8_lossy(&out.stdout));
-    s.push_str(&String::from_utf8_lossy(&out.stderr));
-    Ok(s)
-}
-
-#[tauri::command]
 fn open_settings_window(app: tauri::AppHandle) -> Result<(), String> {
     if let Some(win) = app.get_webview_window("settings") {
         win.set_focus().map_err(|e| e.to_string())?;
@@ -130,6 +327,7 @@ fn open_settings_window(app: tauri::AppHandle) -> Result<(), String> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .manage(TerminalState::default())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
         .invoke_handler(tauri::generate_handler![
@@ -139,7 +337,11 @@ pub fn run() {
             pick_file,
             pick_folder,
             save_dialog,
-            run_shell,
+            terminal_start,
+            terminal_write,
+            terminal_resize,
+            load_user_config,
+            save_user_config,
             open_settings_window
         ])
         .run(tauri::generate_context!())
