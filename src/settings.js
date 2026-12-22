@@ -84,6 +84,7 @@
   }
   function saveSettings(s) {
     localStorage.setItem("pandace_settings", JSON.stringify(s));
+    persistUserConfigToDisk();
   }
   function loadKeybindings() {
     try { return { ...DEFAULT_KEYBINDINGS, ...JSON.parse(localStorage.getItem("pandace_keybindings") || "{}") }; }
@@ -91,6 +92,26 @@
   }
   function saveKeybindings() {
     localStorage.setItem("pandace_keybindings", JSON.stringify(keybindings));
+    persistUserConfigToDisk();
+  }
+  function persistUserConfigToDisk() {
+    if (!window.__TAURI__?.core?.invoke) return;
+    window.__TAURI__.core.invoke("save_user_config", {
+      config: { settings: loadSettings(), keybindings: loadKeybindings() },
+    }).catch((error) => console.error("Could not save PandaCE settings:", error));
+  }
+  async function hydrateUserConfig() {
+    try {
+      const config = await window.__TAURI__?.core?.invoke?.("load_user_config");
+      if (config?.settings && typeof config.settings === "object") {
+        localStorage.setItem("pandace_settings", JSON.stringify(config.settings));
+      }
+      if (config?.keybindings && typeof config.keybindings === "object") {
+        localStorage.setItem("pandace_keybindings", JSON.stringify(config.keybindings));
+      }
+    } catch (error) {
+      console.error("Could not load PandaCE settings:", error);
+    }
   }
   function normalizeTheme(theme) {
     return THEMES.some((t) => t.id === theme) ? theme : "dark";
@@ -272,15 +293,20 @@
     if (!el) return;
     try {
       const v = window.__TAURI__?.app?.getVersion ? await window.__TAURI__.app.getVersion() : null;
-      el.textContent = v ? `v${v}` : "v1.9.2";
+      el.textContent = v ? `v${v}` : "v2.0.0";
     } catch {
-      el.textContent = "v1.9.2";
+      el.textContent = "v2.0.0";
     }
   }
 
-  bindWindowControls();
-  bindSettingsNav();
-  syncForm(loadSettings());
-  renderKeybindings();
-  showVersion();
+  async function bootSettings() {
+    await hydrateUserConfig();
+    keybindings = loadKeybindings();
+    bindWindowControls();
+    bindSettingsNav();
+    syncForm(loadSettings());
+    renderKeybindings();
+    showVersion();
+  }
+  bootSettings();
 })();
