@@ -6,13 +6,13 @@ Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (M
 
 ## [Unveröffentlicht]
 
-## [1.7.3] - 2026-12-22
-
-### Behoben
-- Auswahl/Erstellung von Neue-Datei-Vorlagen behoben.
+## [1.8.0] - 2026-12-22
 
 ### Geändert
-- App-Version auf 1.7.3 erhöht.
+- Obere Leiste an das Figma-Layout angepasst (Menüs, zentrierte Befehlspalette, Layout-/Fenstersteuerung).
+- Unteres Konsolen-/Panel aus der Hauptoberfläche entfernt.
+- Auswahl/Erstellung von Neue-Datei-Vorlagen behoben.
+- App-Version auf 1.8.0 erhöht.
 
 ## [1.7.2] - 2026-12-22
 

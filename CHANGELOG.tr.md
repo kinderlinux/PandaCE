@@ -6,13 +6,13 @@ Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MIN
 
 ## [Yayınlanmamış]
 
-## [1.7.3] - 2026-12-22
-
-### Düzeltildi
-- Yeni Dosya şablon seçimi/oluşturma akışı düzeltildi.
+## [1.8.0] - 2026-12-22
 
 ### Değişti
-- Uygulama sürümü 1.7.3'e yükseltildi.
+- Üst bar Figma düzenine göre yeniden yapıldı (menüler, ortalı komut paleti, yerleşim/pencere kontrolleri).
+- Ana arayüzden alt konsol/panel kaldırıldı.
+- Yeni Dosya şablon seçimi/oluşturma akışı düzeltildi.
+- Uygulama sürümü 1.8.0'a yükseltildi.
 
 ## [1.7.2] - 2026-12-22
 

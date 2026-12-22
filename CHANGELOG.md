@@ -6,13 +6,13 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
-## [1.7.3] - 2026-12-22
-
-### Fixed
-- Fixed New File template selection/creation flow.
+## [1.8.0] - 2026-12-22
 
 ### Changed
-- Bumped app version to 1.7.3.
+- Rebuilt top bar to match the Figma layout (menus, centered command palette, layout/window controls).
+- Removed bottom console/panel from the main UI.
+- Fixed New File template selection/creation flow.
+- Bumped app version to 1.8.0.
 
 ## [1.7.2] - 2026-12-22
 
