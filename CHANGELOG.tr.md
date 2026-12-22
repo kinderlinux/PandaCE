@@ -6,6 +6,22 @@ Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MIN
 
 ## [Yayınlanmamış]
 
+## [1.7.3] - 2026-12-22
+
+### Düzeltildi
+- Yeni Dosya şablon seçimi/oluşturma akışı düzeltildi.
+
+### Değişti
+- Uygulama sürümü 1.7.3'e yükseltildi.
+
+## [1.7.2] - 2026-12-22
+
+### Değişti
+- Üst menü açılır pencerelerinin kodun arkasında kalma/üst üste binme sorunu düzeltildi.
+- Ana arayüzden durum çubuğu ve çalıştırma düğmesi kaldırıldı.
+- Menü renkleri tema uyumlu hale getirildi.
+- Uygulama sürümü 1.7.2'ye yükseltildi.
+
 ## [1.7.1] - 2026-12-22
 
 ### Değişti

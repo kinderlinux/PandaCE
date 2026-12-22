@@ -6,6 +6,22 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.7.3] - 2026-12-22
+
+### Fixed
+- Fixed New File template selection/creation flow.
+
+### Changed
+- Bumped app version to 1.7.3.
+
+## [1.7.2] - 2026-12-22
+
+### Changed
+- Fixed top menu dropdown layering/overlap issue.
+- Removed status bar and run button from the main UI.
+- Minor theme-aware menu styling fixes.
+- Bumped app version to 1.7.2.
+
 ## [1.7.1] - 2026-12-22
 
 ### Changed

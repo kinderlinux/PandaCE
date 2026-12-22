@@ -6,6 +6,22 @@ Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (M
 
 ## [Unveröffentlicht]
 
+## [1.7.3] - 2026-12-22
+
+### Behoben
+- Auswahl/Erstellung von Neue-Datei-Vorlagen behoben.
+
+### Geändert
+- App-Version auf 1.7.3 erhöht.
+
+## [1.7.2] - 2026-12-22
+
+### Geändert
+- Überlappungsproblem der oberen Menü-Dropdowns behoben.
+- Statusleiste und Ausführen-Schaltfläche aus der Hauptoberfläche entfernt.
+- Menüfarben an Themes angepasst.
+- App-Version auf 1.7.2 erhöht.
+
 ## [1.7.1] - 2026-12-22
 
 ### Geändert

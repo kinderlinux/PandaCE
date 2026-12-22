@@ -850,17 +850,12 @@ select:focus-visible {
   top: calc(100% + 2px);
   left: 0;
   min-width: 240px;
-  background: #252526;
+  background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 4px 0;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow);
   z-index: 70;
-}
-
-html[data-theme="white"] .menu-dropdown {
-  background: #f3f3f3;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
 }
 
 .menu-action {
@@ -1563,7 +1558,7 @@ html[data-theme="white"] .menu-dropdown {
 .tab { border-radius: 6px 6px 0 0; margin: 4px 2px 0; height: calc(100% - 4px); }
 .tab-bar { padding: 0 6px; gap: 2px; }
 .activity-btn.active { box-shadow: inset 2px 0 0 var(--accent); }
-.topbar { backdrop-filter: saturate(120%); }
+.topbar { position: relative; z-index: 100; overflow: visible; }
 .dialog-input, .dialog-filter { border-radius: 6px; }
 
 /* Command palette */

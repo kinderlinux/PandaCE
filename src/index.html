@@ -76,13 +76,6 @@
             <button class="menu-action" type="button" data-cmd="goLine"><span>Go to Line...</span><span class="menu-shortcut" data-kb="goLine">Ctrl+G</span></button>
           </div>
         </div>
-        <div class="menu-item">
-          <button class="menu-trigger" type="button" data-menu="run" aria-haspopup="true" aria-expanded="false">Run</button>
-          <div class="menu-dropdown hidden" data-menu-panel="run" role="menu">
-            <button class="menu-action" type="button" data-cmd="runFile"><span>Run Active File</span><span class="menu-shortcut" data-kb="runFile">Ctrl+F5</span></button>
-            <button class="menu-action" type="button" data-cmd="togglePanel"><span>Toggle Terminal</span><span class="menu-shortcut" data-kb="togglePanel">Ctrl+J</span></button>
-          </div>
-        </div>
         <div class="new-file-anchor">
           <button id="btn-new" class="tool-btn" type="button" title="New File (Ctrl+Alt+N)" aria-label="New File" aria-expanded="false" aria-controls="new-file-modal">
             <span class="ui-icon" style="--icon-url: url('assets/icons/svg/new_file.svg')" aria-hidden="true"></span>
@@ -171,9 +164,7 @@
           <button id="act-scm" class="activity-btn" type="button" title="Source Control" aria-label="Source Control" aria-pressed="false" data-view="scm">
             <svg class="activity-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M7 8v8M7 8a4 4 0 0 0 4 4h2a4 4 0 0 0 4-4"/></svg>
           </button>
-          <button id="act-run" class="activity-btn" type="button" title="Run and Debug" aria-label="Run and Debug" aria-pressed="false" data-view="run">
-            <svg class="activity-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 5 18 12 8 19Z" fill="currentColor" stroke="none"/></svg>
-          </button>
+
         </div>
         <div class="activity-bottom">
           <button id="act-settings" class="activity-btn" type="button" title="Settings (Ctrl+,)" aria-label="Settings" aria-pressed="false">
@@ -232,13 +223,7 @@
           </div>
         </div>
 
-        <div id="view-run" class="sidebar-view hidden">
-          <div class="sidebar-pad">
-            <p class="muted-note">Run the active file in the integrated terminal.</p>
-            <button id="btn-run-active" class="dialog-btn primary sidebar-inline-btn" type="button">Run Active File</button>
-            <div class="muted-note" style="margin-top:10px;">Output appears in Terminal panel.</div>
-          </div>
-        </div>
+
       </aside>
 
       <main class="main-area">
@@ -297,21 +282,7 @@
       </main>
     </div>
 
-    <footer class="statusbar" aria-label="Status bar">
-      <div class="status-left">
-        <span class="status-item" id="status-branch" title="Branch"><svg class="status-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v3.256a2.251 2.251 0 1 0 1.5 0V5.372ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm7.5-9.5a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm-2.25.75a2.25 2.25 0 1 0 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-.5a3.75 3.75 0 0 0-1.5.31v-.31A2.25 2.25 0 0 1 9 4.128V3.25Z"/></svg><span id="status-branch-text">main</span></span>
-        <span class="status-item" id="status-sync" title="Sync">0↓ 0↑</span>
-        <span class="status-item" id="status-errors" title="Problems">⚠ 0</span>
-      </div>
-      <div class="status-right">
-        <span class="status-item" id="status-cursor">Ln 1, Col 1</span>
-        <span class="status-item" id="status-indent">Spaces: 4</span>
-        <span class="status-item" id="status-encoding">UTF-8</span>
-        <span class="status-item" id="status-eol">LF</span>
-        <span class="status-item" id="status-lang">Plain Text</span>
-        <span class="status-item" id="status-notify" title="Notifications">🔔</span>
-      </div>
-    </footer>
+
   </div>
 
   <div id="command-palette" class="command-palette hidden" role="dialog" aria-label="Command Palette">

@@ -776,7 +776,9 @@
       text.appendChild(ext);
       btn.appendChild(text);
 
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         selectedNewFileTpl = tpl;
         const current = el.newFileName.value.trim();
         const dot = current.lastIndexOf(".");
@@ -834,9 +836,10 @@
   el.newFileFilter.addEventListener("input", () => renderNewFileTemplates(el.newFileFilter.value));
   el.newFileForm.addEventListener("submit", (e) => {
     e.preventDefault();
+    const tpl = selectedNewFileTpl || TEMPLATES[0];
     const rawName = el.newFileName.value.trim();
-    const filename = rawName || selectedNewFileTpl.filename;
-    const content = selectedNewFileTpl.content;
+    const filename = rawName || tpl.filename;
+    const content = tpl.content || "";
     createTab({
       name: filename,
       path: null,
@@ -1180,7 +1183,7 @@
     state.sidebarView = view;
     const map = { explorer: el.viewExplorer, search: el.viewSearch, scm: el.viewScm, run: el.viewRun };
     Object.entries(map).forEach(([k, node]) => node?.classList.toggle("hidden", k !== view));
-    const buttons = [el.actExplorer, el.actSearch, el.actScm, el.actRun];
+    const buttons = [el.actExplorer, el.actSearch, el.actScm, el.actRun].filter(Boolean);
     buttons.forEach((btn) => {
       const on = btn?.dataset.view === view;
       btn?.classList.toggle("active", on);
@@ -1298,7 +1301,7 @@
     const cmds = [
       ["New Text File", "newFile"], ["New File...", "newFileDialog"], ["Open File...", "openFile"], ["Open Folder...", "openFolder"],
       ["Save", "save"], ["Save As...", "saveAs"], ["Close Editor", "closeTab"], ["Find", "find"], ["Toggle Sidebar", "toggleSidebar"],
-      ["Toggle Panel", "togglePanel"], ["Toggle Theme", "toggleTheme"], ["Settings", "settings"], ["Run Active File", "runFile"], ["Go to Line...", "goLine"],
+      ["Toggle Panel", "togglePanel"], ["Toggle Theme", "toggleTheme"], ["Settings", "settings"], ["Go to Line...", "goLine"],
     ].map(([label, cmd]) => ({ label, kind: "command", run: () => runCommand(cmd) }));
     const tabs = state.tabs.map((t) => ({ label: `Open: ${t.name}`, kind: "tab", run: () => setActiveTab(t.id) }));
     return cmds.concat(tabs);
@@ -1342,8 +1345,8 @@
         if (first) first.click();
       }
     });
-    [el.actExplorer, el.actSearch, el.actScm, el.actRun].forEach((btn) => {
-      btn?.addEventListener("click", () => {
+    [el.actExplorer, el.actSearch, el.actScm, el.actRun].filter(Boolean).forEach((btn) => {
+      btn.addEventListener("click", () => {
         const view = btn.dataset.view;
         if (view === "explorer" && state.sidebarView === "explorer" && !el.sidebar.classList.contains("hidden")) { toggleSidebar(false); return; }
         setSidebarView(view);
