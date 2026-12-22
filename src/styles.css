@@ -1482,6 +1482,17 @@ select:focus-visible {
   font-size: 12px;
   min-width: 150px;
 }
+.setting-control option,
+select option {
+  background: var(--panel);
+  color: var(--text);
+}
+select.setting-control {
+  color-scheme: dark;
+}
+html[data-theme="white"] select.setting-control {
+  color-scheme: light;
+}
 .setting-number { width: 90px; min-width: 90px; }
 .setting-checkbox { width: 16px; height: 16px; accent-color: var(--accent); }
 .theme-grid {
@@ -1625,7 +1636,6 @@ select:focus-visible {
 .search-hit, .outline-item, .scm-item { width:100%; text-align:left; background:transparent; border:0; color:var(--text); padding:5px 6px; border-radius:5px; font-size:12px; }
 .search-hit:hover, .outline-item:hover { background: var(--hover); }
 .scm-item { font-family: var(--font-mono); color: var(--text); padding:4px 2px; width:auto; }
-.scm-branch { font-size:12px; color:var(--muted); margin-bottom:6px; }
 .sidebar-sections { margin-top:auto; border-top:1px solid var(--border); }
 .sidebar-section-toggle { width:100%; display:flex; align-items:center; gap:6px; padding:6px 10px; border:0; border-top:1px solid var(--border); border-radius:0; background:transparent; color:var(--text); font-size:11px; font-weight:700; letter-spacing:.02em; text-align:left; }
 .sidebar-section-toggle:hover { background: var(--hover); }

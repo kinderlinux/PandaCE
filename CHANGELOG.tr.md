@@ -6,6 +6,14 @@ Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MIN
 
 ## [Yayınlanmamış]
 
+## [1.8.3] - 2026-12-22
+
+### Değişti
+- Kaynak Kontrol panelindeki branch göstergesi kaldırıldı.
+
+### Düzeltildi
+- Ayarlar'da beyaz görünüp okunamayan seçim kutuları.
+
 ## [1.8.2] - 2026-12-22
 
 ### Eklendi

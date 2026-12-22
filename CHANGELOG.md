@@ -6,6 +6,14 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.8.3] - 2026-12-22
+
+### Changed
+- Removed branch indicator from Source Control panel.
+
+### Fixed
+- Unreadable white select dropdowns in Settings.
+
 ## [1.8.2] - 2026-12-22
 
 ### Added

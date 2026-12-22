@@ -6,6 +6,14 @@ Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (M
 
 ## [Unveröffentlicht]
 
+## [1.8.3] - 2026-12-22
+
+### Geändert
+- Branch-Anzeige im Quellcodeverwaltungs-Panel entfernt.
+
+### Behoben
+- Unlesbare weiße Auswahlfelder in den Einstellungen.
+
 ## [1.8.2] - 2026-12-22
 
 ### Hinzugefügt

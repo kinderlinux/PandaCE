@@ -174,7 +174,6 @@
     viewRun: document.getElementById("view-run"),
     searchViewInput: document.getElementById("search-view-input"),
     searchViewResults: document.getElementById("search-view-results"),
-    scmBranchName: document.getElementById("scm-branch-name"),
     scmStatus: document.getElementById("scm-status"),
     btnScmRefresh: document.getElementById("btn-scm-refresh"),
     btnRunActive: document.getElementById("btn-run-active"),
@@ -223,7 +222,6 @@
     statusIndent: document.getElementById("status-indent"),
     statusLang: document.getElementById("status-lang"),
     statusEol: document.getElementById("status-eol"),
-    statusBranchText: document.getElementById("status-branch-text"),
   };
 
   function getExt(path) {
@@ -1282,9 +1280,6 @@
       return;
     }
     const cwd = state.workingDir || state.folderPath;
-    const branch = (await runShellCmd("git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main", cwd)).trim().split("\n").pop() || "main";
-    if (el.scmBranchName) el.scmBranchName.textContent = branch;
-    if (el.statusBranchText) el.statusBranchText.textContent = branch;
     const status = (await runShellCmd("git status --short 2>/dev/null || echo 'Not a git repository'", cwd)).trim();
     if (el.scmStatus) {
       el.scmStatus.innerHTML = "";
