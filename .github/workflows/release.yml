@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release etiketi (ör. v1.5.0)"
+        description: "Release etiketi (ör. v1.8.0)"
         required: true
         type: string
 
@@ -15,34 +15,19 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  publish:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: windows
-            os: windows-latest
-            target: ""
-            bundles: "msi,nsis"
-            bundle_dir: "src-tauri/target/release/bundle"
-          - name: linux
-            os: ubuntu-22.04
-            target: ""
-            bundles: "appimage,deb"
-            bundle_dir: "src-tauri/target/release/bundle"
-          - name: macos-arm64
-            os: macos-latest
-            target: "aarch64-apple-darwin"
-            bundles: "dmg"
-            bundle_dir: "src-tauri/target/aarch64-apple-darwin/release/bundle"
-          - name: macos-x64
-            os: macos-latest
-            target: "x86_64-apple-darwin"
-            bundles: "dmg"
-            bundle_dir: "src-tauri/target/x86_64-apple-darwin/release/bundle"
+          - os: windows-latest
+          - os: ubuntu-22.04
+          - os: macos-latest
+            args: --target aarch64-apple-darwin
+          - os: macos-latest
+            args: --target x86_64-apple-darwin
 
     runs-on: ${{ matrix.os }}
-
     steps:
       - name: Kodu indir
         uses: actions/checkout@v4
@@ -68,57 +53,26 @@ jobs:
       - name: Rust kur
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.target }}
+          targets: ${{ matrix.args == '--target aarch64-apple-darwin' && 'aarch64-apple-darwin' || (matrix.args == '--target x86_64-apple-darwin' && 'x86_64-apple-darwin' || '') }}
 
       - name: Rust önbelleği
         uses: swatinem/rust-cache@v2
         with:
           workspaces: "./src-tauri -> target"
-          key: ${{ matrix.name }}
 
-      - name: Tauri CLI kur
-        shell: bash
-        run: |
-          if ! command -v cargo-tauri >/dev/null 2>&1; then
-            cargo install tauri-cli --version "^2" --locked
-          fi
-
-      - name: Derle
-        shell: bash
-        working-directory: src-tauri
+      - name: Tauri build + release
+        uses: tauri-apps/tauri-action@v0
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           NO_STRIP: "true"
-        run: |
-          ARGS=(build --bundles "${{ matrix.bundles }}")
-          if [[ -n "${{ matrix.target }}" ]]; then
-            ARGS+=(--target "${{ matrix.target }}")
-          fi
-          cargo tauri "${ARGS[@]}"
-
-      - name: Release'e yükle
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag || github.ref_name }}
-          EVENT_NAME: ${{ github.event_name }}
-        run: |
-          set -euo pipefail
-          ASSETS=()
-          while IFS= read -r -d '' file; do
-            ASSETS+=("$file")
-          done < <(find "${{ matrix.bundle_dir }}" -maxdepth 2 -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.dmg' \) -print0)
-
-          if (( ${#ASSETS[@]} == 0 )); then
-            echo "Yüklenecek dosya bulunamadı: ${{ matrix.bundle_dir }}" >&2
-            exit 1
-          fi
-
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            EXTRA=()
-            if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-              EXTRA+=(--target "${GITHUB_SHA}")
-            fi
-            gh release create "$TAG" --draft --title "$TAG" --generate-notes "${EXTRA[@]}" || gh release view "$TAG" >/dev/null
-          fi
-
-          gh release upload "$TAG" "${ASSETS[@]}" --clobber
+        with:
+          projectPath: src-tauri
+          tagName: ${{ inputs.tag || github.ref_name }}
+          releaseName: "PandaCE ${{ inputs.tag || github.ref_name }}"
+          releaseBody: "See CHANGELOG.md for details."
+          releaseDraft: true
+          prerelease: false
+          includeUpdaterJson: true
+          args: ${{ matrix.args }}

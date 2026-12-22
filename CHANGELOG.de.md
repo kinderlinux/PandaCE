@@ -6,6 +6,12 @@ Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (M
 
 ## [Unveröffentlicht]
 
+## [1.8.2] - 2026-12-22
+
+### Hinzugefügt
+- „Nach Updates suchen...“-Aktion über GitHub Releases (Tauri Updater).
+- Release-Workflow erzeugt jetzt Updater-Artefakte für Windows/macOS/Linux.
+
 ## [1.8.1] - 2026-12-22
 
 ### Geändert

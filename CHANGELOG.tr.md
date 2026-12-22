@@ -6,6 +6,12 @@ Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MIN
 
 ## [Yayınlanmamış]
 
+## [1.8.2] - 2026-12-22
+
+### Eklendi
+- GitHub Releases'a bağlı "Güncellemeleri Denetle..." eylemi (Tauri updater).
+- Release workflow artık Windows/macOS/Linux için updater artifact'leri üretiyor.
+
 ## [1.8.1] - 2026-12-22
 
 ### Değişti

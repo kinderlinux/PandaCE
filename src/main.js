@@ -655,6 +655,35 @@
     }
   }
 
+  async function checkForUpdates() {
+    const updater = (window.__TAURI__ && window.__TAURI__.updater) || window.__TAURI_PLUGIN_UPDATER__;
+    const proc = (window.__TAURI__ && window.__TAURI__.process) || window.__TAURI_PLUGIN_PROCESS__;
+    if (!updater || typeof updater.check !== "function") {
+      alert("Güncelleme özelliği bu derlemede hazır değil.");
+      return;
+    }
+    try {
+      const update = await updater.check();
+      if (!update) {
+        alert("Güncelsiniz. Yeni sürüm yok.");
+        return;
+      }
+      const ok = confirm(`Yeni sürüm bulundu: ${update.version}\n\nŞimdi indirip kurulsun mu?`);
+      if (!ok) return;
+      await update.downloadAndInstall();
+      if (proc && typeof proc.relaunch === "function") {
+        await proc.relaunch();
+      } else if (proc && typeof proc.exit === "function") {
+        alert("Güncelleme kuruldu. Uygulama yeniden başlatılacak.");
+        await proc.relaunch?.();
+      } else {
+        alert("Güncelleme indirildi. Uygulamayı yeniden başlatın.");
+      }
+    } catch (err) {
+      alert("Güncelleme kontrolü başarısız: " + String(err));
+    }
+  }
+
   function updateWindowTitle() {
     const tab = activeTab();
     const name = tab ? (tab.name || "Untitled") : "Untitled";
@@ -952,6 +981,7 @@
       case "runFile": runActiveFile(); break;
       case "toggleTheme": toggleTheme(); break;
       case "settings": openSettingsWindow(); break;
+      case "checkUpdates": checkForUpdates(); break;
       case "toggleComment": toggleLineComment(); break;
       case "moveLineUp": moveOrCopyLine(-1, false); break;
       case "moveLineDown": moveOrCopyLine(1, false); break;

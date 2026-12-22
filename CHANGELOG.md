@@ -6,6 +6,12 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-22
+
+### Added
+- "Check for Updates..." action connected to GitHub Releases (Tauri updater).
+- Release workflow now builds updater artifacts for Windows/macOS/Linux.
+
 ## [1.8.1] - 2026-12-22
 
 ### Changed
