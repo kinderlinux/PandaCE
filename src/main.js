@@ -158,6 +158,7 @@
     btnTheme: document.getElementById("btn-theme"),
     btnUpdate: document.getElementById("btn-update"),
     updateLabel: document.getElementById("update-label"),
+    updatePercent: document.getElementById("update-percent"),
     themeLabel: document.getElementById("theme-label"),
     actExplorer: document.getElementById("act-explorer"),
     actSearch: document.getElementById("act-search"),
@@ -665,6 +666,12 @@
     el.btnUpdate?.classList.toggle("has-update", !!show && !!text);
   }
 
+  function setUpdatePercent(text, show = true) {
+    if (!el.updatePercent) return;
+    el.updatePercent.textContent = text || "";
+    el.updatePercent.classList.toggle("hidden", !show || !text);
+  }
+
   async function checkForUpdates(opts = {}) {
     const silent = !!opts.silent;
     const updater = (window.__TAURI__ && window.__TAURI__.updater) || window.__TAURI_PLUGIN_UPDATER__;
@@ -674,16 +681,18 @@
       return;
     }
     try {
-      if (!silent) setUpdateLabel("Denetleniyor...");
+      if (!silent) { setUpdateLabel("Denetleniyor..."); setUpdatePercent(""); }
       const update = await updater.check();
       if (!update) {
         pendingUpdate = null;
         setUpdateLabel("");
+        setUpdatePercent("");
         if (!silent) alert("Güncelsiniz. Yeni sürüm yok.");
         return;
       }
       pendingUpdate = update;
       setUpdateLabel(`v${update.version} hazır`);
+      setUpdatePercent("");
       if (silent) return;
 
       const ok = confirm(`Yeni sürüm bulundu: ${update.version}\n\nŞimdi indirip kurulsun mu?`);
@@ -691,6 +700,7 @@
       await installPendingUpdate(proc);
     } catch (err) {
       setUpdateLabel("");
+      setUpdatePercent("");
       if (!silent) alert("Güncelleme kontrolü başarısız: " + String(err));
     }
   }
@@ -701,7 +711,8 @@
     if (!update) return;
     let downloaded = 0;
     let total = 0;
-    setUpdateLabel("İndiriliyor... 0%");
+    setUpdateLabel("İndiriliyor...");
+    setUpdatePercent("%0");
     await update.downloadAndInstall((event) => {
       const e = event || {};
       const name = e.event || e.type || "";
@@ -709,26 +720,32 @@
       if (name === "Started") {
         total = data.contentLength || data.content_length || 0;
         downloaded = 0;
-        setUpdateLabel("İndiriliyor... 0%");
+        setUpdateLabel("İndiriliyor...");
+        setUpdatePercent("%0");
       } else if (name === "Progress") {
         downloaded += data.chunkLength || data.chunk_length || 0;
         if (total > 0) {
           const pct = Math.min(100, Math.floor((downloaded / total) * 100));
-          setUpdateLabel(`İndiriliyor... %${pct}`);
+          setUpdateLabel("İndiriliyor...");
+          setUpdatePercent(`%${pct}`);
         } else {
           const mb = (downloaded / (1024 * 1024)).toFixed(1);
-          setUpdateLabel(`İndiriliyor... ${mb} MB`);
+          setUpdateLabel("İndiriliyor...");
+          setUpdatePercent(`${mb} MB`);
         }
       } else if (name === "Finished") {
         setUpdateLabel("Kuruluyor...");
+        setUpdatePercent("%100");
       }
     });
     setUpdateLabel("Yeniden başlatılıyor...");
+    setUpdatePercent("");
     if (updaterProc && typeof updaterProc.relaunch === "function") {
       await updaterProc.relaunch();
     } else {
       alert("Güncelleme indirildi. Uygulamayı yeniden başlatın.");
       setUpdateLabel("Yeniden başlatın");
+      setUpdatePercent("");
     }
   }
 
@@ -1073,7 +1090,7 @@
     if (pendingUpdate) {
       const ok = confirm(`Yeni sürüm hazır: ${pendingUpdate.version}\n\nŞimdi indirip kurulsun mu?`);
       if (!ok) return;
-      try { await installPendingUpdate(); } catch (err) { setUpdateLabel("Hata"); alert("Güncelleme başarısız: " + String(err)); }
+      try { await installPendingUpdate(); } catch (err) { setUpdateLabel("Hata"); setUpdatePercent(""); alert("Güncelleme başarısız: " + String(err)); }
       return;
     }
     checkForUpdates();

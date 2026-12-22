@@ -272,9 +272,9 @@
     if (!el) return;
     try {
       const v = window.__TAURI__?.app?.getVersion ? await window.__TAURI__.app.getVersion() : null;
-      el.textContent = v ? `v${v}` : "v1.9.1";
+      el.textContent = v ? `v${v}` : "v1.9.2";
     } catch {
-      el.textContent = "v1.9.1";
+      el.textContent = "v1.9.2";
     }
   }
 

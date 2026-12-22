@@ -6,6 +6,11 @@ Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (M
 
 ## [Unveröffentlicht]
 
+## [1.9.2] - 2026-12-22
+
+### Geändert
+- Download-Prozentsatz des Updates wird oben rechts deutlich angezeigt.
+
 ## [1.9.1] - 2026-12-22
 
 ### Hinzugefügt

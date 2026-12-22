@@ -6,6 +6,11 @@ Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MIN
 
 ## [Yayınlanmamış]
 
+## [1.9.2] - 2026-12-22
+
+### Değişti
+- Güncelleme indirme yüzdesi sağ üstte net gösteriliyor.
+
 ## [1.9.1] - 2026-12-22
 
 ### Eklendi

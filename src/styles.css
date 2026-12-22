@@ -1691,3 +1691,14 @@ html[data-theme="white"] select.setting-control {
   pointer-events: none;
   z-index: 5;
 }
+
+/* Update percent */
+.update-percent {
+  min-width: 42px;
+  margin-left: 6px;
+  font-size: 11px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.update-percent.hidden { display: none; }

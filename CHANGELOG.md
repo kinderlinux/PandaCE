@@ -6,6 +6,11 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.9.2] - 2026-12-22
+
+### Changed
+- Update download percentage shown clearly at the top right.
+
 ## [1.9.1] - 2026-12-22
 
 ### Added
