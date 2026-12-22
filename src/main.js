@@ -104,6 +104,9 @@
     theme: "dark",
     findMatches: [],
     findIndex: -1,
+    panelOpen: false,
+    panelTab: "terminal",
+    sidebarView: "explorer",
   };
 
   const DEFAULT_KEYBINDINGS = {
@@ -123,6 +126,10 @@
     copyLineDown: "Shift+Alt+ArrowDown",
     zoomIn: "Ctrl+=",
     zoomOut: "Ctrl+-",
+    commandPalette: "Ctrl+P",
+    togglePanel: "Ctrl+J",
+    goLine: "Ctrl+G",
+    runFile: "Ctrl+F5",
   };
 
   const KB_LABELS = {
@@ -151,13 +158,29 @@
     btnTheme: document.getElementById("btn-theme"),
     themeLabel: document.getElementById("theme-label"),
     actExplorer: document.getElementById("act-explorer"),
+    actSearch: document.getElementById("act-search"),
+    actScm: document.getElementById("act-scm"),
+    actRun: document.getElementById("act-run"),
     actSettings: document.getElementById("act-settings"),
     sidebar: document.getElementById("sidebar"),
+    sidebarTitle: document.getElementById("sidebar-title"),
     btnSidebarOpen: document.getElementById("btn-sidebar-open"),
     btnSidebarWorkdir: document.getElementById("btn-sidebar-workdir"),
     folderLabel: document.getElementById("folder-label"),
     fileTree: document.getElementById("file-tree"),
+    viewExplorer: document.getElementById("view-explorer"),
+    viewSearch: document.getElementById("view-search"),
+    viewScm: document.getElementById("view-scm"),
+    viewRun: document.getElementById("view-run"),
+    searchViewInput: document.getElementById("search-view-input"),
+    searchViewResults: document.getElementById("search-view-results"),
+    scmBranchName: document.getElementById("scm-branch-name"),
+    scmStatus: document.getElementById("scm-status"),
+    btnScmRefresh: document.getElementById("btn-scm-refresh"),
+    btnRunActive: document.getElementById("btn-run-active"),
+    outlineList: document.getElementById("outline-list"),
     tabBar: document.getElementById("tab-bar"),
+    breadcrumbs: document.getElementById("breadcrumbs"),
     findBar: document.getElementById("find-bar"),
     findInput: document.getElementById("find-input"),
     findCount: document.getElementById("find-count"),
@@ -168,6 +191,16 @@
     highlightLayer: document.getElementById("highlight-layer"),
     highlightCode: document.getElementById("highlight-code"),
     editor: document.getElementById("editor-input"),
+    minimap: document.getElementById("minimap"),
+    minimapContent: document.getElementById("minimap-content"),
+    bottomPanel: document.getElementById("bottom-panel"),
+    btnPanelClose: document.getElementById("btn-panel-close"),
+    terminalOutput: document.getElementById("terminal-output"),
+    terminalInput: document.getElementById("terminal-input"),
+    outputText: document.getElementById("output-text"),
+    debugText: document.getElementById("debug-text"),
+    problemsList: document.getElementById("problems-list"),
+    problemsCount: document.getElementById("problems-count"),
     newFileModal: document.getElementById("new-file-modal"),
     newFileForm: document.getElementById("new-file-form"),
     newFileName: document.getElementById("new-file-name"),
@@ -180,6 +213,17 @@
     winMinimize: document.getElementById("win-minimize"),
     winMaximize: document.getElementById("win-maximize"),
     winClose: document.getElementById("win-close"),
+    btnToggleSidebar: document.getElementById("btn-toggle-sidebar"),
+    btnTogglePanel: document.getElementById("btn-toggle-panel"),
+    btnCommandPalette: document.getElementById("btn-command-palette"),
+    commandPalette: document.getElementById("command-palette"),
+    commandPaletteInput: document.getElementById("command-palette-input"),
+    commandPaletteList: document.getElementById("command-palette-list"),
+    statusCursor: document.getElementById("status-cursor"),
+    statusIndent: document.getElementById("status-indent"),
+    statusLang: document.getElementById("status-lang"),
+    statusEol: document.getElementById("status-eol"),
+    statusBranchText: document.getElementById("status-branch-text"),
   };
 
   function getExt(path) {
@@ -290,6 +334,8 @@
     for (let i = 1; i <= count; i++) nums.push(i);
     el.lineNumbers.textContent = nums.join("\n");
     syncScroll();
+    updateStatusBar();
+    updateMinimap();
   }
 
   function syncScroll() {
@@ -363,6 +409,9 @@
     syncHighlightAndLines();
     renderTree();
     updateWindowTitle();
+    updateBreadcrumbs();
+    updateOutline();
+    updateStatusBar();
   }
 
   function closeTab(id) {
@@ -380,6 +429,8 @@
     }
     renderTabs();
     syncHighlightAndLines();
+    updateBreadcrumbs();
+    updateOutline();
   }
 
   async function openFilePath(path) {
@@ -562,17 +613,29 @@
     const lineNums = s.lineNumbers !== false;
     el.lineNumbers.classList.toggle("hidden", !lineNums);
 
+    const minimap = s.minimap !== false;
+    el.minimap?.classList.toggle("hidden", !minimap);
+
+    if (s.fontFamily) {
+      document.documentElement.style.setProperty("--font-mono", s.fontFamily);
+    }
+
     if (persist) {
       try {
+        const prev = loadSettings();
         localStorage.setItem("pandace_settings", JSON.stringify({
+          ...prev,
           theme: state.theme,
           fontSize: fs,
           tabSize: ts,
           wordWrap: wrap,
           lineNumbers: lineNums,
+          minimap,
+          fontFamily: s.fontFamily || prev.fontFamily || "",
         }));
       } catch {}
     }
+    updateStatusBar();
   }
 
   function loadSettings() {
@@ -609,10 +672,15 @@
     applySettings({ ...loadSettings(), theme: next });
   }
 
-  function toggleSidebar() {
-    const hidden = el.sidebar.classList.toggle("hidden");
-    el.actExplorer.classList.toggle("active", !hidden);
-    el.actExplorer.setAttribute("aria-pressed", hidden ? "false" : "true");
+  function toggleSidebar(force) {
+    const shouldShow = typeof force === "boolean" ? force : el.sidebar.classList.contains("hidden");
+    el.sidebar.classList.toggle("hidden", !shouldShow);
+    const isOpen = shouldShow;
+    [el.actExplorer, el.actSearch, el.actScm, el.actRun].forEach((btn) => {
+      const on = isOpen && btn?.dataset.view === state.sidebarView;
+      btn?.classList.toggle("active", !!on);
+      btn?.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   }
 
   function openFind() {
@@ -870,6 +938,15 @@
       case "closeTab": { const t = activeTab(); if (t) closeTab(t.id); break; }
       case "find": openFind(); break;
       case "toggleSidebar": toggleSidebar(); break;
+      case "togglePanel": togglePanel(); break;
+      case "commandPalette":
+      case "quickOpen": openCommandPalette(); break;
+      case "goLine": {
+        const v = prompt("Go to line:", "1");
+        if (v) { const ln = Math.max(1, Number(v)||1); const pos = (el.editor.value||"").split("\n").slice(0, ln-1).join("\n").length + (ln>1?1:0); el.editor.focus(); el.editor.selectionStart = el.editor.selectionEnd = pos; syncEditor(); }
+        break;
+      }
+      case "runFile": runActiveFile(); break;
       case "toggleTheme": toggleTheme(); break;
       case "settings": openSettingsWindow(); break;
       case "toggleComment": toggleLineComment(); break;
@@ -940,6 +1017,8 @@
   });
 
   el.editor.addEventListener("scroll", syncScroll);
+  el.editor.addEventListener("click", updateStatusBar);
+  el.editor.addEventListener("keyup", updateStatusBar);
 
   el.editor.addEventListener("keydown", (e) => {
     if (e.key === "Tab") {
@@ -971,6 +1050,11 @@
       return;
     }
     if (e.key === "Escape") {
+      if (el.commandPalette && !el.commandPalette.classList.contains("hidden")) {
+        e.preventDefault();
+        closeCommandPalette();
+        return;
+      }
       closeAllMenus();
       if (!el.newFileModal.classList.contains("hidden")) {
         e.preventDefault();
@@ -1013,9 +1097,292 @@
     }
   });
 
+  function updateStatusBar() {
+    const tab = activeTab();
+    const text = el.editor.value || "";
+    const pos = el.editor.selectionStart || 0;
+    const before = text.slice(0, pos);
+    const ln = before.split("\n").length;
+    const col = (before.split("\n").pop() || "").length + 1;
+    if (el.statusCursor) el.statusCursor.textContent = `Ln ${ln}, Col ${col}`;
+    if (el.statusIndent) el.statusIndent.textContent = `Spaces: ${state.tabSize || 4}`;
+    if (el.statusEol) el.statusEol.textContent = "LF";
+    if (el.statusLang) el.statusLang.textContent = tab ? tab.lang : "Plain Text";
+  }
+
+  function updateBreadcrumbs() {
+    const tab = activeTab();
+    if (!el.breadcrumbs) return;
+    el.breadcrumbs.innerHTML = "";
+    const parts = (tab && tab.path ? tab.path : (tab ? tab.name : "")).split(/[/\\]/).filter(Boolean);
+    if (!parts.length) {
+      const s = document.createElement("span");
+      s.className = "breadcrumb muted-note";
+      s.textContent = "No file open";
+      el.breadcrumbs.appendChild(s);
+      return;
+    }
+    parts.forEach((p, i) => {
+      if (i > 0) { const sep = document.createElement("span"); sep.className = "breadcrumb-sep"; sep.textContent = "›"; el.breadcrumbs.appendChild(sep); }
+      const b = document.createElement("span");
+      b.className = "breadcrumb" + (i === parts.length - 1 ? " active" : "");
+      b.textContent = p;
+      el.breadcrumbs.appendChild(b);
+    });
+  }
+
+  function updateMinimap() {
+    if (!el.minimapContent) return;
+    const show = loadSettings().minimap !== false;
+    el.minimap?.classList.toggle("hidden", !show);
+    const text = (el.editor.value || "").split("\n").slice(0, 400);
+    el.minimapContent.textContent = text.map((l) => l.slice(0, 120)).join("\n");
+  }
+
+  function updateOutline() {
+    if (!el.outlineList) return;
+    const tab = activeTab();
+    const text = el.editor.value || "";
+    const lang = tab ? tab.lang : "";
+    const items = [];
+    const lines = text.split("\n");
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i];
+      let m = l.match(/^\s*(?:export\s+)?(?:async\s+)?function\s+([A-Za-z0-9_$]+)/) ||
+              l.match(/^\s*(?:export\s+)?class\s+([A-Za-z0-9_$]+)/) ||
+              l.match(/^\s*(?:pub\s+)?(?:async\s+)?fn\s+([A-Za-z0-9_]+)/) ||
+              l.match(/^\s*def\s+([A-Za-z0-9_]+)/) ||
+              l.match(/^\s*(?:const|let|var)\s+([A-Za-z0-9_$]+)\s*=\s*(?:async\s*)?\(/);
+      if (m) items.push({ name: m[1], line: i + 1 });
+      if (items.length > 60) break;
+    }
+    el.outlineList.innerHTML = "";
+    if (!items.length) { el.outlineList.innerHTML = '<span class="muted-note">No symbols</span>'; return; }
+    items.forEach((it) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "outline-item";
+      b.textContent = it.name;
+      b.addEventListener("click", () => {
+        const pos = (el.editor.value || "").split("\n").slice(0, it.line - 1).join("\n").length + (it.line > 1 ? 1 : 0);
+        el.editor.focus();
+        el.editor.selectionStart = el.editor.selectionEnd = pos;
+        syncEditor();
+      });
+      el.outlineList.appendChild(b);
+    });
+  }
+
+  function setSidebarView(view) {
+    state.sidebarView = view;
+    const map = { explorer: el.viewExplorer, search: el.viewSearch, scm: el.viewScm, run: el.viewRun };
+    Object.entries(map).forEach(([k, node]) => node?.classList.toggle("hidden", k !== view));
+    const buttons = [el.actExplorer, el.actSearch, el.actScm, el.actRun];
+    buttons.forEach((btn) => {
+      const on = btn?.dataset.view === view;
+      btn?.classList.toggle("active", on);
+      btn?.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (el.sidebarTitle) el.sidebarTitle.textContent = ({ explorer: "EXPLORER", search: "SEARCH", scm: "SOURCE CONTROL", run: "RUN AND DEBUG" })[view] || "EXPLORER";
+    if (el.sidebar.classList.contains("hidden")) toggleSidebar(true);
+    if (view === "scm") refreshScm();
+  }
+
+  function togglePanel(force) {
+    const open = typeof force === "boolean" ? force : el.bottomPanel.classList.contains("hidden");
+    el.bottomPanel.classList.toggle("hidden", !open);
+    state.panelOpen = open;
+  }
+
+  function openPanelTab(name) {
+    state.panelTab = name;
+    document.querySelectorAll("[data-panel-tab]").forEach((b) => b.classList.toggle("active", b.dataset.panelTab === name));
+    ["problems","output","debug","terminal"].forEach((n) => {
+      const pane = document.getElementById(`panel-${n}`);
+      pane?.classList.toggle("hidden", n !== name);
+    });
+    togglePanel(true);
+  }
+
+  function appendTerminal(text) {
+    if (!el.terminalOutput) return;
+    el.terminalOutput.textContent += (el.terminalOutput.textContent ? "\n" : "") + String(text ?? "");
+    el.terminalOutput.scrollTop = el.terminalOutput.scrollHeight;
+  }
+
+  async function runShellCmd(command, cwd) {
+    try {
+      const out = await invoke("run_shell", { command, cwd: cwd || state.workingDir || state.folderPath || null });
+      return out || "";
+    } catch (err) {
+      return String(err);
+    }
+  }
+
+  async function runActiveFile() {
+    const tab = activeTab();
+    if (!tab) return;
+    const file = tab.path || tab.name;
+    const ext = getExt(file);
+    const cmdMap = { py: `python3 "${file}"`, js: `node "${file}"`, ts: `npx tsx "${file}"`, rs: `rustc "${file}" -o /tmp/pandace_run && /tmp/pandace_run`, go: `go run "${file}"`, sh: `bash "${file}"`, c: `cc "${file}" -o /tmp/pandace_run && /tmp/pandace_run`, cpp: `c++ "${file}" -o /tmp/pandace_run && /tmp/pandace_run`, java: `java "${file}"`, rb: `ruby "${file}"`, php: `php "${file}"`, lua: `lua "${file}"` };
+    let cmd = cmdMap[ext];
+    if (!tab.path) {
+      appendTerminal(`[run] Save the file first to run it.`);
+      openPanelTab("terminal");
+      return;
+    }
+    if (!cmd) { appendTerminal(`[run] No runner for .${ext || "file"}`); openPanelTab("terminal"); return; }
+    openPanelTab("terminal");
+    appendTerminal(`$ ${cmd}`);
+    const out = await runShellCmd(cmd, state.workingDir || state.folderPath || null);
+    if (out.trim()) appendTerminal(out.trimEnd());
+  }
+
+  async function refreshScm() {
+    if (!state.folderPath && !state.workingDir) {
+      if (el.scmStatus) el.scmStatus.innerHTML = '<span class="muted-note">Open a folder to view source control.</span>';
+      return;
+    }
+    const cwd = state.workingDir || state.folderPath;
+    const branch = (await runShellCmd("git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main", cwd)).trim().split("\n").pop() || "main";
+    if (el.scmBranchName) el.scmBranchName.textContent = branch;
+    if (el.statusBranchText) el.statusBranchText.textContent = branch;
+    const status = (await runShellCmd("git status --short 2>/dev/null || echo 'Not a git repository'", cwd)).trim();
+    if (el.scmStatus) {
+      el.scmStatus.innerHTML = "";
+      if (!status) { el.scmStatus.innerHTML = '<span class="muted-note">No changes.</span>'; return; }
+      status.split("\n").slice(0, 200).forEach((line) => {
+        const d = document.createElement("div");
+        d.className = "scm-item";
+        d.textContent = line;
+        el.scmStatus.appendChild(d);
+      });
+    }
+  }
+
+  async function searchInFolder(query) {
+    const cwd = state.workingDir || state.folderPath;
+    if (!cwd) { if (el.searchViewResults) el.searchViewResults.innerHTML = '<span class="muted-note">Open a folder first.</span>'; return; }
+    if (!query || query.trim().length < 2) { if (el.searchViewResults) el.searchViewResults.innerHTML = '<span class="muted-note">Type at least 2 characters.</span>'; return; }
+    const q = query.replace(/"/g, '\\"');
+    const out = await runShellCmd(`grep -Rn --exclude-dir=.git --exclude-dir=target -I "${q}" . | head -80`, cwd);
+    if (!el.searchViewResults) return;
+    el.searchViewResults.innerHTML = "";
+    const lines = out.trim() ? out.trim().split("\n") : [];
+    if (!lines.length) { el.searchViewResults.innerHTML = '<span class="muted-note">No results.</span>'; return; }
+    lines.forEach((line) => {
+      const m = line.match(/^([^:]+):(\d+):(.*)$/);
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "search-hit";
+      item.textContent = m ? `${m[1]}:${m[2]}  ${m[3].trim()}` : line;
+      item.addEventListener("click", async () => {
+        if (!m) return;
+        const full = cwd.replace(/\/$/, "") + "/" + m[1].replace(/^\.\//, "");
+        try {
+          const content = await invoke("read_file", { path: full });
+          createTab({ name: getBaseName(full), path: full, content, lang: detectLang(full), dirty: false });
+          const lineNum = Number(m[2]) || 1;
+          const pos = (el.editor.value || "").split("\n").slice(0, lineNum - 1).join("\n").length + (lineNum > 1 ? 1 : 0);
+          el.editor.focus(); el.editor.selectionStart = el.editor.selectionEnd = pos; syncEditor();
+        } catch (err) { appendTerminal(String(err)); openPanelTab("output"); }
+      });
+      el.searchViewResults.appendChild(item);
+    });
+  }
+
+  function commandItems() {
+    const cmds = [
+      ["New Text File", "newFile"], ["New File...", "newFileDialog"], ["Open File...", "openFile"], ["Open Folder...", "openFolder"],
+      ["Save", "save"], ["Save As...", "saveAs"], ["Close Editor", "closeTab"], ["Find", "find"], ["Toggle Sidebar", "toggleSidebar"],
+      ["Toggle Panel", "togglePanel"], ["Toggle Theme", "toggleTheme"], ["Settings", "settings"], ["Run Active File", "runFile"], ["Go to Line...", "goLine"],
+    ].map(([label, cmd]) => ({ label, kind: "command", run: () => runCommand(cmd) }));
+    const tabs = state.tabs.map((t) => ({ label: `Open: ${t.name}`, kind: "tab", run: () => setActiveTab(t.id) }));
+    return cmds.concat(tabs);
+  }
+
+  function openCommandPalette() {
+    if (!el.commandPalette) return;
+    el.commandPalette.classList.remove("hidden");
+    el.commandPaletteInput.value = "";
+    renderCommandPalette("");
+    el.commandPaletteInput.focus();
+  }
+  function closeCommandPalette() { el.commandPalette?.classList.add("hidden"); }
+  function renderCommandPalette(q) {
+    const list = el.commandPaletteList;
+    if (!list) return;
+    const query = (q || "").toLowerCase();
+    const items = commandItems().filter((it) => it.label.toLowerCase().includes(query)).slice(0, 30);
+    list.innerHTML = "";
+    items.forEach((it, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "command-palette-item" + (idx === 0 ? " active" : "");
+      b.textContent = it.label;
+      b.addEventListener("click", () => { closeCommandPalette(); it.run(); });
+      list.appendChild(b);
+    });
+  }
+
+  function bindNewUi() {
+    el.btnToggleSidebar?.addEventListener("click", () => toggleSidebar());
+    el.btnTogglePanel?.addEventListener("click", () => togglePanel());
+    el.btnCommandPalette?.addEventListener("click", openCommandPalette);
+    el.commandPalette?.addEventListener("click", (e) => { if (e.target === el.commandPalette) closeCommandPalette(); });
+    el.commandPaletteInput?.addEventListener("input", (e) => renderCommandPalette(e.target.value));
+    el.commandPaletteInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.preventDefault(); closeCommandPalette(); }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const first = el.commandPaletteList?.querySelector(".command-palette-item");
+        if (first) first.click();
+      }
+    });
+    [el.actExplorer, el.actSearch, el.actScm, el.actRun].forEach((btn) => {
+      btn?.addEventListener("click", () => {
+        const view = btn.dataset.view;
+        if (view === "explorer" && state.sidebarView === "explorer" && !el.sidebar.classList.contains("hidden")) { toggleSidebar(false); return; }
+        setSidebarView(view);
+      });
+    });
+    document.querySelectorAll("[data-panel-tab]").forEach((b) => b.addEventListener("click", () => openPanelTab(b.dataset.panelTab)));
+    el.btnPanelClose?.addEventListener("click", () => togglePanel(false));
+    el.terminalInput?.addEventListener("keydown", async (e) => {
+      if (e.key !== "Enter") return;
+      const cmd = el.terminalInput.value.trim();
+      if (!cmd) return;
+      appendTerminal(`$ ${cmd}`);
+      el.terminalInput.value = "";
+      const out = await runShellCmd(cmd, state.workingDir || state.folderPath || null);
+      if (out.trim()) appendTerminal(out.trimEnd());
+    });
+    el.btnRunActive?.addEventListener("click", runActiveFile);
+    el.btnScmRefresh?.addEventListener("click", refreshScm);
+    let searchTimer = null;
+    el.searchViewInput?.addEventListener("input", (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => searchInFolder(e.target.value), 250);
+    });
+    document.querySelectorAll(".sidebar-section-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.section;
+        const body = document.getElementById(`section-${id}`);
+        const open = body?.classList.toggle("hidden") === false;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        const chev = btn.querySelector(".section-chevron");
+        if (chev) chev.textContent = open ? "▾" : "▸";
+        if (open && id === "outline") updateOutline();
+      });
+    });
+  }
+
   // Boot
   bindWindowControls();
+  bindNewUi();
   applySettings(loadSettings());
   saveKeybindings();
   createTab();
+  updateStatusBar();
+  updateBreadcrumbs();
 })();

@@ -57,13 +57,30 @@
         <div class="menu-item">
           <button class="menu-trigger" type="button" data-menu="view" aria-haspopup="true" aria-expanded="false">View</button>
           <div class="menu-dropdown hidden" data-menu-panel="view" role="menu">
+            <button class="menu-action" type="button" data-cmd="commandPalette"><span>Command Palette...</span><span class="menu-shortcut" data-kb="commandPalette">Ctrl+P</span></button>
+            <div class="menu-sep"></div>
             <button class="menu-action" type="button" data-cmd="toggleSidebar"><span>Toggle Explorer</span><span class="menu-shortcut" data-kb="toggleSidebar">Ctrl+B</span></button>
+            <button class="menu-action" type="button" data-cmd="togglePanel"><span>Toggle Panel</span><span class="menu-shortcut" data-kb="togglePanel">Ctrl+J</span></button>
             <button class="menu-action" type="button" data-cmd="toggleTheme"><span>Toggle Theme</span><span class="menu-shortcut"></span></button>
             <div class="menu-sep"></div>
             <button class="menu-action" type="button" data-cmd="zoomIn"><span>Zoom In</span><span class="menu-shortcut" data-kb="zoomIn">Ctrl+=</span></button>
             <button class="menu-action" type="button" data-cmd="zoomOut"><span>Zoom Out</span><span class="menu-shortcut" data-kb="zoomOut">Ctrl+-</span></button>
             <div class="menu-sep"></div>
             <button class="menu-action" type="button" data-cmd="settings"><span>Settings</span><span class="menu-shortcut" data-kb="settings">Ctrl+,</span></button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <button class="menu-trigger" type="button" data-menu="go" aria-haspopup="true" aria-expanded="false">Go</button>
+          <div class="menu-dropdown hidden" data-menu-panel="go" role="menu">
+            <button class="menu-action" type="button" data-cmd="quickOpen"><span>Go to File...</span><span class="menu-shortcut" data-kb="commandPalette">Ctrl+P</span></button>
+            <button class="menu-action" type="button" data-cmd="goLine"><span>Go to Line...</span><span class="menu-shortcut" data-kb="goLine">Ctrl+G</span></button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <button class="menu-trigger" type="button" data-menu="run" aria-haspopup="true" aria-expanded="false">Run</button>
+          <div class="menu-dropdown hidden" data-menu-panel="run" role="menu">
+            <button class="menu-action" type="button" data-cmd="runFile"><span>Run Active File</span><span class="menu-shortcut" data-kb="runFile">Ctrl+F5</span></button>
+            <button class="menu-action" type="button" data-cmd="togglePanel"><span>Toggle Terminal</span><span class="menu-shortcut" data-kb="togglePanel">Ctrl+J</span></button>
           </div>
         </div>
         <div class="new-file-anchor">
@@ -105,14 +122,26 @@
         </div>
       </div>
       <div class="topbar-center" data-tauri-drag-region>
-        <span id="window-title" class="window-title" data-tauri-drag-region>Untitled - PandaCE</span>
+        <button id="btn-command-palette" class="command-palette-trigger" type="button" title="Search files or commands (Ctrl+P)">
+          <span class="ui-icon" style="--icon-url: url('assets/icons/svg/search.svg')" aria-hidden="true"></span>
+          <span class="command-palette-trigger-text">Search files or commands...</span>
+          <span class="command-palette-trigger-kbd">Ctrl+P</span>
+        </button>
       </div>
       <div class="toolbar-right">
+        <div class="layout-toggles" aria-label="Layout toggles">
+          <button id="btn-toggle-sidebar" class="tool-btn layout-toggle" type="button" title="Toggle Sidebar (Ctrl+B)" aria-label="Toggle Sidebar">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M5.5 2.5v11"/></svg>
+          </button>
+          <button id="btn-toggle-panel" class="tool-btn layout-toggle" type="button" title="Toggle Panel (Ctrl+J)" aria-label="Toggle Panel">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 10h13"/></svg>
+          </button>
+        </div>
         <button id="btn-topbar-search" class="topbar-search" type="button" title="Find in file (Ctrl+F)">
           <span class="ui-icon" style="--icon-url: url('assets/icons/svg/search.svg')" aria-hidden="true"></span>
           <span class="topbar-search-text">Search</span>
         </button>
-        <button id="btn-theme" class="tool-btn theme-btn" type="button" title="Toggle Dark / White theme" aria-label="Toggle theme">
+        <button id="btn-theme" class="tool-btn theme-btn" type="button" title="Toggle Dark / Light theme" aria-label="Toggle theme">
           <span class="ui-icon" style="--icon-url: url('assets/icons/svg/theme.svg')" aria-hidden="true"></span>
           <span id="theme-label" class="btn-label">Dark</span>
         </button>
@@ -133,8 +162,17 @@
     <div class="workspace">
       <nav class="activity-bar" aria-label="Activity bar">
         <div class="activity-top">
-          <button id="act-explorer" class="activity-btn active" type="button" title="Toggle Explorer" aria-label="Explorer" aria-pressed="true">
+          <button id="act-explorer" class="activity-btn active" type="button" title="Explorer (Ctrl+B)" aria-label="Explorer" aria-pressed="true" data-view="explorer">
             <span class="ui-icon" style="--icon-url: url('assets/icons/svg/explorer.svg')" aria-hidden="true"></span>
+          </button>
+          <button id="act-search" class="activity-btn" type="button" title="Search" aria-label="Search" aria-pressed="false" data-view="search">
+            <svg class="activity-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16.2 16.2 4.3 4.3"/></svg>
+          </button>
+          <button id="act-scm" class="activity-btn" type="button" title="Source Control" aria-label="Source Control" aria-pressed="false" data-view="scm">
+            <svg class="activity-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M7 8v8M7 8a4 4 0 0 0 4 4h2a4 4 0 0 0 4-4"/></svg>
+          </button>
+          <button id="act-run" class="activity-btn" type="button" title="Run and Debug" aria-label="Run and Debug" aria-pressed="false" data-view="run">
+            <svg class="activity-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 5 18 12 8 19Z" fill="currentColor" stroke="none"/></svg>
           </button>
         </div>
         <div class="activity-bottom">
@@ -147,9 +185,9 @@
         </div>
       </nav>
 
-      <aside id="sidebar" class="sidebar" aria-label="File Explorer">
+      <aside id="sidebar" class="sidebar" aria-label="Side panel">
         <div class="sidebar-header">
-          <span class="sidebar-title">EXPLORER</span>
+          <span id="sidebar-title" class="sidebar-title">EXPLORER</span>
           <div class="sidebar-actions">
             <button id="btn-sidebar-workdir" class="icon-btn" type="button" title="Set Working Directory" aria-label="Set Working Directory">
               <span class="ui-icon" style="--icon-url: url('assets/icons/svg/working_dir.svg')" aria-hidden="true"></span>
@@ -159,12 +197,53 @@
             </button>
           </div>
         </div>
-        <div id="folder-label" class="folder-label" title="No folder opened">No folder opened</div>
-        <div id="file-tree" class="file-tree" role="tree" aria-label="Files"></div>
+
+        <div id="view-explorer" class="sidebar-view">
+          <div id="folder-label" class="folder-label" title="No folder opened">No folder opened</div>
+          <div id="file-tree" class="file-tree" role="tree" aria-label="Files"></div>
+          <div class="sidebar-sections">
+            <button class="sidebar-section-toggle" type="button" data-section="outline" aria-expanded="false">
+              <span class="section-chevron">▸</span><span>OUTLINE</span>
+            </button>
+            <div id="section-outline" class="sidebar-section-body hidden">
+              <div id="outline-list" class="outline-list"><span class="muted-note">No symbols</span></div>
+            </div>
+            <button class="sidebar-section-toggle" type="button" data-section="timeline" aria-expanded="false">
+              <span class="section-chevron">▸</span><span>TIMELINE</span>
+            </button>
+            <div id="section-timeline" class="sidebar-section-body hidden">
+              <div class="outline-list"><span class="muted-note">No timeline information</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="view-search" class="sidebar-view hidden">
+          <div class="sidebar-pad">
+            <input id="search-view-input" class="sidebar-input" type="text" placeholder="Search" aria-label="Search in files" />
+            <div id="search-view-results" class="search-results"><span class="muted-note">Type to search in the open folder.</span></div>
+          </div>
+        </div>
+
+        <div id="view-scm" class="sidebar-view hidden">
+          <div class="sidebar-pad">
+            <div class="scm-branch">Branch: <strong id="scm-branch-name">main</strong></div>
+            <div id="scm-status" class="search-results"><span class="muted-note">Open a folder to view source control.</span></div>
+            <button id="btn-scm-refresh" class="dialog-btn sidebar-inline-btn" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <div id="view-run" class="sidebar-view hidden">
+          <div class="sidebar-pad">
+            <p class="muted-note">Run the active file in the integrated terminal.</p>
+            <button id="btn-run-active" class="dialog-btn primary sidebar-inline-btn" type="button">Run Active File</button>
+            <div class="muted-note" style="margin-top:10px;">Output appears in Terminal panel.</div>
+          </div>
+        </div>
       </aside>
 
       <main class="main-area">
         <div id="tab-bar" class="tab-bar" role="tablist" aria-label="Open files"></div>
+        <div id="breadcrumbs" class="breadcrumbs" aria-label="Breadcrumbs"><span class="breadcrumb muted-note">No file open</span></div>
 
         <div id="find-bar" class="find-bar hidden" role="search" aria-label="Find in file">
           <input id="find-input" type="text" placeholder="Find (case-insensitive)..." aria-label="Find query" />
@@ -191,9 +270,58 @@
               aria-label="Code editor"
             ></textarea>
           </div>
+          <div id="minimap" class="minimap" aria-hidden="true"><div id="minimap-content" class="minimap-content"></div></div>
         </div>
 
+        <section id="bottom-panel" class="bottom-panel hidden" aria-label="Panel">
+          <div class="panel-header">
+            <div class="panel-tabs">
+              <button class="panel-tab" type="button" data-panel-tab="problems">PROBLEMS <span id="problems-count" class="panel-count">0</span></button>
+              <button class="panel-tab" type="button" data-panel-tab="output">OUTPUT</button>
+              <button class="panel-tab" type="button" data-panel-tab="debug">DEBUG CONSOLE</button>
+              <button class="panel-tab active" type="button" data-panel-tab="terminal">TERMINAL</button>
+            </div>
+            <div class="panel-actions">
+              <button id="btn-panel-close" class="icon-btn" type="button" title="Close Panel" aria-label="Close Panel">×</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="panel-problems" class="panel-pane hidden"><div id="problems-list" class="panel-text muted-note">No problems detected.</div></div>
+            <div id="panel-output" class="panel-pane hidden"><pre id="output-text" class="panel-text"></pre></div>
+            <div id="panel-debug" class="panel-pane hidden"><pre id="debug-text" class="panel-text"></pre></div>
+            <div id="panel-terminal" class="panel-pane">
+              <pre id="terminal-output" class="panel-text terminal-output"></pre>
+              <div class="terminal-input-row">
+                <span class="terminal-prompt">$</span>
+                <input id="terminal-input" class="terminal-input" type="text" placeholder="Run a command..." spellcheck="false" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
+    </div>
+
+    <footer class="statusbar" aria-label="Status bar">
+      <div class="status-left">
+        <span class="status-item" id="status-branch" title="Branch"><svg class="status-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v3.256a2.251 2.251 0 1 0 1.5 0V5.372ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm7.5-9.5a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm-2.25.75a2.25 2.25 0 1 0 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-.5a3.75 3.75 0 0 0-1.5.31v-.31A2.25 2.25 0 0 1 9 4.128V3.25Z"/></svg><span id="status-branch-text">main</span></span>
+        <span class="status-item" id="status-sync" title="Sync">0↓ 0↑</span>
+        <span class="status-item" id="status-errors" title="Problems">⚠ 0</span>
+      </div>
+      <div class="status-right">
+        <span class="status-item" id="status-cursor">Ln 1, Col 1</span>
+        <span class="status-item" id="status-indent">Spaces: 4</span>
+        <span class="status-item" id="status-encoding">UTF-8</span>
+        <span class="status-item" id="status-eol">LF</span>
+        <span class="status-item" id="status-lang">Plain Text</span>
+        <span class="status-item" id="status-notify" title="Notifications">🔔</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="command-palette" class="command-palette hidden" role="dialog" aria-label="Command Palette">
+    <div class="command-palette-card">
+      <input id="command-palette-input" class="command-palette-input" type="text" placeholder="Type a command or file name..." autocomplete="off" spellcheck="false" />
+      <div id="command-palette-list" class="command-palette-list"></div>
     </div>
   </div>
 

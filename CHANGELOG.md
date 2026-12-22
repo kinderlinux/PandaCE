@@ -6,6 +6,21 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-22
+
+### Added
+- Command palette (Ctrl+P) for quick command/file switching.
+- Activity bar views for Search, Source Control, and Run (extensions excluded).
+- Sidebar Outline and Timeline sections.
+- Breadcrumbs bar showing the active file path.
+- Bottom panel with Problems, Output, Debug Console, and Terminal tabs.
+- Status bar with branch, cursor position, indentation, encoding, EOL, and language.
+- Minimap toggle and editor settings for font family, format on save, and auto save.
+- Go/Run menus and layout toggles for sidebar/panel.
+
+### Changed
+- Bumped app version to 1.7.0.
+
 ## [1.6.0] - 2026-12-22
 
 ### Added

@@ -29,6 +29,10 @@
     copyLineDown: "Shift+Alt+ArrowDown",
     zoomIn: "Ctrl+=",
     zoomOut: "Ctrl+-",
+    commandPalette: "Ctrl+P",
+    togglePanel: "Ctrl+J",
+    goLine: "Ctrl+G",
+    runFile: "Ctrl+F5",
   };
   const KB_LABELS = {
     newFile: "New Text File",
@@ -47,6 +51,10 @@
     copyLineDown: "Copy Line Down",
     zoomIn: "Zoom In",
     zoomOut: "Zoom Out",
+    commandPalette: "Command Palette",
+    togglePanel: "Toggle Panel",
+    goLine: "Go to Line",
+    runFile: "Run Active File",
   };
 
   const $ = (id) => document.getElementById(id);
@@ -54,9 +62,13 @@
   const setTheme = $("set-theme");
   const themeGrid = $("theme-grid");
   const setFontSize = $("set-font-size");
+  const setFontFamily = $("set-font-family");
   const setTabSize = $("set-tab-size");
   const setWordWrap = $("set-word-wrap");
   const setLineNumbers = $("set-line-numbers");
+  const setMinimap = $("set-minimap");
+  const setFormatOnSave = $("set-format-on-save");
+  const setAutoSave = $("set-auto-save");
   const keybindingsList = $("keybindings-list");
   const btnKbReset = $("btn-kb-reset");
   let recordingKbId = null;
@@ -110,12 +122,18 @@
   }
 
   function readForm() {
+    const prev = loadSettings();
     return {
+      ...prev,
       theme: normalizeTheme(setTheme.value),
       fontSize: Math.min(24, Math.max(11, Number(setFontSize.value) || 13)),
+      fontFamily: (setFontFamily.value || "JetBrains Mono, monospace").trim(),
       tabSize: [2, 4, 8].includes(Number(setTabSize.value)) ? Number(setTabSize.value) : 4,
       wordWrap: setWordWrap.checked,
       lineNumbers: setLineNumbers.checked,
+      minimap: setMinimap.checked,
+      formatOnSave: setFormatOnSave.checked,
+      autoSave: setAutoSave.value === "afterDelay" ? "afterDelay" : "off",
     };
   }
 
@@ -123,9 +141,13 @@
     const theme = normalizeTheme(s.theme);
     setTheme.value = theme;
     setFontSize.value = String(Math.min(24, Math.max(11, Number(s.fontSize) || 13)));
+    setFontFamily.value = s.fontFamily || "JetBrains Mono, monospace";
     setTabSize.value = String([2, 4, 8].includes(Number(s.tabSize)) ? Number(s.tabSize) : 4);
     setWordWrap.checked = Boolean(s.wordWrap);
     setLineNumbers.checked = s.lineNumbers !== false;
+    setMinimap.checked = s.minimap !== false;
+    setFormatOnSave.checked = Boolean(s.formatOnSave);
+    setAutoSave.value = s.autoSave === "afterDelay" ? "afterDelay" : "off";
     applyTheme(theme);
     renderThemeCards(theme);
   }
@@ -195,7 +217,7 @@
     }
   });
 
-  [setFontSize, setTabSize, setWordWrap, setLineNumbers].forEach((n) => {
+  [setFontSize, setFontFamily, setTabSize, setWordWrap, setLineNumbers, setMinimap, setFormatOnSave, setAutoSave].forEach((n) => {
     n.addEventListener("change", onChange);
     n.addEventListener("input", onChange);
   });

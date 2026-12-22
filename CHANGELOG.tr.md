@@ -6,6 +6,21 @@ Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MIN
 
 ## [Yayınlanmamış]
 
+## [1.7.0] - 2026-12-22
+
+### Eklendi
+- Hızlı komut/dosya geçişi için Komut Paleti (Ctrl+P).
+- Arama, Kaynak Kontrolü ve Çalıştırma için etkinlik çubuğu görünümleri (eklentiler hariç).
+- Kenar çubuğunda Outline ve Timeline bölümleri.
+- Aktif dosya yolunu gösteren breadcrumb çubuğu.
+- Problems, Output, Debug Console ve Terminal sekmeli alt panel.
+- Dal, imleç konumu, girinti, kodlama, satır sonu ve dil bilgisi gösteren durum çubuğu.
+- Minimap anahtarı ve yazı tipi ailesi, kaydetmede biçimlendirme, otomatik kaydetme ayarları.
+- Go/Run menüleri ve kenar çubuğu/panel yerleşim anahtarları.
+
+### Değişti
+- Uygulama sürümü 1.7.0'a yükseltildi.
+
 ## [1.6.0] - 2026-12-22
 
 ### Eklendi

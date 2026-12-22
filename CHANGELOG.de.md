@@ -6,6 +6,21 @@ Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (M
 
 ## [Unveröffentlicht]
 
+## [1.7.0] - 2026-12-22
+
+### Hinzugefügt
+- Befehlspalette (Ctrl+P) für schnellen Befehls-/Dateiwechsel.
+- Aktivitätsleisten-Ansichten für Suche, Quellcodeverwaltung und Ausführen (ohne Erweiterungen).
+- Seitenleistenbereiche Outline und Timeline.
+- Breadcrumb-Leiste mit aktivem Dateipfad.
+- Unteres Panel mit Tabs für Probleme, Ausgabe, Debug-Konsole und Terminal.
+- Statusleiste mit Branch, Cursorposition, Einrückung, Kodierung, Zeilenende und Sprache.
+- Minimap-Schalter sowie Einstellungen für Schriftfamilie, Format beim Speichern und Auto-Speichern.
+- Go/Run-Menüs und Layout-Schalter für Seitenleiste/Panel.
+
+### Geändert
+- App-Version auf 1.7.0 erhöht.
+
 ## [1.6.0] - 2026-12-22
 
 ### Hinzugefügt

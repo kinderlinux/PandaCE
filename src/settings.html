@@ -60,6 +60,13 @@
                 </div>
                 <input id="set-font-size" class="setting-control setting-number" type="number" min="11" max="24" step="1" value="13" />
               </label>
+              <label class="setting-row" for="set-font-family">
+                <div class="setting-info">
+                  <span class="setting-name">Font Family</span>
+                  <span class="setting-desc">Controls the font family used in the editor.</span>
+                </div>
+                <input id="set-font-family" class="setting-control" type="text" value="JetBrains Mono, monospace" />
+              </label>
               <label class="setting-row" for="set-tab-size">
                 <div class="setting-info">
                   <span class="setting-name">Tab Size</span>
@@ -84,6 +91,30 @@
                   <span class="setting-desc">Show line numbers in the left gutter.</span>
                 </div>
                 <input id="set-line-numbers" type="checkbox" class="setting-checkbox" checked />
+              </label>
+              <label class="setting-row" for="set-minimap">
+                <div class="setting-info">
+                  <span class="setting-name">Minimap</span>
+                  <span class="setting-desc">Controls whether the minimap is shown.</span>
+                </div>
+                <input id="set-minimap" type="checkbox" class="setting-checkbox" checked />
+              </label>
+              <label class="setting-row" for="set-format-on-save">
+                <div class="setting-info">
+                  <span class="setting-name">Format On Save</span>
+                  <span class="setting-desc">Format a file on save (placeholder).</span>
+                </div>
+                <input id="set-format-on-save" type="checkbox" class="setting-checkbox" />
+              </label>
+              <label class="setting-row" for="set-auto-save">
+                <div class="setting-info">
+                  <span class="setting-name">Auto Save</span>
+                  <span class="setting-desc">Automatically save files after a delay.</span>
+                </div>
+                <select id="set-auto-save" class="setting-control">
+                  <option value="off">off</option>
+                  <option value="afterDelay">afterDelay</option>
+                </select>
               </label>
             </div>
           </section>

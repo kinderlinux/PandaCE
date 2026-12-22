@@ -1,6 +1,7 @@
 use serde::Serialize;
 use std::fs;
 use std::path::Path;
+use std::process::Command;
 use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
@@ -87,6 +88,29 @@ fn save_dialog(default_name: Option<String>, default_dir: Option<String>) -> Opt
 }
 
 #[tauri::command]
+fn run_shell(command: String, cwd: Option<String>) -> Result<String, String> {
+    let mut cmd = if cfg!(target_os = "windows") {
+        let mut c = Command::new("cmd");
+        c.args(["/C", &command]);
+        c
+    } else {
+        let mut c = Command::new("sh");
+        c.args(["-lc", &command]);
+        c
+    };
+    if let Some(dir) = cwd {
+        if !dir.is_empty() {
+            cmd.current_dir(dir);
+        }
+    }
+    let out = cmd.output().map_err(|e| e.to_string())?;
+    let mut s = String::new();
+    s.push_str(&String::from_utf8_lossy(&out.stdout));
+    s.push_str(&String::from_utf8_lossy(&out.stderr));
+    Ok(s)
+}
+
+#[tauri::command]
 fn open_settings_window(app: tauri::AppHandle) -> Result<(), String> {
     if let Some(win) = app.get_webview_window("settings") {
         win.set_focus().map_err(|e| e.to_string())?;
@@ -113,6 +137,7 @@ pub fn run() {
             pick_file,
             pick_folder,
             save_dialog,
+            run_shell,
             open_settings_window
         ])
         .run(tauri::generate_context!())
