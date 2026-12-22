@@ -71,7 +71,6 @@ jobs:
           projectPath: src-tauri
           tagName: ${{ inputs.tag || github.ref_name }}
           releaseName: "PandaCE ${{ inputs.tag || github.ref_name }}"
-          releaseBody: "See CHANGELOG.md for details."
           releaseDraft: true
           prerelease: false
           includeUpdaterJson: true
