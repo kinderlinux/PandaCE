@@ -70,7 +70,7 @@ jobs:
         with:
           projectPath: src-tauri
           tagName: ${{ inputs.tag || github.ref_name }}
-          releaseName: "PandaCE ${{ inputs.tag || github.ref_name }}"
+          releaseName: "${{ inputs.tag || github.ref_name }}"
           releaseDraft: true
           prerelease: false
           includeUpdaterJson: true
