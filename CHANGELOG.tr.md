@@ -6,6 +6,14 @@ Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MIN
 
 ## [Yayınlanmamış]
 
+## [1.9.0] - 2026-12-22
+
+### Eklendi
+- Sağ üst araç çubuğuna güncelleme düğmesi.
+
+### Değişti
+- Güncelleme kontrolü release asset yerine repodaki (raw) `latest.json` üzerinden yapılıyor.
+
 ## [1.8.3] - 2026-12-22
 
 ### Değişti

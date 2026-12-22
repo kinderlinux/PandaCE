@@ -6,6 +6,14 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-22
+
+### Added
+- Update button in the top-right toolbar.
+
+### Changed
+- Updater checks `latest.json` from the repository (raw) instead of release asset endpoint.
+
 ## [1.8.3] - 2026-12-22
 
 ### Changed

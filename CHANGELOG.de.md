@@ -6,6 +6,14 @@ Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (M
 
 ## [Unveröffentlicht]
 
+## [1.9.0] - 2026-12-22
+
+### Hinzugefügt
+- Update-Schaltfläche oben rechts in der Werkzeugleiste.
+
+### Geändert
+- Update-Prüfung nutzt `latest.json` aus dem Repository (raw) statt Release-Asset-Endpunkt.
+
 ## [1.8.3] - 2026-12-22
 
 ### Geändert

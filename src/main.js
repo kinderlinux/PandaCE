@@ -156,6 +156,7 @@
     btnNew: document.getElementById("btn-new"),
     btnTopbarSearch: document.getElementById("btn-topbar-search"),
     btnTheme: document.getElementById("btn-theme"),
+    btnUpdate: document.getElementById("btn-update"),
     themeLabel: document.getElementById("theme-label"),
     actExplorer: document.getElementById("act-explorer"),
     actSearch: document.getElementById("act-search"),
@@ -1019,6 +1020,7 @@
   el.btnSidebarOpen.addEventListener("click", openFolderDialog);
   el.btnSidebarWorkdir.addEventListener("click", setWorkingDirDialog);
   el.btnTheme.addEventListener("click", toggleTheme);
+  el.btnUpdate?.addEventListener("click", checkForUpdates);
   el.actExplorer.addEventListener("click", toggleSidebar);
 
   el.findInput.addEventListener("input", computeFindMatches);
