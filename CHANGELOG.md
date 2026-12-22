@@ -6,6 +6,11 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-22
+
+### Changed
+- Restored the previous top bar layout.
+
 ## [1.8.0] - 2026-12-22
 
 ### Changed

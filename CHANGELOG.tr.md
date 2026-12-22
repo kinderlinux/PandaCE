@@ -6,6 +6,11 @@ Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MIN
 
 ## [Yayınlanmamış]
 
+## [1.8.1] - 2026-12-22
+
+### Değişti
+- Üst bar önceki haline geri alındı.
+
 ## [1.8.0] - 2026-12-22
 
 ### Değişti

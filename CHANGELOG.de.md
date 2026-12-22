@@ -6,6 +6,11 @@ Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (M
 
 ## [Unveröffentlicht]
 
+## [1.8.1] - 2026-12-22
+
+### Geändert
+- Obere Leiste auf den vorherigen Stand zurückgesetzt.
+
 ## [1.8.0] - 2026-12-22
 
 ### Geändert
