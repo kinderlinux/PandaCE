@@ -29,105 +29,129 @@
       </div>
     </header>
 
-    <main class="settings-page">
-      <div class="settings-page-inner">
-        <div class="settings-header">
-          <h2 class="settings-title">Settings</h2>
+    <main class="settings-page settings-page-figma">
+      <div class="settings-layout">
+        <div class="settings-search-wrap">
+          <input id="settings-search" class="settings-search" type="text" placeholder="Search settings" aria-label="Search settings" />
         </div>
-
-        <nav class="settings-tabs" aria-label="Settings sections">
-          <button class="settings-tab active" type="button" data-settings-tab="appearance">Appearance</button>
-          <button class="settings-tab" type="button" data-settings-tab="editor">Editor</button>
-          <button class="settings-tab" type="button" data-settings-tab="keybindings">Keybindings</button>
-        </nav>
-
-        <div class="settings-content">
-          <section class="settings-panel active" data-settings-panel="appearance">
-            <div class="settings-group">
-              <h3 class="settings-group-title">Color Theme</h3>
-              <div id="theme-grid" class="theme-grid" aria-label="Themes"></div>
-              <input id="set-theme" type="hidden" value="dark" />
-            </div>
-          </section>
-
-          <section class="settings-panel" data-settings-panel="editor">
-            <div class="settings-group">
-              <h3 class="settings-group-title">Editor</h3>
-              <label class="setting-row" for="set-font-size">
-                <div class="setting-info">
-                  <span class="setting-name">Font Size</span>
-                  <span class="setting-desc">Controls the font size in pixels.</span>
-                </div>
-                <input id="set-font-size" class="setting-control setting-number" type="number" min="11" max="24" step="1" value="13" />
-              </label>
-              <label class="setting-row" for="set-font-family">
-                <div class="setting-info">
-                  <span class="setting-name">Font Family</span>
-                  <span class="setting-desc">Controls the font family used in the editor.</span>
-                </div>
-                <input id="set-font-family" class="setting-control" type="text" value="JetBrains Mono, monospace" />
-              </label>
-              <label class="setting-row" for="set-tab-size">
-                <div class="setting-info">
-                  <span class="setting-name">Tab Size</span>
-                  <span class="setting-desc">Number of spaces inserted when pressing Tab.</span>
-                </div>
-                <select id="set-tab-size" class="setting-control">
-                  <option value="2">2</option>
-                  <option value="4" selected>4</option>
-                  <option value="8">8</option>
-                </select>
-              </label>
-              <label class="setting-row" for="set-word-wrap">
-                <div class="setting-info">
-                  <span class="setting-name">Word Wrap</span>
-                  <span class="setting-desc">Wrap long lines inside the editor viewport.</span>
-                </div>
-                <input id="set-word-wrap" type="checkbox" class="setting-checkbox" />
-              </label>
-              <label class="setting-row" for="set-line-numbers">
-                <div class="setting-info">
-                  <span class="setting-name">Line Numbers</span>
-                  <span class="setting-desc">Show line numbers in the left gutter.</span>
-                </div>
-                <input id="set-line-numbers" type="checkbox" class="setting-checkbox" checked />
-              </label>
-              <label class="setting-row" for="set-minimap">
-                <div class="setting-info">
-                  <span class="setting-name">Minimap</span>
-                  <span class="setting-desc">Controls whether the minimap is shown.</span>
-                </div>
-                <input id="set-minimap" type="checkbox" class="setting-checkbox" checked />
-              </label>
-              <label class="setting-row" for="set-format-on-save">
-                <div class="setting-info">
-                  <span class="setting-name">Format On Save</span>
-                  <span class="setting-desc">Format a file on save (placeholder).</span>
-                </div>
-                <input id="set-format-on-save" type="checkbox" class="setting-checkbox" />
-              </label>
-              <label class="setting-row" for="set-auto-save">
-                <div class="setting-info">
-                  <span class="setting-name">Auto Save</span>
-                  <span class="setting-desc">Automatically save files after a delay.</span>
-                </div>
-                <select id="set-auto-save" class="setting-control">
-                  <option value="off">off</option>
-                  <option value="afterDelay">afterDelay</option>
-                </select>
-              </label>
-            </div>
-          </section>
-
-          <section class="settings-panel" data-settings-panel="keybindings">
-            <div class="settings-group">
-              <div class="settings-group-header">
-                <h3 class="settings-group-title">Keybindings</h3>
-                <button id="btn-kb-reset" class="dialog-btn" type="button">Reset to VS Code Defaults</button>
+        <div class="settings-columns">
+          <aside class="settings-categories" aria-label="Settings categories">
+            <button class="settings-cat active" type="button" data-cat="commonly">Commonly Used</button>
+            <button class="settings-cat" type="button" data-cat="editor">Text Editor</button>
+            <button class="settings-cat" type="button" data-cat="workbench">Workbench</button>
+            <button class="settings-cat" type="button" data-cat="window">Window</button>
+            <button class="settings-cat" type="button" data-cat="features">Features</button>
+          </aside>
+          <div class="settings-main">
+            <section class="settings-section" data-section="commonly editor">
+              <h2 class="settings-section-title">Text Editor</h2>
+              <div class="settings-list">
+                <label class="setting-item" for="set-font-size" data-search="font size editor pixels">
+                  <div class="setting-item-head">
+                    <div class="setting-name">Editor: Font Size</div>
+                    <div class="setting-desc">Controls the font size in pixels.</div>
+                  </div>
+                  <input id="set-font-size" class="setting-control setting-number" type="number" min="11" max="24" step="1" value="13" />
+                </label>
+                <label class="setting-item" for="set-font-family" data-search="font family editor monospace">
+                  <div class="setting-item-head">
+                    <div class="setting-name">Editor: Font Family</div>
+                    <div class="setting-desc">Controls the font family used in the editor.</div>
+                  </div>
+                  <input id="set-font-family" class="setting-control setting-wide" type="text" value="JetBrains Mono, monospace" />
+                </label>
+                <label class="setting-item" for="set-tab-size" data-search="tab size spaces editor">
+                  <div class="setting-item-head">
+                    <div class="setting-name">Editor: Tab Size</div>
+                    <div class="setting-desc">The number of spaces a tab is equal to.</div>
+                  </div>
+                  <select id="set-tab-size" class="setting-control">
+                    <option value="2">2</option>
+                    <option value="4" selected>4</option>
+                    <option value="8">8</option>
+                  </select>
+                </label>
+                <label class="setting-item" for="set-word-wrap" data-search="word wrap editor lines">
+                  <div class="setting-item-head">
+                    <div class="setting-name">Editor: Word Wrap</div>
+                    <div class="setting-desc">Controls how lines should wrap.</div>
+                  </div>
+                  <select id="set-word-wrap-select" class="setting-control">
+                    <option value="off">off</option>
+                    <option value="on">on</option>
+                  </select>
+                  <input id="set-word-wrap" type="checkbox" class="hidden" />
+                </label>
+                <label class="setting-item" for="set-line-numbers" data-search="line numbers gutter editor">
+                  <div class="setting-item-head">
+                    <div class="setting-name">Editor: Line Numbers</div>
+                    <div class="setting-desc">Show line numbers in the editor gutter.</div>
+                  </div>
+                  <input id="set-line-numbers" type="checkbox" class="setting-checkbox" checked />
+                </label>
+                <label class="setting-item" for="set-minimap" data-search="minimap editor">
+                  <div class="setting-item-head">
+                    <div class="setting-name">Editor: Minimap Enabled</div>
+                    <div class="setting-desc">Controls whether the minimap is shown.</div>
+                  </div>
+                  <input id="set-minimap" type="checkbox" class="setting-checkbox" checked />
+                </label>
+                <label class="setting-item" for="set-format-on-save" data-search="format save editor">
+                  <div class="setting-item-head">
+                    <div class="setting-name">Editor: Format On Save</div>
+                    <div class="setting-desc">Format a file on save.</div>
+                  </div>
+                  <input id="set-format-on-save" type="checkbox" class="setting-checkbox" />
+                </label>
               </div>
-              <div id="keybindings-list" class="keybindings-list"></div>
-            </div>
-          </section>
+            </section>
+
+            <section class="settings-section" data-section="commonly workbench">
+              <h2 class="settings-section-title">Workbench</h2>
+              <div class="settings-list">
+                <div class="setting-item setting-item-block" data-search="color theme workbench appearance dark light">
+                  <div class="setting-item-head">
+                    <div class="setting-name">Workbench: Color Theme</div>
+                    <div class="setting-desc">Specifies the color theme used in the workbench.</div>
+                  </div>
+                  <div id="theme-grid" class="theme-grid" aria-label="Themes"></div>
+                  <input id="set-theme" type="hidden" value="dark" />
+                </div>
+              </div>
+            </section>
+
+            <section class="settings-section" data-section="commonly features">
+              <h2 class="settings-section-title">Files</h2>
+              <div class="settings-list">
+                <label class="setting-item" for="set-auto-save" data-search="auto save files">
+                  <div class="setting-item-head">
+                    <div class="setting-name">Files: Auto Save</div>
+                    <div class="setting-desc">Controls auto save of editors that have unsaved changes.</div>
+                  </div>
+                  <select id="set-auto-save" class="setting-control">
+                    <option value="off">off</option>
+                    <option value="afterDelay">afterDelay</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <section class="settings-section" data-section="commonly features">
+              <h2 class="settings-section-title">Keyboard Shortcuts</h2>
+              <div class="settings-list">
+                <div class="setting-item setting-item-block" data-search="keyboard shortcuts keybindings">
+                  <div class="setting-item-head setting-item-head-row">
+                    <div>
+                      <div class="setting-name">Keybindings</div>
+                      <div class="setting-desc">Customize keyboard shortcuts.</div>
+                    </div>
+                    <button id="btn-kb-reset" class="dialog-btn" type="button">Reset to VS Code Defaults</button>
+                  </div>
+                  <div id="keybindings-list" class="keybindings-list"></div>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </main>

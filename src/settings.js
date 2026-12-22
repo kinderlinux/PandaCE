@@ -2,14 +2,17 @@
   "use strict";
 
   const THEMES = [
-    { id: "dark", name: "Dark", meta: "Soft graphite", colors: ["#181b21", "#1f232b", "#5b8def", "#9ece8a"] },
-    { id: "white", name: "Light", meta: "Clean daylight", colors: ["#e7ebf2", "#f7f8fb", "#3f72d8", "#2f8f5b"] },
+    { id: "dark", name: "PandaCE Dark", meta: "Soft graphite", colors: ["#181b21", "#1f232b", "#5b8def", "#9ece8a"] },
+    { id: "white", name: "PandaCE Light", meta: "Clean daylight", colors: ["#e7ebf2", "#f7f8fb", "#3f72d8", "#2f8f5b"] },
     { id: "midnight", name: "Midnight", meta: "Deep blue focus", colors: ["#0c1320", "#131d30", "#6ea8ff", "#9be3a1"] },
     { id: "nord", name: "Nord", meta: "Arctic calm", colors: ["#2b313c", "#323a47", "#88c0d0", "#a3be8c"] },
     { id: "dracula", name: "Dracula", meta: "Vivid contrast", colors: ["#242632", "#2d3040", "#bd93f9", "#50fa7b"] },
     { id: "catppuccin", name: "Catppuccin", meta: "Mocha pastel", colors: ["#181825", "#232336", "#89b4fa", "#a6e3a1"] },
     { id: "rosepine", name: "Rosé Pine", meta: "Warm dusk", colors: ["#161420", "#1f1d2e", "#c4a7e7", "#f6c177"] },
     { id: "monokai", name: "Monokai", meta: "Classic editor", colors: ["#1f201b", "#2a2b25", "#a6e22e", "#f92672"] },
+    { id: "github-dark", name: "GitHub Dark", meta: "Cool contrast", colors: ["#0d1117", "#161b22", "#58a6ff", "#7ee787"] },
+    { id: "one-dark", name: "One Dark", meta: "Atom classic", colors: ["#1b1f24", "#282c34", "#61afef", "#98c379"] },
+    { id: "solarized", name: "Solarized Dark", meta: "Balanced teal", colors: ["#00232c", "#073642", "#268bd2", "#2aa198"] },
   ];
 
   const DEFAULT_KEYBINDINGS = {
@@ -65,6 +68,7 @@
   const setFontFamily = $("set-font-family");
   const setTabSize = $("set-tab-size");
   const setWordWrap = $("set-word-wrap");
+  const setWordWrapSelect = $("set-word-wrap-select");
   const setLineNumbers = $("set-line-numbers");
   const setMinimap = $("set-minimap");
   const setFormatOnSave = $("set-format-on-save");
@@ -123,13 +127,14 @@
 
   function readForm() {
     const prev = loadSettings();
+    const wrap = setWordWrapSelect ? setWordWrapSelect.value === "on" : setWordWrap.checked;
     return {
       ...prev,
       theme: normalizeTheme(setTheme.value),
       fontSize: Math.min(24, Math.max(11, Number(setFontSize.value) || 13)),
       fontFamily: (setFontFamily.value || "JetBrains Mono, monospace").trim(),
       tabSize: [2, 4, 8].includes(Number(setTabSize.value)) ? Number(setTabSize.value) : 4,
-      wordWrap: setWordWrap.checked,
+      wordWrap: wrap,
       lineNumbers: setLineNumbers.checked,
       minimap: setMinimap.checked,
       formatOnSave: setFormatOnSave.checked,
@@ -144,6 +149,7 @@
     setFontFamily.value = s.fontFamily || "JetBrains Mono, monospace";
     setTabSize.value = String([2, 4, 8].includes(Number(s.tabSize)) ? Number(s.tabSize) : 4);
     setWordWrap.checked = Boolean(s.wordWrap);
+    if (setWordWrapSelect) setWordWrapSelect.value = s.wordWrap ? "on" : "off";
     setLineNumbers.checked = s.lineNumbers !== false;
     setMinimap.checked = s.minimap !== false;
     setFormatOnSave.checked = Boolean(s.formatOnSave);
@@ -192,16 +198,34 @@
     }
   }
 
-  function bindTabs() {
-    const tabs = Array.from(document.querySelectorAll("[data-settings-tab]"));
-    const panels = Array.from(document.querySelectorAll("[data-settings-panel]"));
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const name = tab.dataset.settingsTab;
-        tabs.forEach((t) => t.classList.toggle("active", t === tab));
-        panels.forEach((p) => p.classList.toggle("active", p.dataset.settingsPanel === name));
+  function bindSettingsNav() {
+    const cats = Array.from(document.querySelectorAll("[data-cat]"));
+    const sections = Array.from(document.querySelectorAll(".settings-section"));
+    const search = $("settings-search");
+    let activeCat = "commonly";
+    function applyFilter() {
+      const q = ((search && search.value) || "").trim().toLowerCase();
+      cats.forEach((c) => c.classList.toggle("active", c.dataset.cat === activeCat));
+      sections.forEach((sec) => {
+        const inCat = (sec.dataset.section || "").split(/\s+/).includes(activeCat) || activeCat === "commonly";
+        let match = inCat;
+        if (q) {
+          match = sec.textContent.toLowerCase().includes(q);
+        }
+        sec.style.display = match ? "" : "none";
+        if (q) {
+          sec.querySelectorAll("[data-search]").forEach((item) => {
+            const hay = (item.dataset.search || item.textContent).toLowerCase();
+            item.style.display = hay.includes(q) ? "" : "none";
+          });
+        } else {
+          sec.querySelectorAll("[data-search]").forEach((item) => { item.style.display = ""; });
+        }
       });
-    });
+    }
+    cats.forEach((c) => c.addEventListener("click", () => { activeCat = c.dataset.cat; applyFilter(); }));
+    search?.addEventListener("input", applyFilter);
+    applyFilter();
   }
 
   document.addEventListener("keydown", (e) => {
@@ -217,7 +241,7 @@
     }
   });
 
-  [setFontSize, setFontFamily, setTabSize, setWordWrap, setLineNumbers, setMinimap, setFormatOnSave, setAutoSave].forEach((n) => {
+  [setFontSize, setFontFamily, setTabSize, setWordWrap, setWordWrapSelect, setLineNumbers, setMinimap, setFormatOnSave, setAutoSave].forEach((n) => {
     n.addEventListener("change", onChange);
     n.addEventListener("input", onChange);
   });
@@ -244,7 +268,7 @@
   });
 
   bindWindowControls();
-  bindTabs();
+  bindSettingsNav();
   syncForm(loadSettings());
   renderKeybindings();
 })();

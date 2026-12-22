@@ -586,7 +586,7 @@
     }
   }
 
-  const THEME_NAMES = { dark: "Dark", white: "Light", midnight: "Midnight", nord: "Nord", dracula: "Dracula", catppuccin: "Catppuccin", rosepine: "Rosé Pine", monokai: "Monokai" };
+  const THEME_NAMES = { dark: "PandaCE Dark", white: "PandaCE Light", midnight: "Midnight", nord: "Nord", dracula: "Dracula", catppuccin: "Catppuccin", rosepine: "Rosé Pine", monokai: "Monokai", "github-dark": "GitHub Dark", "one-dark": "One Dark", solarized: "Solarized Dark" };
   function normalizeTheme(theme) {
     return Object.prototype.hasOwnProperty.call(THEME_NAMES, theme) ? theme : "dark";
   }
@@ -1067,6 +1067,9 @@
         return;
       }
     }
+    const tag = ((e.target && e.target.tagName) || "").toLowerCase();
+    const inField = (tag === "input" || tag === "textarea" || tag === "select") && e.target !== el.editor;
+    if (inField) return;
     const combo = eventToCombo(e);
     if (!combo) return;
     for (const [cmd, binding] of Object.entries(keybindings)) {

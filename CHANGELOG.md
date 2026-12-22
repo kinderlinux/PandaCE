@@ -6,6 +6,15 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-22
+
+### Changed
+- Fixed keyboard shortcut handling when focus is inside inputs.
+- Redesigned Settings window to match the Figma-style layout (search, categories, settings list).
+- Added extra themes (GitHub Dark, One Dark, Solarized Dark) and refreshed theme names.
+- Simplified terminal panel to match the Figma layout.
+- Bumped app version to 1.7.1.
+
 ## [1.7.0] - 2026-12-22
 
 ### Added

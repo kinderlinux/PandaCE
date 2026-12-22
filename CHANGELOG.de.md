@@ -6,6 +6,15 @@ Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (M
 
 ## [Unveröffentlicht]
 
+## [1.7.1] - 2026-12-22
+
+### Geändert
+- Tastenkürzel-Verhalten in Eingabefeldern behoben.
+- Einstellungsfenster im Figma-Stil neu gestaltet (Suche, Kategorien, Einstellungsliste).
+- Zusätzliche Themes hinzugefügt (GitHub Dark, One Dark, Solarized Dark) und Theme-Namen aktualisiert.
+- Terminal-Panel an das Figma-Layout angepasst.
+- App-Version auf 1.7.1 erhöht.
+
 ## [1.7.0] - 2026-12-22
 
 ### Hinzugefügt

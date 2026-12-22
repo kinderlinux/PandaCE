@@ -6,6 +6,15 @@ Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MIN
 
 ## [Yayınlanmamış]
 
+## [1.7.1] - 2026-12-22
+
+### Değişti
+- Giriş alanlarındayken klavye kısayolu davranışı düzeltildi.
+- Ayarlar penceresi Figma tarzı düzene (arama, kategoriler, ayar listesi) göre yeniden tasarlandı.
+- Ek temalar eklendi (GitHub Dark, One Dark, Solarized Dark) ve tema adları güncellendi.
+- Terminal paneli Figma düzenine göre sadeleştirildi.
+- Uygulama sürümü 1.7.1'e yükseltildi.
+
 ## [1.7.0] - 2026-12-22
 
 ### Eklendi
