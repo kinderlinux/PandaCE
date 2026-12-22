@@ -6,6 +6,13 @@ Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MIN
 
 ## [Yayınlanmamış]
 
+## [1.9.1] - 2026-12-22
+
+### Eklendi
+- Açılışta otomatik güncelleme denetimi (sağ üstte gösterge).
+- Güncelleme sırasında indirme ilerlemesi.
+- Ayarlar'da sol altta sürüm bilgisi.
+
 ## [1.9.0] - 2026-12-22
 
 ### Eklendi

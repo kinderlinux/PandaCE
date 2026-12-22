@@ -6,6 +6,13 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-22
+
+### Added
+- Automatic update check on startup (top-right indicator).
+- Download progress shown while updating.
+- Version shown at bottom-left in Settings.
+
 ## [1.9.0] - 2026-12-22
 
 ### Added

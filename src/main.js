@@ -157,6 +157,7 @@
     btnTopbarSearch: document.getElementById("btn-topbar-search"),
     btnTheme: document.getElementById("btn-theme"),
     btnUpdate: document.getElementById("btn-update"),
+    updateLabel: document.getElementById("update-label"),
     themeLabel: document.getElementById("theme-label"),
     actExplorer: document.getElementById("act-explorer"),
     actSearch: document.getElementById("act-search"),
@@ -654,32 +655,80 @@
     }
   }
 
-  async function checkForUpdates() {
+  let pendingUpdate = null;
+
+  function setUpdateLabel(text, show = true) {
+    if (el.updateLabel) {
+      el.updateLabel.textContent = text || "";
+      el.updateLabel.classList.toggle("hidden", !show || !text);
+    }
+    el.btnUpdate?.classList.toggle("has-update", !!show && !!text);
+  }
+
+  async function checkForUpdates(opts = {}) {
+    const silent = !!opts.silent;
     const updater = (window.__TAURI__ && window.__TAURI__.updater) || window.__TAURI_PLUGIN_UPDATER__;
     const proc = (window.__TAURI__ && window.__TAURI__.process) || window.__TAURI_PLUGIN_PROCESS__;
     if (!updater || typeof updater.check !== "function") {
-      alert("Güncelleme özelliği bu derlemede hazır değil.");
+      if (!silent) alert("Güncelleme özelliği bu derlemede hazır değil.");
       return;
     }
     try {
+      if (!silent) setUpdateLabel("Denetleniyor...");
       const update = await updater.check();
       if (!update) {
-        alert("Güncelsiniz. Yeni sürüm yok.");
+        pendingUpdate = null;
+        setUpdateLabel("");
+        if (!silent) alert("Güncelsiniz. Yeni sürüm yok.");
         return;
       }
+      pendingUpdate = update;
+      setUpdateLabel(`v${update.version} hazır`);
+      if (silent) return;
+
       const ok = confirm(`Yeni sürüm bulundu: ${update.version}\n\nŞimdi indirip kurulsun mu?`);
       if (!ok) return;
-      await update.downloadAndInstall();
-      if (proc && typeof proc.relaunch === "function") {
-        await proc.relaunch();
-      } else if (proc && typeof proc.exit === "function") {
-        alert("Güncelleme kuruldu. Uygulama yeniden başlatılacak.");
-        await proc.relaunch?.();
-      } else {
-        alert("Güncelleme indirildi. Uygulamayı yeniden başlatın.");
-      }
+      await installPendingUpdate(proc);
     } catch (err) {
-      alert("Güncelleme kontrolü başarısız: " + String(err));
+      setUpdateLabel("");
+      if (!silent) alert("Güncelleme kontrolü başarısız: " + String(err));
+    }
+  }
+
+  async function installPendingUpdate(proc) {
+    const updaterProc = proc || (window.__TAURI__ && window.__TAURI__.process) || window.__TAURI_PLUGIN_PROCESS__;
+    const update = pendingUpdate || await ((window.__TAURI__ && window.__TAURI__.updater) || window.__TAURI_PLUGIN_UPDATER__ || {}).check?.();
+    if (!update) return;
+    let downloaded = 0;
+    let total = 0;
+    setUpdateLabel("İndiriliyor... 0%");
+    await update.downloadAndInstall((event) => {
+      const e = event || {};
+      const name = e.event || e.type || "";
+      const data = e.data || {};
+      if (name === "Started") {
+        total = data.contentLength || data.content_length || 0;
+        downloaded = 0;
+        setUpdateLabel("İndiriliyor... 0%");
+      } else if (name === "Progress") {
+        downloaded += data.chunkLength || data.chunk_length || 0;
+        if (total > 0) {
+          const pct = Math.min(100, Math.floor((downloaded / total) * 100));
+          setUpdateLabel(`İndiriliyor... %${pct}`);
+        } else {
+          const mb = (downloaded / (1024 * 1024)).toFixed(1);
+          setUpdateLabel(`İndiriliyor... ${mb} MB`);
+        }
+      } else if (name === "Finished") {
+        setUpdateLabel("Kuruluyor...");
+      }
+    });
+    setUpdateLabel("Yeniden başlatılıyor...");
+    if (updaterProc && typeof updaterProc.relaunch === "function") {
+      await updaterProc.relaunch();
+    } else {
+      alert("Güncelleme indirildi. Uygulamayı yeniden başlatın.");
+      setUpdateLabel("Yeniden başlatın");
     }
   }
 
@@ -1020,7 +1069,15 @@
   el.btnSidebarOpen.addEventListener("click", openFolderDialog);
   el.btnSidebarWorkdir.addEventListener("click", setWorkingDirDialog);
   el.btnTheme.addEventListener("click", toggleTheme);
-  el.btnUpdate?.addEventListener("click", checkForUpdates);
+  el.btnUpdate?.addEventListener("click", async () => {
+    if (pendingUpdate) {
+      const ok = confirm(`Yeni sürüm hazır: ${pendingUpdate.version}\n\nŞimdi indirip kurulsun mu?`);
+      if (!ok) return;
+      try { await installPendingUpdate(); } catch (err) { setUpdateLabel("Hata"); alert("Güncelleme başarısız: " + String(err)); }
+      return;
+    }
+    checkForUpdates();
+  });
   el.actExplorer.addEventListener("click", toggleSidebar);
 
   el.findInput.addEventListener("input", computeFindMatches);
@@ -1420,4 +1477,5 @@
   createTab();
   updateStatusBar();
   updateBreadcrumbs();
+  setTimeout(() => { checkForUpdates({ silent: true }); }, 2500);
 })();

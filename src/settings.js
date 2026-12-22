@@ -267,8 +267,20 @@
     if (e.key === "pandace_keybindings") { keybindings = loadKeybindings(); renderKeybindings(); }
   });
 
+  async function showVersion() {
+    const el = $("settings-version");
+    if (!el) return;
+    try {
+      const v = window.__TAURI__?.app?.getVersion ? await window.__TAURI__.app.getVersion() : null;
+      el.textContent = v ? `v${v}` : "v1.9.1";
+    } catch {
+      el.textContent = "v1.9.1";
+    }
+  }
+
   bindWindowControls();
   bindSettingsNav();
   syncForm(loadSettings());
   renderKeybindings();
+  showVersion();
 })();

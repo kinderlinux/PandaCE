@@ -6,6 +6,13 @@ Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (M
 
 ## [Unveröffentlicht]
 
+## [1.9.1] - 2026-12-22
+
+### Hinzugefügt
+- Automatische Update-Prüfung beim Start (Anzeige oben rechts).
+- Download-Fortschritt während des Updates.
+- Version unten links in den Einstellungen.
+
 ## [1.9.0] - 2026-12-22
 
 ### Hinzugefügt
