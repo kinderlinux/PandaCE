@@ -6,6 +6,30 @@ Format based on Keep a Changelog. Versioning: Semantic Versioning (MAJOR.MINOR.P
 
 ## [Unreleased]
 
+## [1.9.3] - 2026-12-22
+
+### Changed
+- Reworked top bar and overall layout; toolbar adapts better to narrow windows, with updated shared icons and theme surfaces.
+- Refreshed app icons and unified Explorer/settings/panel/window-control icon style.
+- Settings screen reorganized to match existing sections; fixed scrolling and narrow-window layout.
+- New-file starter templates replaced with generic examples.
+- Settings and keybindings now stored in `~/.pandace/settings.json` (Linux/macOS) or `%USERPROFILE%\.pandace\settings.json` (Windows).
+
+### Added
+- Welcome actions in the empty editor.
+- Missing terminal panel, terminal tabs, and status bar.
+- Persistent terminal shell session (PTY on Linux/macOS; persistent `cmd.exe` pipe session on Windows) with live output, Ctrl+C/Ctrl+D, and resize support.
+- Unsaved-changes confirmation when closing a file.
+- Auto-save and “trim trailing whitespace on save” options.
+
+### Removed
+- Run button (Run Active File still available via Command Palette and `Ctrl+F5`).
+- Left Search/Source Control/branch sidebar sections and unused related code.
+
+### Fixed
+- Explorer open/close toggle behavior.
+- Top-right search button toggles the find bar; `Ctrl+F`/`Escape` keep find-bar state in sync.
+
 ## [1.9.2] - 2026-12-22
 
 ### Changed

@@ -6,6 +6,30 @@ Biçim Keep a Changelog'a dayanır. Sürümleme: Anlamsal Sürümleme (MAJOR.MIN
 
 ## [Yayınlanmamış]
 
+## [1.9.3] - 2026-12-22
+
+### Değişti
+- Üst bar ve genel görünüm yeniden düzenlendi; dar pencerelerde araç yerleşimi iyileştirildi, ortak ikon dili ve tema yüzeyleri güncellendi.
+- Uygulama ikonları yenilendi; Explorer, ayarlar, panel ve pencere kontrolleri aynı stile getirildi.
+- Ayarlar ekranı mevcut bölümlerle uyumlu hale getirildi; kaydırma ve dar pencere düzeni düzeltildi.
+- Yeni dosya şablonlarındaki tanıtım metinleri genel örneklerle değiştirildi.
+- Ayarlar ve kısayollar artık `~/.pandace/settings.json` (Linux/macOS) veya `%USERPROFILE%\.pandace\settings.json` (Windows) içinde saklanıyor.
+
+### Eklendi
+- Boş editöre başlangıç eylemleri.
+- Eksik terminal paneli, terminal sekmeleri ve durum çubuğu.
+- Kalıcı terminal kabuk oturumu (Linux/macOS’ta PTY, Windows’ta kalıcı `cmd.exe` boru oturumu): canlı çıktı, Ctrl+C/Ctrl+D ve yeniden boyutlandırma desteği.
+- Dosya kapatırken kaydedilmemiş değişiklik uyarısı.
+- Otomatik kaydetme ve kaydederken satır sonu boşluklarını temizleme ayarları.
+
+### Kaldırıldı
+- Run düğmesi (Run Active File komutu Komut Paleti’nde ve `Ctrl+F5` ile duruyor).
+- Sol Search ve Source Control/branch bölümleri ile kullanılmayan bağlantı kodları.
+
+### Düzeltildi
+- Explorer aç/kapat durumu.
+- Sağ üst arama düğmesi arama çubuğunu açıp kapatıyor; `Ctrl+F` ve `Escape` durumunu senkron tutuyor.
+
 ## [1.9.2] - 2026-12-22
 
 ### Değişti

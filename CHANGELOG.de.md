@@ -6,6 +6,30 @@ Format basiert auf Keep a Changelog. Versionierung: Semantische Versionierung (M
 
 ## [Unveröffentlicht]
 
+## [1.9.3] - 2026-12-22
+
+### Geändert
+- Obere Leiste und Gesamtlayout überarbeitet; Werkzeuglayout passt sich besser an schmale Fenster an, mit aktualisierten gemeinsamen Icons und Theme-Oberflächen.
+- App-Icons aktualisiert und Explorer-/Einstellungs-/Panel-/Fenstersteuerungs-Icons vereinheitlicht.
+- Einstellungsbildschirm neu organisiert; Scrollen und Layout bei schmalen Fenstern korrigiert.
+- Vorlagen für neue Dateien durch allgemeine Beispiele ersetzt.
+- Einstellungen und Tastenkürzel werden jetzt in `~/.pandace/settings.json` (Linux/macOS) bzw. `%USERPROFILE%\.pandace\settings.json` (Windows) gespeichert.
+
+### Hinzugefügt
+- Startaktionen im leeren Editor.
+- Fehlendes Terminal-Panel, Terminal-Tabs und Statusleiste.
+- Persistente Terminal-Shell-Sitzung (PTY unter Linux/macOS; persistente `cmd.exe`-Pipe-Sitzung unter Windows) mit Live-Ausgabe, Ctrl+C/Ctrl+D und Größenanpassung.
+- Warnung bei ungespeicherten Änderungen beim Schließen einer Datei.
+- Optionen für Auto-Speichern und Entfernen nachgestellter Leerzeichen beim Speichern.
+
+### Entfernt
+- Run-Schaltfläche (Run Active File bleibt über Befehlspalette und `Ctrl+F5` verfügbar).
+- Linke Search- und Source-Control/Branch-Bereiche sowie ungenutzter zugehöriger Code.
+
+### Behoben
+- Explorer Öffnen/Schließen-Zustand.
+- Suchschaltfläche oben rechts schaltet die Suchleiste um; `Ctrl+F`/`Escape` halten den Zustand synchron.
+
 ## [1.9.2] - 2026-12-22
 
 ### Geändert
